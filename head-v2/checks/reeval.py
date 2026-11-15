@@ -1,6 +1,6 @@
 """Zach's design as he drew it: servo pushed up against the plate at Y 21.24, board in front of the wall.
 Run this on a new revision BEFORE judging it: it places the parts where his geometry puts them."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np, time
 from kit import *

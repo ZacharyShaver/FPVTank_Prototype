@@ -15,9 +15,10 @@ Then two checks, each with its control:
 """
 import os, sys, re, ast, shutil, subprocess
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-GEN = os.path.join(ROOT, 'head-v2', 'generator', 'generators')
-OPS = os.path.join(ROOT, 'research', 'harness', 'mutants.py')
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+GEN = config.GEN
+OPS = os.path.join(config.RESEARCH, 'harness', 'mutants.py')
 RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'run_checks.py')
 
 FOLD = dict(SCREW_THRU=False, SEAT_SQUARE=False, STRAIGHT_WIRE=False, BARREL_688=False, HORN_GEAR=False,

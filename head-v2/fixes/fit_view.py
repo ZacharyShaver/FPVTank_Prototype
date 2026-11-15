@@ -9,14 +9,14 @@ them from nothing and this script stops with the list it is missing.
 
     python head-v2/fixes/fit_view.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import base64, json
 import numpy as np
 import pymeshlab as ml
 import tree_parts as TP_
 
-GEN = os.path.join(config.REPO, 'head-v2', 'generator', 'pan-coil-b', 'fusion')
+GEN = os.path.join(config.GENERATOR, 'pan-coil-b', 'fusion')
 OUT = os.path.dirname(config.out('fit-view', 'x'))
 TEMPLATE = os.path.join(config.FIXES, 'fit_view_template.html')
 # set 2 (2026-09-27): the coil parts, rebuilt from the generator every run. (name, obj, label, faces)
@@ -53,7 +53,7 @@ if _PC.SHELF_MERGED:   # set 11 (2026-10-12): the shelf ring is part of the base
     COIL = [(k, o, 'Base: coil well (set 11: the shelf and the cup wall built in, the lane filled; set 10: the 6704 seat)'
              if k == 'well' else l, n) for k, o, l, n in COIL if k != 'shelf_ring']
 CARRIED = ['post', 'twist_gap']     # the -Y axle and cap dropped out 2026-10-02: the stub replaced them
-FORK = os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'fork.obj')
+FORK = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'fork.obj')
 PLUG = (14.0, 8.0, 3.0)        # the servo connector, L x W calipered by Zach, T assumed (checks/plug_passage.py)
 # Head rev 2 (2026-09-27): Zach's rev-2 halves (ball_plus with the IR cutout extension), the camera posts
 # rebuilt for his moved tubes, and the real board where the pins put it. From fixes/figure_rev2.py's
@@ -95,7 +95,7 @@ if __name__ == '__main__':
     fit['post'] = old['post']
     # Round 1 of the wire route (2026-10-02): the stub replaces the -Y axle and end cap.
     fit['stub'] = pack('stub', 'Stub (replaces the -Y axle and cap; ball turns on it)', 6000,
-                       path=os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'stub.obj'), group='head')
+                       path=os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'stub.obj'), group='head')
     fit['fork'] = pack('fork', 'Cradle (plug chute + wire hole down the -Y wall)', 26000, path=FORK, group='cradle')
     import tree_parts_b as B
     from kit import prism_y
@@ -112,7 +112,7 @@ if __name__ == '__main__':
         print('%-10s %6d bytes' % (key, len(fit[key]['v']) + len(fit[key]['f'])))
     # The pan servo is Zach's own MG90S mesh (2026-09-28), placed the way checks/pan_servo_fit.py seats it,
     # not the generator's box stand-in.
-    sys.path.insert(0, os.path.join(config.REPO, 'head-v2', 'checks'))
+    sys.path.insert(0, config.HEAD_CHECKS)
     import pan_servo_fit as SF
     import pan_coil_b as PC
     T = np.concatenate(SF.mesh())

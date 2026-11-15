@@ -16,8 +16,10 @@ Exits 1 on any BLOCK, or any FLAG on an active check. The control exits 1 if any
 """
 import os, sys, csv, json, re
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DATA, RES = os.path.join(ROOT, 'research', 'data'), os.path.join(ROOT, 'research', 'results')
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+ROOT = config.REPO
+DATA, RES = os.path.join(config.RESEARCH, 'data'), os.path.join(config.RESEARCH, 'results')
 STATUSES = {'proposed', 'active', 'legacy', 'watch', 'broken', 'dormant', 'superseded', 'retired'}
 ID = re.compile(r'^[PELCM]\d+$')
 
@@ -34,7 +36,7 @@ def load():
     kills = json.load(open(os.path.join(RES, 'mutation_summary.json')))['kills_per_check']
     checks = [c for c in matrix[0] if c in kills]
     unique = {c: [r['mutant'] for r in matrix if r[c] == '1' and sum(r[k] == '1' for k in checks) == 1] for c in checks}
-    return dict(registry=rows(os.path.join(ROOT, 'checks', 'registry.csv')), findings=findings, failures=failures,
+    return dict(registry=rows(os.path.join(config.CHECKS, 'registry.csv')), findings=findings, failures=failures,
                 kills=kills, unique=unique, mutants={r['mutant'] for r in matrix})
 
 

@@ -11,7 +11,9 @@ from multiprocessing import Pool
 import numpy as np
 from scipy.spatial import ConvexHull
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
-CHASSIS = os.path.abspath(os.path.join(ROOT, '..', 'chassis-v2'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+CHASSIS = config.CHASSIS2
 sys.path.insert(0, HERE)
 import chassis3 as C3
 

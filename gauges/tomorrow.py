@@ -14,7 +14,7 @@ writes under gauges/out/<run>/tomorrow/, and opens what it made. Double-click th
 import os, sys, json, time, copy, subprocess
 os.environ.setdefault('SCORPION_CAP', 'capability_real')
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import numpy as np
 import capability as CP, knobs as K, gauges as GG, robots as RB
 

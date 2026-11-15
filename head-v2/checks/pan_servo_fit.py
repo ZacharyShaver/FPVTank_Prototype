@@ -9,14 +9,14 @@ block drags through the wall under the channel cut for it.
 
     python head-v2/checks/pan_servo_fit.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import re, zipfile
 import numpy as np
 from vox import voxelize
 import pan_coil_b as P
 
-MG90S = os.path.join(config.REPO, 'head-v2', 'generator', 'pan-coil-b', 'MG90S.3MF')
+MG90S = os.path.join(config.GENERATOR, 'pan-coil-b', 'MG90S.3MF')
 STEP = 0.2
 
 

@@ -10,7 +10,7 @@ moved tubes. Writes head-v2/out/print-rev2/:
   rev2_tools_for_fusion.step                     CUT_plus_ir_extend + the two medium posts seated, his frame
   README.txt                                     (pictures: figure_rev2.py)
 Run campost_rev2.py and ball_plus_rev2.py first."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import re, shutil, zipfile
 import numpy as np

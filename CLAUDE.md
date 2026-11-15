@@ -120,6 +120,9 @@ Mark superseded files; don't silently replace them.
 
 - `tools/config.py` holds every path. The generator is in `head-v2/generator/` (moved from Control in
   phase B, 2026-09-27). No CAD goes back into Control.
+- A script finds `tools/` with the walk-up line at its top (copy it from any script), never by counting `..`, and
+  reaches another folder by its `config` name, never by spelling the folder. The folders are due to move
+  (`docs/reorg-2026-11/PLAN.md`), and that keeps the move to one file.
 - Run with `python` (3.10; it has cadquery). `python head-v2/fixes/build_all.py` regenerates the
   hand-off; `python head-v2/checks/regression.py` must reproduce its table.
 - Designing or changing a part: the `design-part` skill (the order of work, and the lesson behind each step).

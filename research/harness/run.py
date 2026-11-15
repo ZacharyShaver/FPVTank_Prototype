@@ -16,7 +16,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-GEN = os.path.abspath(os.path.join(ROOT, '..', 'head-v2', 'generator', 'generators'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+GEN = config.GEN
 CHECKS = ['pairs', 'insertion', 'assembly', 'gear_play', 'bearing_races', 'screw_threads', 'block_air', 'wire_axis', 'merged_shelf',
           'screw_alignment']
 S0 = ['pairs']

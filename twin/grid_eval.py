@@ -13,7 +13,7 @@ The second half builds both kinds of piece, so the grams and minutes come from t
 """
 import json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 from export import write_stl
 
@@ -135,7 +135,7 @@ def slice_all(P):
         path = os.path.join(OUT, k + '.stl')
         write_stl(w.val().wrapped, path, lin=0.05, ang=0.3)
         vol = w.val().Volume() / 1000.0
-        r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'tools', 'orca.py'), path, '--draft', '--name', k, '--out', os.path.join(OUT, 'gcode')],
+        r = subprocess.run([sys.executable, os.path.join(config.TOOLS, 'orca.py'), path, '--draft', '--name', k, '--out', os.path.join(OUT, 'gcode')],
                            capture_output=True, text=True, timeout=300)
         s = r.stdout + r.stderr
         t = re.search(r'(?:(\d+)h\s*)?(\d+)m\s*(\d+)?s?', s)

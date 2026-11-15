@@ -46,7 +46,10 @@ them, and Zach can overrule any of them (checks/README.md, R10). Every run is ap
 """
 import csv, datetime, glob, os, re, shutil, sys, tempfile
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+ROOT = config.REPO
+CHECKS = os.path.relpath(config.CHECKS, ROOT)        # this folder, from the repo root: the control builds a copy of the tree
 TRUSTED = {'caliper', 'his model', 'tested fit', 'his word'}
 UNTRUSTED = {'photo', 'listing', 'estimate', 'guess'}
 SOURCES = TRUSTED | UNTRUSTED | {'under test', 'drawn'}
@@ -64,7 +67,7 @@ def rows(path):
 
 def predictions(root, slug):
     """the newest predictions file for the part, and the prediction numbers in its table"""
-    files = sorted(glob.glob(os.path.join(root, 'checks', 'predictions', '*%s*.md' % slug)),   # by date, then written last: two on one day sort by name wrong (11-14)
+    files = sorted(glob.glob(os.path.join(root, CHECKS, 'predictions', '*%s*.md' % slug)),   # by date, then written last: two on one day sort by name wrong (11-14)
                    key=lambda f: (os.path.basename(f)[:10], os.path.getmtime(f)))
     if not files:
         return None, set(), False
@@ -87,7 +90,7 @@ def _nums(cell):
 def loose_ends(root=ROOT, skip=None):
     """[(file, #, why)] for every prediction row in every file but skip (this print's own) without an answer"""
     out = []
-    for f in sorted(glob.glob(os.path.join(root, 'checks', 'predictions', '*.md'))):
+    for f in sorted(glob.glob(os.path.join(root, CHECKS, 'predictions', '*.md'))):
         if skip and os.path.abspath(f) == os.path.abspath(skip):
             continue
         text = open(f, encoding='utf-8').read()
@@ -117,11 +120,11 @@ def loose_ends(root=ROOT, skip=None):
 def gate(part, root=ROOT):
     """(reasons that block, notes for Zach, rows). No reasons is a pass"""
     bad, notes = [], []
-    index = os.path.join(root, 'checks', 'measures', 'index.csv')
+    index = os.path.join(root, CHECKS, 'measures', 'index.csv')
     entry = next((r for r in rows(index) if r['part'] == part), None) if os.path.exists(index) else None
     if not entry:
         return ['A  %s is not in checks/measures/index.csv' % part], notes, []
-    manifest = os.path.join(root, 'checks', 'measures', part + '.csv')
+    manifest = os.path.join(root, CHECKS, 'measures', part + '.csv')
     if not os.path.exists(manifest):
         return ['A  no manifest: checks/measures/%s.csv' % part], notes, []
     if not os.path.exists(os.path.join(root, entry['generator'])):
@@ -134,7 +137,7 @@ def gate(part, root=ROOT):
         bad.append('G  the newest predictions (%s) are already scored: write this print\'s before it starts' % os.path.basename(pfile))
     for f, n, why in loose_ends(root, skip=pfile if pfile and not scored else None):
         bad.append('I  %s #%d is unanswered: %s' % (os.path.basename(f), n, why))
-    reg = os.path.join(root, 'checks', 'registry.csv')
+    reg = os.path.join(root, CHECKS, 'registry.csv')
     row = next((r for r in rows(reg) if r['id'] == entry['registry']), None) if os.path.exists(reg) else None
     if not row:
         bad.append('H  check %s is not in checks/registry.csv' % (entry['registry'] or '(none named)'))
@@ -187,7 +190,7 @@ def report(part, root=ROOT, gcode='', quiet=False):
 
 
 def log(part, verdict, gcode, why):
-    p = os.path.join(ROOT, 'checks', 'gate_log.csv')
+    p = os.path.join(ROOT, CHECKS, 'gate_log.csv')
     new = not os.path.exists(p)
     with open(p, 'a', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
@@ -221,18 +224,18 @@ def control():
 
     def build(manifest=clean, pred='| # | Observable |\n|---|---|\n| 1 | holds |\n', status='legacy', index=True, gen=True, old=old_ok):
         shutil.rmtree(tmp, ignore_errors=True)
-        os.makedirs(os.path.join(tmp, 'checks', 'measures')); os.makedirs(os.path.join(tmp, 'checks', 'predictions')); os.makedirs(os.path.join(tmp, 'twin'))
+        os.makedirs(os.path.join(tmp, CHECKS, 'measures')); os.makedirs(os.path.join(tmp, CHECKS, 'predictions')); os.makedirs(os.path.join(tmp, 'twin'))
         if index:
-            open(os.path.join(tmp, 'checks', 'measures', 'index.csv'), 'w').write('part,generator,registry,predictions,note\nwidget,twin/widget.py,K99,widget,\n')
+            open(os.path.join(tmp, CHECKS, 'measures', 'index.csv'), 'w').write('part,generator,registry,predictions,note\nwidget,twin/widget.py,K99,widget,\n')
         if manifest is not None:
-            open(os.path.join(tmp, 'checks', 'measures', 'widget.csv'), 'w').write(manifest)
+            open(os.path.join(tmp, CHECKS, 'measures', 'widget.csv'), 'w').write(manifest)
         if pred is not None:
-            open(os.path.join(tmp, 'checks', 'predictions', '2026-01-01-widget.md'), 'w').write(pred)
+            open(os.path.join(tmp, CHECKS, 'predictions', '2026-01-01-widget.md'), 'w').write(pred)
         if old is not None:
-            open(os.path.join(tmp, 'checks', 'predictions', '2025-12-01-gadget.md'), 'w').write(old)
+            open(os.path.join(tmp, CHECKS, 'predictions', '2025-12-01-gadget.md'), 'w').write(old)
         if gen:
             open(os.path.join(tmp, 'twin', 'widget.py'), 'w').write('')
-        open(os.path.join(tmp, 'checks', 'registry.csv'), 'w').write('id,status\nK99,%s\n' % status)
+        open(os.path.join(tmp, CHECKS, 'registry.csv'), 'w').write('id,status\nK99,%s\n' % status)
         return gate('widget', tmp)[0]
 
     ok = True
@@ -261,7 +264,7 @@ def control():
               ('H', 'the check is not registered', dict(status='legacy', index=True, manifest=clean, pred='| 1 | x |\n')), ('H', 'the check is broken', dict(status='broken'))]
     for code, what, kw in plants:
         if what == 'the check is not registered':
-            build(); open(os.path.join(tmp, 'checks', 'registry.csv'), 'w').write('id,status\nK01,legacy\n'); b = gate('widget', tmp)[0]
+            build(); open(os.path.join(tmp, CHECKS, 'registry.csv'), 'w').write('id,status\nK01,legacy\n'); b = gate('widget', tmp)[0]
         else:
             b = build(**kw)
         good = any(x.startswith(code) for x in b); ok &= good
@@ -282,7 +285,7 @@ if __name__ == '__main__':
     if '--control' in a:
         sys.exit(0 if control() else 1)
     if '--all' in a:
-        parts = [r['part'] for r in rows(os.path.join(ROOT, 'checks', 'measures', 'index.csv'))]
+        parts = [r['part'] for r in rows(os.path.join(ROOT, CHECKS, 'measures', 'index.csv'))]
         sys.exit(0 if all([report(p) for p in parts]) else 1)
     if not a:
         sys.exit(__doc__)

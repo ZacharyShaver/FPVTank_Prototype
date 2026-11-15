@@ -3,7 +3,7 @@
 the print meshes, like plate3mf.py; every object is read back through the mesh report.
 Writes out/print/plate_full_camposts.3mf. The older plate (plate3mf.py) is superseded but still built:
 the rev-2 checks read it."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import re, zipfile
 import numpy as np

@@ -16,7 +16,9 @@ import numpy as np
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
-GCODE = os.path.join(ROOT, '..', 'head-v2', 'out', 'gcode', 'tumble_bodies_E123_orca_PLA_4h23m.gcode')
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
+import config
+GCODE = os.path.join(config.OUT, 'gcode', 'tumble_bodies_E123_orca_PLA_4h23m.gcode')
 SKIP = ('Support', 'Support interface', 'Brim', 'Skirt', 'Custom', 'Prime tower')
 G_PER_MM = np.pi * (1.75 / 2) ** 2 * 1.24e-3                          # grams per mm of 1.75 mm PLA
 # bed -> model frame, from each object's EXCLUDE_OBJECT polygon: its centre, and which way the spacer (model +X,

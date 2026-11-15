@@ -14,7 +14,7 @@ dropped 4.3; the gears, the servo, the floor plate and the tab block didn't move
     python head-v2/fixes/wire_route_r2.py
     python head-v2/checks/wire_route.py                           # rounds 1 and 2, with controls
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import cadquery as cq
@@ -26,7 +26,7 @@ from wire_route_r1 import tube_solid
 from pan_print_set import OUT
 
 OLD = os.path.join(OUT, 'superseded - set 3 before wire lane')
-NEW = os.path.join(config.REPO, 'head-v2', 'generator', 'pan-coil-b', 'fusion')
+NEW = os.path.join(config.GENERATOR, 'pan-coil-b', 'fusion')
 
 
 def objtris(path):

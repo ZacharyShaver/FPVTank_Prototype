@@ -1,6 +1,6 @@
 """The generator's mesh report on every print mesh and every object in the 3MF plate. Control: Zach's
 own exports, which carry self-intersections and non-manifold edges."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import glob, re, zipfile
 import numpy as np

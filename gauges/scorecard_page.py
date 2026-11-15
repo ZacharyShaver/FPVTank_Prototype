@@ -6,7 +6,7 @@ data, the computed values, the theme's colours and spacing). Zach: "having gauge
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 
 DASH = os.path.join(config.GAUGES_OUT, 'dash')

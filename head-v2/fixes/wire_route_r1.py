@@ -20,7 +20,7 @@ The parts are the generator's (tree_parts_b: WIRE_*, wire_tube(), stub()). Run f
     python head-v2/fixes/wire_route_r1.py
     python head-v2/checks/wire_route.py                                # the check, with its controls
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import filecmp, shutil, zipfile
 import numpy as np
@@ -39,10 +39,10 @@ import ball_minus_cup as CUP
 
 OLD_DIR = os.path.join(OUT, 'superseded - cradle before the blended ridge (printed 2026-10-02)')
 OLD_WITH = ('plate_wire_route_r1.3mf', 'wire_route_r1.png')    # moved with it: they show the old cradle
-STUB_SRC = os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'print', 'stub.stl')
+STUB_SRC = os.path.join(config.GENERATOR, 'tree-parts-b', 'print', 'stub.stl')
 PLATE = os.path.join(OUT, 'plate_wire_route_r1.3mf')
 SPOT = {'cradle': (-40, 30), 'stub': (50, 45), 'ball_minus_cup': (40, -40)}
-BALL_MINUS = os.path.join(config.REPO, 'head-v2', 'fusion', 'rev2-2026-09-27', 'ball_minus_revised_27.stl')
+BALL_MINUS = os.path.join(config.HEAD, 'fusion', 'rev2-2026-09-27', 'ball_minus_revised_27.stl')
 
 
 def tube_solid(line, r):

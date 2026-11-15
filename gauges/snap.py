@@ -34,7 +34,7 @@ for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
     os.environ.setdefault(_v, '1')
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import gauges as GG, robots as RB, body as B, body_tree as T, frame as FR
 
 SIGMA_ULT, SF, ETA = 25.0, 2.0, 0.7       # MPa (printed PLA across its layers*), safety factor*, bending efficiency at half fill*

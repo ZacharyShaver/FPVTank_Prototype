@@ -1,5 +1,5 @@
 """Verify rev 2 (snap pins). Negative controls: the same rows on Zach's originals."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import time
 import numpy as np

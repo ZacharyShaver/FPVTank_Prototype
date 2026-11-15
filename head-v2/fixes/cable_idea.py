@@ -11,7 +11,7 @@ fit_view.py packs what this writes: the cable tube, the stub and the joint cover
 tilt servo. The points are hand-placed along material measured on the generator's fork SDF; the
 tunnels themselves aren't checked yet.
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import numpy as np
 
 CABLE_R = 1.5                       # the lead drawn round; it is ~3 x 1 flat (Zach: "3mm")

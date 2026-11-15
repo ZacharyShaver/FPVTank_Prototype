@@ -7,7 +7,7 @@ The cradle is the generator's (tree_parts_b.fork; CHUTE_T and chute() are the ch
     python head-v2/fixes/cradle_chute.py
     python head-v2/checks/plug_passage.py                          # the check, with its control
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import filecmp, shutil, zipfile
 import numpy as np

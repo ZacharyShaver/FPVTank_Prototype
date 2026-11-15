@@ -16,7 +16,9 @@ to act).
 import os, sys, json, base64
 os.environ['SCORPION_CAP'] = 'capability_250'
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', 'research', 'tumble')]
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools')); sys.path.insert(0, HERE)
+import config
+sys.path.insert(sys.path.index(HERE) + 1, config.TUMBLE)        # research/tumble right behind this folder, as before
 import numpy as np
 from scipy.spatial import ConvexHull
 import config

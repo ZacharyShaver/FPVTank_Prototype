@@ -3,6 +3,11 @@
 Every script starts by importing this. It puts tools/, head-v2/fixes/ and the head-v2 generator on
 sys.path, so a script runs from anywhere:  python head-v2/checks/check_snap.py
 
+A script finds this file by walking up from its own folder until it sees tools/config.py (the one line that
+starts `sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents ...`). It doesn't count
+folders, so a script keeps working when its folder moves. Every folder that another folder reaches into has a
+name below; scripts use the name, never the folder's spelling (docs/reorg-2026-11/PLAN.md, phase 1).
+
 The generator lives in head-v2/generator/ (moved from FPVTank_Control in phase B, 2026-09-27). Its
 scripts find their output folders by relative paths (generators/../tree-parts-b), so the tree moved
 whole. Bytecode caching stays off so no .pyc files land beside the generator."""
@@ -13,30 +18,40 @@ sys.dont_write_bytecode = True
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 
+# The camera head, v2, and the folders inside it that other code opens.
+HEAD = os.path.join(REPO, 'head-v2')
+GENERATOR = os.path.join(HEAD, 'generator')
+HEAD_CHECKS = os.path.join(HEAD, 'checks')
+
 # The generator: tree_parts.py (variant A: servo and horn constants), tree_parts_b.py (variant B:
 # the frame, the nest SDF B.fork, bearing and servo-stack numbers) and tree_parts.report (the mesh
 # health report). CAMERA holds camera_dummy.step/.stl, which the generator builds.
-GEN = os.path.join(REPO, 'head-v2', 'generator', 'generators')
-CAMERA = os.path.join(REPO, 'head-v2', 'generator', 'camera')
+GEN = os.path.join(GENERATOR, 'generators')
+CAMERA = os.path.join(GENERATOR, 'camera')
 
 # Zach's Fusion export the fixes apply to. His model is the source of truth; a new revision gets a
 # new folder next to this one. FUSION stays on rev 1 because build_all.py and the rev-1 regression rows
 # rebuild from it. His rev 2 (2026-09-27, fusion/rev2-2026-09-27/) already has those fixes booleaned in;
 # its scripts read it directly (fixes/campost_rev2.py: BALL_PLUS, BALL_MINUS).
-FUSION = os.path.join(REPO, 'head-v2', 'fusion', 'rev1-2026-09-24')
+FUSION = os.path.join(HEAD, 'fusion', 'rev1-2026-09-24')
 ZACH = {'ball_plus': 'BODY_NUMBA1 (1) (1).stl',
         'ball_minus': 'ball_minus_revised.stl',
         'post': 'ball_servo_post_revised.stl'}
 
 # Everything the fixes write. Untracked: regenerate it, don't commit it.
-OUT = os.path.join(REPO, 'head-v2', 'out')
+OUT = os.path.join(HEAD, 'out')
 PRINT = os.path.join(OUT, 'print')
-FIXES = os.path.join(REPO, 'head-v2', 'fixes')
+FIXES = os.path.join(HEAD, 'fixes')
+
+# The chassis: v1 as used on the robot (with Zach's body exports), v2 the Scorpion body designs.
+CHASSIS1 = os.path.join(REPO, 'chassis-v1')
+CHASSIS2 = os.path.join(REPO, 'chassis-v2')
 
 # The requirement gauges (gauges/README.md) and the research sims they build on. GAUGES_OUT is untracked.
 GAUGES = os.path.join(REPO, 'gauges')
 GAUGES_OUT = os.path.join(GAUGES, 'out')
-TUMBLE = os.path.join(REPO, 'research', 'tumble')
+RESEARCH = os.path.join(REPO, 'research')
+TUMBLE = os.path.join(RESEARCH, 'tumble')
 # The search whose finalists the gauge pages show (gauges/view.py, gauges/export.py). The shape study since 2026-10-28,
 # when G4-G7 went on the scorecard: its T3 is the design the targets are read against (the body search's before).
 GAUGES_CURRENT = os.path.join(GAUGES_OUT, 'search_shape')
@@ -45,6 +60,11 @@ GAUGES_CURRENT = os.path.join(GAUGES_OUT, 'search_shape')
 # The real twin (2026-11-03): printed parts that test the sim's numbers against the real robot. TWIN_OUT is untracked.
 TWIN = os.path.join(REPO, 'twin')
 TWIN_OUT = os.path.join(TWIN, 'out')
+
+# The check library and the print gate (checks/README.md), and the records the timeline page is built from.
+CHECKS = os.path.join(REPO, 'checks')
+DECISIONS = os.path.join(REPO, 'docs', 'decisions.md')
+TIMELINE = os.path.join(REPO, 'docs', 'timeline')
 
 
 # Zach's Creality K2 Pro: its stock Moonraker (Klipper's HTTP API), on his LAN, no login. tools/k2.py
@@ -83,6 +103,10 @@ def out(*parts):
 
 if not os.path.isfile(os.path.join(GEN, 'tree_parts_b.py')):
     raise SystemExit('tools/config.py: no generator at %s' % GEN)
+# tools/ first, then the generator, then fixes/, ahead of whatever the script had put on sys.path. Moved to the front
+# even when already there: gauges/ and tools/ both have an export.py, and fixes/ and gauges/ both have a snap.py, so
+# the order decides which one a script gets. Before 2026-11-15 the order hung on how the script had spelled tools/.
 for _p in (FIXES, GEN, TOOLS):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+    while _p in sys.path:
+        sys.path.remove(_p)
+    sys.path.insert(0, _p)

@@ -1,5 +1,5 @@
 """Cut along the tilt axis: cradle collar, bearing, post, ball hub, servo. Your post (pressed on) vs v3 (screw tight)."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import matplotlib; matplotlib.use('Agg')

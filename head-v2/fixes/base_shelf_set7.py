@@ -17,7 +17,7 @@ are read from Orca's own G-code with his settings: the old base's slice is the c
     python tools/orca.py head-v2/out/print-pan/shelf_ring.stl --name shelf_ring_set7
     python head-v2/fixes/base_shelf_set7.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import glob, re, shutil
 import numpy as np

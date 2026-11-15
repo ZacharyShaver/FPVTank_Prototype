@@ -8,7 +8,7 @@ Rev 2 = Zach's Fusion rev 1 plus the fixes, with the board on the front of his w
 servo case top on his plate at Y 21.2357. Every 'fixed' number has its negative control beside it:
 the same check on Zach's original parts (or on the first pins), which must read nonzero where noted.
 Each check's full output is in head-v2/out/logs/."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import json, subprocess, time
 from record import PATH

@@ -12,7 +12,7 @@ Frame: x along the patch, y across, z up from the floor's underside. * = picked,
 """
 import base64, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import numpy as np
 import cadquery as cq
 import config

@@ -6,7 +6,7 @@
   - the heads' farthest point vs the ball's own radius;
   - the ball_plus STEP round trip from the sewn STL vs from the exact BREP (which loses volume).
 Needs head-v2/out/ from build_all.py (campost.py, export_campost.py, step_models.py)."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import time
 import numpy as np

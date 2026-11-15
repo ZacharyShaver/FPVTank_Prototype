@@ -4,7 +4,7 @@ board). Exact: the nest's own SDF at points on each surface, as ball_nest.py and
 Controls: the shipped halves, and the superseded photo camera at Z 52.
     python head-v2/checks/rev2_nest.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import B

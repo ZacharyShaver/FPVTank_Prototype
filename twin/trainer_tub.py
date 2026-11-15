@@ -16,9 +16,9 @@ The checks place Zach's parts where the sim does, his ESC at his caliper size (t
 import os, sys
 os.environ['SCORPION_LEGS'] = 'wheels'
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
-sys.path[:0] = [os.path.join(config.REPO, 'chassis-v2'), config.TUMBLE, config.GAUGES, HERE]
+sys.path[:0] = [config.CHASSIS2, config.TUMBLE, config.GAUGES, HERE]
 import numpy as np
 import cadquery as cq
 import rugged as R

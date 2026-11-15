@@ -20,7 +20,7 @@ import os, sys, math
 os.environ.setdefault('SCORPION_SEARCH', 'search_hills')
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import robots as RB, search as S
 

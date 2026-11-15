@@ -18,7 +18,7 @@ counting, as push.
 import os, sys, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import gauges as GG, robots as RB
 
 SLED = (0.15, 0.15, 0.03)                 # half-sizes, m

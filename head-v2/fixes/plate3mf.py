@@ -1,6 +1,6 @@
 """Tidy every print STL (the same needle repair as before), then write the plate 3MF by hand from the
 tidied meshes: one object per part, the pin as one object placed four times."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import zipfile, re
 import numpy as np

@@ -14,7 +14,7 @@ All three zero: it drops onto any piece of the real floor.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 sys.path.insert(0, HERE)
 import cadquery as cq
 from peg_test import rect, vol, FLOOR, PITCH

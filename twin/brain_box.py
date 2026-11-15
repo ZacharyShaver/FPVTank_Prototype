@@ -10,7 +10,7 @@ Frame: x 0 at the back to 250 at the nose, y across (0 on the centre line, +y th
 """
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 sys.path.insert(0, HERE)
 import numpy as np
 import cadquery as cq

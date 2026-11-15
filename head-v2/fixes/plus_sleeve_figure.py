@@ -1,7 +1,7 @@
 """Picture for the +Y sleeve hand-off (2026-10-03): out/print-rev2/plus_sleeve.png. Left, the section through the
 tilt axis today; middle, the same with the hub as a sleeve; right, looking into the socket from +Y (Y 23.5):
 the key's flat and the notch for the servo's gear bump. Real meshes, after fixes/plus_sleeve.py."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import matplotlib; matplotlib.use('Agg')
@@ -35,7 +35,7 @@ def paint(ax, layers, lo, hi, axis, val, h=0.06):
 
 
 if __name__ == '__main__':
-    cradle = obj(os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'fork.obj'))
+    cradle = obj(os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'fork.obj'))
     post = load_stl(config.out('ball_servo_post_v3.stl'))
     now, new = load_stl(os.path.join(O, 'ball_plus_rev2.stl')), load_stl(os.path.join(O, 'ball_plus_sleeve.stl'))
     sl = load_stl(os.path.join(O, 'sleeve.stl'))

@@ -26,7 +26,7 @@ A part is out of place when it ends more than OUT_MM* from where it started, in 
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tools')]
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools')); sys.path.insert(0, HERE)
 import numpy as np
 import mujoco as mj
 import config

@@ -2,7 +2,7 @@
 ADD_* = Join, CUT_* = Cut, *_plus_* on ball_plus, *_minus_* on ball_minus -- do the ADDs first.
 snap_tools_for_fusion.step also carries the three pins seated in place (PIN_*); post_v3_tools_for_fusion.step
 is the post's changes, on his post."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import cadquery as cq
 import build_snap, post3

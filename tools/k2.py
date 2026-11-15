@@ -93,7 +93,7 @@ def main():
         print('uploaded', r['item']['path'])
     elif a.cmd == 'start':
         bypass = False
-        gate = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'checks', 'print_gate.py')
+        gate = os.path.join(config.CHECKS, 'print_gate.py')
         if a.part:
             r = subprocess.run([sys.executable, gate, a.part, '--for', a.arg])
             if r.returncode != 0:                                   # fails closed: a crash in the gate is a refusal too

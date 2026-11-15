@@ -15,7 +15,7 @@ import os, sys, pickle
 import numpy as np
 from skimage import measure
 HERE = os.path.dirname(os.path.abspath(__file__)); PROTO = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(PROTO, 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 from zr import zrender
 from PIL import Image, ImageDraw, ImageFont
 

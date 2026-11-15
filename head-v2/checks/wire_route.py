@@ -36,7 +36,7 @@ Round 2 (the pan coil):
 
     python head-v2/checks/wire_route.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from vox import load_stl, voxelize
@@ -49,7 +49,7 @@ import campost_rev2 as R2
 PROBE = 2.2                        # crimp ~1.8 across its corners + two 1.3 wires, half of ~4.4
 WALL_MIN = 0.6
 GAP_MIN = 0.3                      # a turning bearing ring to anything fixed
-BALL_MINUS = os.path.join(config.REPO, 'head-v2', 'fusion', 'rev2-2026-09-27', 'ball_minus_revised_27.stl')
+BALL_MINUS = os.path.join(config.HEAD, 'fusion', 'rev2-2026-09-27', 'ball_minus_revised_27.stl')
 
 
 def at(fn, Q):

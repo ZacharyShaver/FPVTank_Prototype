@@ -16,7 +16,7 @@ Then:
 Nothing collides (every geom has contype 0): the joints hold the parts together, and MuJoCo would
 collide the cradle as its convex hull, which swallows the ball. Joint limits stand in for the stops.
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import contextlib
 import numpy as np
@@ -24,7 +24,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 MESHES = os.path.join(OUT, 'meshes')
-GEN = os.path.join(config.REPO, 'head-v2', 'generator')
+GEN = config.GENERATOR
 H = 52.0                                     # tilt axis height (B.H)
 
 # ---- masses, grams. ALL GUESSES until Zach reads the slicer: set the filament to PETG-GF, slice each

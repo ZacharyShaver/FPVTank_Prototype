@@ -9,7 +9,7 @@ centred between its holes). Controls beside each number:
 Needs out/rev2/ from fixes/campost_rev2.py. Numbers go to regression.json under r2_*.
     python head-v2/checks/check_campost_rev2.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import time
 import numpy as np

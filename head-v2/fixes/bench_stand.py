@@ -23,7 +23,7 @@ fit view), and prints the checks.
 
     python head-v2/fixes/bench_stand.py [--checks]      # --checks: the checks only, no STL
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from skimage import measure

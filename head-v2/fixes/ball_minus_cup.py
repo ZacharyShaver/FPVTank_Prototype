@@ -19,7 +19,7 @@ Y -19.0, 0.9 short of the board.
 Writes out/rev2/ball_minus_cup.brep; the print STL and the tool STEP come from wire_route_r1.py.
     python head-v2/fixes/ball_minus_cup.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import tree_parts_b as B

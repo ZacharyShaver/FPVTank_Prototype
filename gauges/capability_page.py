@@ -7,7 +7,7 @@ every design screened, each design with a little model (a side view, and a 3D vi
 import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import capability as CA, knobs as K, knobs_page as KP, gauges as GG, robots as RB
 
 TEMPLATE = os.path.join(HERE, 'capability_page.tmpl.html')

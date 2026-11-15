@@ -8,7 +8,7 @@ The design comes from the current search's finals (tools/config.py GAUGES_CURREN
 import os, sys, math, pickle, subprocess
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 sys.path.insert(0, config.TUMBLE)
 import gauges as G, robots as RB

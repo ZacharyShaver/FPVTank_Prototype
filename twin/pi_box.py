@@ -17,7 +17,7 @@ side, z up. The lid's download frame has its outside face at z 0 and its clips p
 """
 import base64, json, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import pymeshlab as ml

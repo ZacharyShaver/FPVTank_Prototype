@@ -4,7 +4,7 @@
 Posts orange, the real board green, placed where the pins put it. Run after export_campost_rev2.py.
     python head-v2/fixes/figure_rev2.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from PIL import Image, ImageDraw

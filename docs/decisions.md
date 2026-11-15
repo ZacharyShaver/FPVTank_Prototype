@@ -3,6 +3,19 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-11-15 (evening): An umbrella layout; scripts find the repo root by looking
+
+Zach's rule: "Top level folders should encapsulate multiple ideas, it makes it easier on both of us and others." He moved the
+folders by hand that morning; the move broke every script (`tools/config.py` exits on import) and left the third-party files
+unignored, so it was put back the same day and planned instead (`docs/reorg-2026-11/PLAN.md`). His three calls: `process/` is all
+of how the work is done (`checks/`, plus `decisions.md`, `lessons/`, `audit/`, `timeline/` and `measure-sheets/` out of `docs/`);
+`twin/` goes to `builds/` whole, because it is the parts he prints; `reference/` stays at the top level. The root goes from 13
+folders to 7. Phase 1 is done and nothing has moved: 120 lines that found `tools/` by counting folders now walk up until they see
+`tools/config.py`, and every folder another folder reaches into has a name there. It turned up that the import order had hung on
+how a script spelled `tools/` (`gauges/` and `tools/` both have an `export.py`); `config.py` now always puts its three folders
+first. Proof: the head-v2 hand-off and the six gate parts rebuild byte for byte, the regression and the gate verdicts are the same,
+and all 225 guarded scripts load the same files as before.
+
 ## 2026-11-15 (afternoon, later): Screws through the end peg spots; the pack box 138 inside
 
 Zach: "a hole straight through the middle of the peg into the floor. if it completely removes the peg its fine ... try to find an

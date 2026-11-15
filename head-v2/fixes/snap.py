@@ -5,7 +5,7 @@ neck the pin's flats key into, then a wider catch the barb springs out into. The
 45 deg cone, so the halves pull apart again by hand -- the ball gets opened a lot.
 
 Sizes are driven by the posts: the rear posts are 8.0 across, so the catch (5.6) leaves 1.2 of wall."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import cadquery as cq

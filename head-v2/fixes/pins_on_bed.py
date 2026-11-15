@@ -4,7 +4,7 @@ is loose on their curved noses, so they came out 0.50-0.59 mm above z = 0 -- in 
 
 Runs after plate3mf.py (which needle-repairs them) and drops the repaired meshes, in the same order the
 hand-off was fixed in. The copies in out/ itself become the same files as out/print/, as in the hand-off."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import shutil
 from export import drop_to_bed, health

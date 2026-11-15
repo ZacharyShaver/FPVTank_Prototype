@@ -11,7 +11,7 @@ which turns with the ball.
 The 0.93 and ~1.8 above are the old session's first figures. checks/reach_check.py measures the slide
 from the nest's own SDF: 0.60 each way, and 2.13 mm of spline in Zach's post with the ball pushed away.
 Those are the numbers in the print-set README and the regression table."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import *

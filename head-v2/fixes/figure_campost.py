@@ -1,6 +1,6 @@
 """Camera-post picture sheet (out/camera_posts.png), drawn from the exported files: before/after outside,
 head-on at the lower hole, the cut along it, and the two posts as printed."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import matplotlib; matplotlib.use('Agg')

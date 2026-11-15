@@ -23,6 +23,7 @@ import rugged as R
 R.CAGE = False
 import tail_arms as TA
 from tail_arms import C, YC, OUT
+import config                       # already loaded by rugged; its name for research/
 IR = TA.IR
 WHEELS = R.LEGS == 'wheels'
 if WHEELS: import wheels as W
@@ -321,7 +322,7 @@ if __name__ == '__main__':
     D = analyse(M, it); D['before'] = {k: B[k] for k in ('rests', 'contact', 'climb', 'climb_arm', 'ends', 'mass', 'belly', 'size', 'drive_g')
                                        + (('terrain', 'wheels') if VS4 else ())}
     D['wheels'] = W.numbers(M); D['shop'] = W.SHOP; D['estop_gap'] = estop_gap(M)
-    bj = os.path.join(HERE, '..', 'research', 'results', 'chassis3', 'built.json')    # research/tumble/built3.py: down steps
+    bj = os.path.join(config.RESEARCH, 'results', 'chassis3', 'built.json')    # research/tumble/built3.py: down steps
     if STEP and os.path.exists(bj):
         r_ = json.load(open(bj))['results']; D['stepres'] = {k: dict(down=v['down'], stuck=v['stuck']) for k, v in r_.items()}
     if SIX:                                                             # each motor's share, six against four (same gauge)

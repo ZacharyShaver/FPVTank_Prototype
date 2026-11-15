@@ -19,7 +19,7 @@ AT is a line-up for inspecting, not a layout. * = picked, for Zach to OK or meas
 """
 import json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 sys.path.insert(0, HERE)
 import numpy as np
 import cadquery as cq

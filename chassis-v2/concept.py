@@ -11,7 +11,7 @@ legs and his body are placed exactly (by their screw holes); everything new is a
 """
 import os, sys, json, base64, glob, time
 import numpy as np
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'tools')))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import cadquery as cq
 import pymeshlab as ml
@@ -19,10 +19,10 @@ from vox import load_stl, load_obj, _scan
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
 R = config.REPO
-FF = os.path.join(R, 'chassis-v1', 'from_fusion', 'TEST-PRINT-2_Configuration 1_')
+FF = os.path.join(config.CHASSIS1, 'from_fusion', 'TEST-PRINT-2_Configuration 1_')
 RV = os.path.join(R, 'reference', 'fpv-rover-v2')
-G = os.path.join(R, 'head-v2', 'generator', 'pan-coil-b', 'fusion')
-FORK = os.path.join(R, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'fork.obj')
+G = os.path.join(config.GENERATOR, 'pan-coil-b', 'fusion')
+FORK = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'fork.obj')
 BALL = [os.path.join(config.OUT, 'rev2', k) for k in ('_fig_ball_plus.stl', '_fig_ball_minus_cup.stl')]
 PCA = os.path.join(R, 'reference', 'pca9685', 'PCA9685 16-Channel Servo Driver - Adafruit.step')
 

@@ -9,7 +9,7 @@ Why ball_plus is sewn from the STL and not written from its BREP: the BREP (Zach
 camera tubes' exact surfaces) passes BRepCheck and meshes to a clean, correctly-sized STL, but ShapeFix and
 every STEP reader "repair" it and lose 490 mm3. The sewn STL -- all planar facets, like his own export --
 round-trips exactly. checks/check_campost.py keeps both numbers as a regression row."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import cadquery as cq
 from campost import TUBES, BARBS

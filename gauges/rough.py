@@ -19,7 +19,7 @@ and the gauge is about the shape, not the tyres.
 import os, sys, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+sys.path.insert(0, HERE); import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import gauges as GG, robots as RB
 
 AMPS = (10, 20, 30, 40, 50, 60, 80, 100, 120, 150)   # mm: the rungs, the tallest rock a field may have

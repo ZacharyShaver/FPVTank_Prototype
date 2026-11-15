@@ -1,7 +1,7 @@
 """Rev 2 as meshes. In Zach's frame (to overlay on his design, and for the checks): both halves, needle-
 repaired, and post v3. The pins with the stop and the test block, lying the way they print. The three
 meshes the pin-stop picture cuts through. Then the mesh report on everything a person gets."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import *

@@ -16,7 +16,7 @@ fit where it sits, and can it and the 6704 get there? Each row has its negative 
 
     python head-v2/checks/plus_sleeve_fit.py      # after fixes/plus_sleeve.py; about 1 min
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -27,7 +27,7 @@ from vox import load_stl, _scan
 
 H = 52.0
 O = os.path.join(config.OUT, 'plus-sleeve')
-TREE = os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion')
+TREE = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion')
 
 
 def obj(p):

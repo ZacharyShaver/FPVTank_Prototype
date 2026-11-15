@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <text x="40" y="44" font-size="24" font-weight="600" fill="#1a1a1a">Umbrella layout: 13 top-level folders become 7</text>
+  <text x="40" y="70" font-size="14" fill="#555">Plan only. Nothing has moved. Each line shows where a folder goes.</text>
+
+  <text x="40" y="112" font-size="15" font-weight="600" fill="#555">NOW</text>
+  <text x="560" y="112" font-size="15" font-weight="600" fill="#555">AFTER</text>
+
+  <g font-size="15" fill="#1a1a1a">
+    <!-- left column: y = 140 + 34*i -->
+    <g id="left">
+      <rect x="40" y="124" width="200" height="26" rx="5" fill="#dbe9f9"/><text x="52" y="142">head-v2/</text>
+      <rect x="40" y="158" width="200" height="26" rx="5" fill="#dbe9f9"/><text x="52" y="176">chassis-v1/</text>
+      <rect x="40" y="192" width="200" height="26" rx="5" fill="#dbe9f9"/><text x="52" y="210">chassis-v2/</text>
+      <rect x="40" y="226" width="200" height="26" rx="5" fill="#dbe9f9"/><text x="52" y="244">twin/</text>
+      <rect x="40" y="260" width="200" height="26" rx="5" fill="#dbe9f9"/><text x="52" y="278">archive/</text>
+
+      <rect x="40" y="314" width="200" height="26" rx="5" fill="#dff3e1"/><text x="52" y="332">sim/  (mujoco)</text>
+      <rect x="40" y="348" width="200" height="26" rx="5" fill="#dff3e1"/><text x="52" y="366">gauges/</text>
+      <rect x="40" y="382" width="200" height="26" rx="5" fill="#dff3e1"/><text x="52" y="400">oneclick/</text>
+
+      <rect x="40" y="436" width="200" height="26" rx="5" fill="#fbe7cf"/><text x="52" y="454">checks/</text>
+      <rect x="40" y="470" width="200" height="60" rx="5" fill="#fbe7cf"/><text x="52" y="488">docs/</text>
+      <text x="64" y="508" font-size="13" fill="#555">decisions, lessons, audit,</text>
+      <text x="64" y="524" font-size="13" fill="#555">timeline, measure-sheets</text>
+      <rect x="40" y="538" width="200" height="26" rx="5" fill="#eeeeee"/><text x="52" y="556">docs/  <tspan font-size="13" fill="#555">photos, reorg, plans</tspan></text>
+
+      <rect x="40" y="592" width="200" height="26" rx="5" fill="#eeeeee"/><text x="52" y="610">research/</text>
+      <rect x="40" y="626" width="200" height="26" rx="5" fill="#eeeeee"/><text x="52" y="644">reference/</text>
+      <rect x="40" y="660" width="200" height="26" rx="5" fill="#eeeeee"/><text x="52" y="678">tools/</text>
+    </g>
+
+    <!-- right column -->
+    <rect x="560" y="124" width="400" height="162" rx="8" fill="#dbe9f9" stroke="#3b78c2" stroke-width="1.5"/>
+    <text x="574" y="148" font-size="18" font-weight="600">builds/</text>
+    <text x="660" y="148" font-size="13" fill="#555">parts that get printed</text>
+    <text x="590" y="176">head-v2/     chassis-v1/     chassis-v2/</text>
+    <text x="590" y="204">twin/  <tspan font-size="13" fill="#555">the brain box, pack boxes, Pi box (your call)</tspan></text>
+    <text x="590" y="232">archive/  <tspan font-size="13" fill="#555">superseded builds</tspan></text>
+
+    <rect x="560" y="314" width="400" height="94" rx="8" fill="#dff3e1" stroke="#3f9a4a" stroke-width="1.5"/>
+    <text x="574" y="338" font-size="18" font-weight="600">sim/</text>
+    <text x="630" y="338" font-size="13" fill="#555">the robot in MuJoCo and the requirement gauges</text>
+    <text x="590" y="366">mujoco/     gauges/</text>
+    <text x="590" y="394">oneclick/  <tspan font-size="13" fill="#555">the .bat launchers for gauge runs (my addition)</tspan></text>
+
+    <rect x="560" y="436" width="400" height="94" rx="8" fill="#fbe7cf" stroke="#cc8322" stroke-width="1.5"/>
+    <text x="574" y="460" font-size="18" font-weight="600">process/</text>
+    <text x="668" y="460" font-size="13" fill="#555">all of how the work is done (your call)</text>
+    <text x="590" y="488">checks/     measure-sheets/     timeline/</text>
+    <text x="590" y="516">decisions.md     lessons/     audit/</text>
+
+    <rect x="560" y="538" width="400" height="26" rx="5" fill="#eeeeee"/><text x="574" y="556">docs/  <tspan font-size="13" fill="#555">photos, reorg notes, plans</tspan></text>
+    <rect x="560" y="592" width="400" height="26" rx="5" fill="#eeeeee"/><text x="574" y="610">research/  <tspan font-size="13" fill="#555">unchanged</tspan></text>
+    <rect x="560" y="626" width="400" height="26" rx="5" fill="#eeeeee"/><text x="574" y="644">reference/  <tspan font-size="13" fill="#555">unchanged, top level (your call)</tspan></text>
+    <rect x="560" y="660" width="400" height="26" rx="5" fill="#eeeeee"/><text x="574" y="678">tools/  <tspan font-size="13" fill="#555">unchanged</tspan></text>
+  </g>
+
+  <g stroke-width="1.5" fill="none">
+    <g stroke="#3b78c2">
+      <path d="M240 137 C400 137 400 205 560 205"/><path d="M240 171 C400 171 400 205 560 205"/>
+      <path d="M240 205 L560 205"/><path d="M240 239 C400 239 400 205 560 205"/><path d="M240 273 C400 273 400 205 560 205"/>
+    </g>
+    <g stroke="#3f9a4a">
+      <path d="M240 327 C400 327 400 361 560 361"/><path d="M240 361 L560 361"/><path d="M240 395 C400 395 400 361 560 361"/>
+    </g>
+    <g stroke="#cc8322">
+      <path d="M240 449 C400 449 400 483 560 483"/><path d="M240 500 C400 500 400 483 560 483"/>
+    </g>
+    <g stroke="#aaaaaa">
+      <path d="M240 551 L560 551"/><path d="M240 605 L560 605"/><path d="M240 639 L560 639"/><path d="M240 673 L560 673"/>
+    </g>
+  </g>
+
+  <text x="40" y="726" font-size="13" fill="#555">Order of work: first every script learns to find the repo root by looking for tools/config.py (no files move),</text>
+  <text x="40" y="744" font-size="13" fill="#555">then the folders move in one commit of renames. The same checks run before and after each step.</text>
+</svg>

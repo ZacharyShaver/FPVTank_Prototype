@@ -17,7 +17,7 @@ prongs flex in v. A post prints on its -u flat, so the pin sits on the bed and t
 
 Source: out/BODY_NUMBA1_snap.stl (rev 2, from export_snap.py), sewn -- the same mesh the hand-off shipped.
 Writes out/ball_plus_camposts.brep and out/camera_post_<upper|lower>_<soft|medium|firm>.brep."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import B, bx, cyl, fuse, cut, common, moved

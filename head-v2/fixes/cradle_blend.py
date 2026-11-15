@@ -12,7 +12,7 @@ every lump of plastic the new cradle adds or removes, then draws the before/afte
     python head-v2/fixes/cradle_blend.py                          # this
     python head-v2/checks/wire_route.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from scipy import ndimage
@@ -25,7 +25,7 @@ from pan_print_set import OUT
 from wire_route_r1 import OLD_DIR
 
 K_OLD, K_NEW = 1.5, B.CONDUIT_K
-OBJ = os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'fork.obj')   # head frame
+OBJ = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'fork.obj')   # head frame
 ST = 0.4
 
 

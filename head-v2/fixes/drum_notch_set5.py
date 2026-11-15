@@ -11,7 +11,7 @@ The wires' drawn path is the widest one row 7's flood fill finds (pan_coil_b.HAN
     python head-v2/fixes/pan_print_set.py
     python head-v2/fixes/drum_notch_set5.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -21,7 +21,7 @@ from wire_route_r2 import objtris
 from pan_print_set import OUT
 
 OLD = os.path.join(OUT, 'superseded - set 4 drum before wire notch', '_viewer_drum_set4.obj')
-NEW = os.path.join(config.REPO, 'head-v2', 'generator', 'pan-coil-b', 'fusion', 'drum.obj')
+NEW = os.path.join(config.GENERATOR, 'pan-coil-b', 'fusion', 'drum.obj')
 
 if __name__ == '__main__':
     fig, axs = plt.subplots(2, 2, figsize=(13, 12))

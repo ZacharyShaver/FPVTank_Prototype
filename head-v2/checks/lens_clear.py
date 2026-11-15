@@ -2,7 +2,7 @@
 Does it clear the NEST through the whole tilt range, and does the nest stay out of the view?
 Exact: the fork's own SDF evaluated at points on the real camera's surface.
 Control: the board where the generator put it (X 8.0)."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import B

@@ -12,7 +12,7 @@ leaves: the edge at Y 18.0 at mid-height, 6.5 mm of plate out to the side wall a
 Writes out/rev2/ball_plus_rev2.brep and prints what the cut did.
     python head-v2/fixes/ball_plus_rev2.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import campost as C
 import campost_rev2 as R

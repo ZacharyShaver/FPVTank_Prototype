@@ -3,7 +3,7 @@ Kept from rev 1: rail notch, servo-slot shave (now stopping short of the rear po
 Dropped from rev 1: the front M3 screw post (a snap pin at the top front replaces it).
 New: fill the old screw holes, a third post top-front, a socket in every post in both halves.
 Rev 1 (screws) is in archive/head-v2-rev1-screws/ -- superseded, don't use it."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import time
 import numpy as np

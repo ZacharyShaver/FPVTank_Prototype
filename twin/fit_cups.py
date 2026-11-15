@@ -17,7 +17,7 @@ cup (HARDWARE.md in FPVTank_Control); the regulators, INA219, WiFi dongle, alarm
 SOURCE says where each size came from; * = a guess.
 """
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import cadquery as cq

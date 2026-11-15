@@ -12,14 +12,14 @@ TUBES_R2 is fitted, not typed in: the bore and catch tools slid until they sit i
 Writes out/rev2/camera_post_<upper|lower>_<grade>.brep. Export: export_campost_rev2.py.
     python head-v2/fixes/campost_rev2.py [--fit]
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import campost as C
 from occ_load import load, vol
 from kit import common
 
-R2 = os.path.join(config.REPO, 'head-v2', 'fusion', 'rev2-2026-09-27')
+R2 = os.path.join(config.HEAD, 'fusion', 'rev2-2026-09-27')
 BALL_PLUS = os.path.join(R2, 'ball_plus_revised_9_27.stl')
 BALL_MINUS = os.path.join(R2, 'ball_minus_revised_27.stl')
 TUBES_R1 = dict(C.TUBES)

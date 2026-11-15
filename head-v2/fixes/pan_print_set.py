@@ -11,7 +11,7 @@ Run the generator first (both slow, both write into head-v2/generator/, untracke
     python head-v2/generator/generators/pan_coil_b_print.py       # drum, base, floor, gear_in, gear_out
     python head-v2/fixes/pan_print_set.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import shutil, zipfile
 import numpy as np
@@ -20,7 +20,7 @@ import tree_parts as TP_
 from export import health
 from zr import zrender
 
-GEN = os.path.join(config.REPO, 'head-v2', 'generator')
+GEN = config.GENERATOR
 SRC = {'cradle': os.path.join(GEN, 'tree-parts-b', 'print', 'fork.stl'),
        'drum': os.path.join(GEN, 'pan-coil-b', 'print', 'drum.stl'),
        'base': os.path.join(GEN, 'pan-coil-b', 'print', 'base.stl'),

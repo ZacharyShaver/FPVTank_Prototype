@@ -2,7 +2,7 @@
 overlap with the test block. Overlap > 0 = something is touching (the barb's back on the neck edge when
 pulled back, the tip on the end cone when pushed in). A run of zeros = free play.
 Negative control: the first pins (no stop), which Zach found sliding 0.75 mm on the test block."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 from kit import *

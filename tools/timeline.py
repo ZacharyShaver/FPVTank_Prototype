@@ -14,8 +14,9 @@ Sources, all in the repo:
 Republish with the Artifact tool and the url in docs/timeline/README.md, so the link stays the same.
 """
 import csv, html, json, os, re, sys
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-T = os.path.join(ROOT, 'docs', 'timeline')
+import config
+ROOT = config.REPO
+T = config.TIMELINE
 AREAS = (('Brain box', r"brain box|pack|esc\b|pi box|pi's box|holder|peg|screw|stack|bay|floor|tub|twin|clip|battery|box prints"),
          ('Sim and gauges', r'gauge|search|sampled|scorecard|knob|tumble|unibody|capability|mujoco|surrogate|drop'),
          ('Body', r'bodies|chassis|hull|wheels|trainer|fender|drivetrain|drive motor'),
@@ -84,7 +85,7 @@ def render(md):
 
 
 def decisions():
-    text = open(os.path.join(ROOT, 'docs', 'decisions.md'), encoding='utf-8').read()
+    text = open(config.DECISIONS, encoding='utf-8').read()
     out = []
     for m in re.finditer(r'^## (\d{4}-\d{2}-\d{2})([^:\n]*): (.+)\n([\s\S]*?)(?=^## |\Z)', text, re.M):
         date, when, title, body = m.group(1), m.group(2).strip(' ()'), m.group(3).strip(), m.group(4).strip()
@@ -98,7 +99,7 @@ def decisions():
 def findings():
     out = []
     for f in ('iterations.csv', 'iterations_live.csv'):
-        for r in rows(os.path.join(ROOT, 'research', 'data', f)):
+        for r in rows(os.path.join(config.RESEARCH, 'data', f)):
             d = (r.get('found_at') or '')[:10]
             if not re.match(r'\d{4}-\d{2}-\d{2}', d):
                 continue

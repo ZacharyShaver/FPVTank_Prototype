@@ -6,7 +6,7 @@ Writes head-v2/out/plus-sleeve/view.html (published as the "Plus Hub Sleeve" art
     python head-v2/fixes/plus_sleeve.py        # first: the cut ball and the sleeve
     python head-v2/fixes/plus_sleeve_view.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import base64, json
 import numpy as np
@@ -14,14 +14,14 @@ import pymeshlab as ml
 import tree_parts as TP_
 
 O = os.path.join(config.OUT, 'plus-sleeve')
-TREE = os.path.join(config.REPO, 'head-v2', 'generator', 'tree-parts-b', 'fusion')
+TREE = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion')
 TEMPLATE = os.path.join(config.FIXES, 'plus_sleeve_view_template.html')
 H = 52.0
 
 
 def servo_stl():
     """his MG90S where post v3 seats it: tower top Y 26.24, the gear bump toward -X (his hub's notch)"""
-    sys.path.insert(0, os.path.join(config.REPO, 'head-v2', 'checks'))
+    sys.path.insert(0, config.HEAD_CHECKS)
     import pan_servo_fit as SF
     M = np.concatenate(SF.mesh())
     S = np.stack([-(M[..., 0] + 5.4), M[..., 1] - 2.16, H - (M[..., 2] - 6.1)], -1)

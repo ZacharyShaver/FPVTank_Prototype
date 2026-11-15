@@ -26,8 +26,8 @@ import rugged as R
 from rugged import cq, cq_tris, cyl_tris, Hm, YC, YL, YR, OUT, C
 import wheels as W
 
-PROTO = os.path.dirname(HERE)
-FIT = os.path.join(PROTO, 'head-v2', 'out', 'fit-view', 'data.js')   # the head's meshes in the head frame (fixes/fit_view.py)
+import config                       # already loaded by rugged; its names for the head's folders
+FIT = os.path.join(config.OUT, 'fit-view', 'data.js')   # the head's meshes in the head frame (fixes/fit_view.py)
 
 # ---- the stand's numbers (head-v2/fixes/bench_stand.py v2 and pan_coil_b), head frame -------------------------------
 TIP = 31.0 * 40 / 60 + 1.0          # pan_coil_b R_IN_G + TOOTH: 21.67
@@ -207,7 +207,7 @@ def clamp_checks(M, HM):
     """the deck ring and the posts against the head, in the head frame (A; B is the same shifted). The base is the
     generator's exact solid (head-v2 pan_coil_b.base), sampled on each post's skin; the cradle from its view mesh.
     Each row has a control that must read the other way."""
-    sys.path.insert(0, os.path.join(PROTO, 'head-v2', 'generator', 'generators'))
+    sys.path.insert(0, config.GEN)
     import pan_coil_b as PC
     rows = []
     zr = R.TDECK - R.Z0H                                                 # the ring's top face (6.6), head frame

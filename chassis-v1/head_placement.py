@@ -11,16 +11,16 @@ Data:
 """
 import os, sys, glob, json, base64
 import numpy as np
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'tools')))
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 from vox import load_stl, load_obj, _scan
 import pymeshlab as ml
 
 HERE = os.path.dirname(os.path.abspath(__file__)); R = config.REPO
 OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
-FF = os.path.join(R, 'chassis-v1', 'from_fusion', 'TEST-PRINT-2_Configuration 1_')
-G = os.path.join(R, 'head-v2', 'generator', 'pan-coil-b', 'fusion')
-FORK = os.path.join(R, 'head-v2', 'generator', 'tree-parts-b', 'fusion', 'fork.obj')
+FF = os.path.join(config.CHASSIS1, 'from_fusion', 'TEST-PRINT-2_Configuration 1_')
+G = os.path.join(config.GENERATOR, 'pan-coil-b', 'fusion')
+FORK = os.path.join(config.GENERATOR, 'tree-parts-b', 'fusion', 'fork.obj')
 BALL = [os.path.join(config.OUT, 'rev2', k) for k in ('_fig_ball_plus.stl', '_fig_ball_minus_cup.stl')]
 
 def b64(a): return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()

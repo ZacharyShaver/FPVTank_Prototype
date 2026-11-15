@@ -15,7 +15,7 @@ See pan_coil_b.BARREL_688, HORN_GEAR. Checks: pan_coil_b_check.py (races_688, bl
     python head-v2/fixes/pan_print_set.py
     python head-v2/fixes/set9.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import shutil
 import numpy as np

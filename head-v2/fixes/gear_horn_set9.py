@@ -16,7 +16,7 @@ Writes ../generator/pan-coil-b/print/gear_in.stl (HORN_FITS[0]) and gear_in_loos
 
     python head-v2/fixes/gear_horn_set9.py
 """
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import cadquery as cq

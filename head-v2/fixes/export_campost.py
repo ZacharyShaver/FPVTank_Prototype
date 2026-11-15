@@ -4,7 +4,7 @@
   out/print/camera_post_<upper|lower>_<grade>.stl   lying on the bed flat, angled head up, lowest vertex on z = 0
   out/camera_post_tools_for_fusion.step             ADD_* / CUT_* tool bodies + the two medium posts seated
 The order below is the order the hand-off was made in (2026-09-26): keep it, the STLs are compared byte for byte."""
-import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'tools')))
+import os, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'tools' / 'config.py').is_file()) / 'tools'))
 import config
 import numpy as np
 import cadquery as cq
