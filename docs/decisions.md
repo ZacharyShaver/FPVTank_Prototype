@@ -3,6 +3,204 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-11-15 (afternoon, later): Screws through the end peg spots; the pack box 138 inside
+
+Zach: "a hole straight through the middle of the peg into the floor. if it completely removes the peg its fine ... try to find an
+optimal placement". `twin/pack_through.py` ranks every 2, 3 and 4 of the 10 peg spots by the worst screw pull in each landing: four at
+the end pegs (±60, both rows) win, and the other six pegs stay, two locating 62 apart. In the stress solver the box cracks at 183 g
+upside down, 69 g side, 48 g end, against the corner plates' 143 / 60 / 48. Two screws drop the upside-down number to 113 or 75. The
+head sinks in a pocket, so the box floor goes 3.7; mouth down, each pocket is sealed by two 0.2 skins (K51 found the open pockets
+leave bridge lines ending in air). Nut, not a thread in the floor: the screw pad test showed PLA threads lose their clamp with each
+use and let the coupon turn, and a nut stopped both. Inside length 138, Zach's word ("ive done this before and can somewhat eyeball
+these things"); his 11-14 caliper read the pack 139 (140?), so #1 may come out tight.
+
+## 2026-11-15 (afternoon): No new print while an old print's question is open; the corner-plate box not printed
+
+Zach: "A new gate should exist to ensure that before we move on we answer questions about the print, or why it was not
+assembled/printed." The print gate (K46) gains reason I: it blocks any start while any predictions file but this print's own has a
+row with no result, "not reported", "open", or a bare "not tested". A row is answered by a result, or by "not printed: why",
+"not assembled: why", "not tested: why", "carried into ...", or "waived by Zach: ...". `checks/print_gate.py --open` lists them.
+The first run found 21 open, 8 of them the corner-plate box's.
+
+The corner-plate box (`twin/pack_corners.py`) is not printed: the drop sim cracks its plate roots at 27-60 g of landing. Zach asked
+for the screws through the box's own peg spots instead (`twin/pack_through.py`: four M3 x 8 at the end pegs, nuts under the floor;
+not yet shown or printed). He has no M3 washers, so the nut bears on 0.2 of floor per flat, the weak point.
+
+## 2026-11-15 (late morning): The floor is a spec; boxes screw down at corner plates with nuts under it
+
+Zach: the screw pads and their 6.3 holes "break the modular floor design as well", a thing "going wrong pretty frequently". A check
+now reads every design against the floor's spec (2.6 plate, 5.1 holes every 15 mm; `twin/modular_floor.py`, K52): the 11-14 rig,
+the screwed box and the strap patch all fail it. His fix: "make the corners of the bottom of boxes ... a place for one of your
+square plates. put a nut under the floor and screw it in" (his photo: an M3 and nut seat on a standard hole). `twin/pack_corners.py`:
+a 3.0 plate at each bottom corner over the nearest grid hole outside, M3 x 10 down into a nut; the box prints mouth up, so nothing
+hangs and supports stay off; the pegs go, the screws locate. Supersedes the screwed box (above, "Support what hangs": its supports
+question is moot). Open: the 159 x 54 footprint, his OK.
+
+## 2026-11-15 (morning): Support what hangs
+
+The screw pad test's rings drooped into their holes (L28). Zach: "you must use supports for sections like this." Supports are now
+on for the pad test and the screwed box's plates. `tools/orca.py` refuses supports off over an overhang (`tools/overhangs.py`,
+K51) unless he gives his word. This narrows the set-6 rule ("nothing may need support inside a bore or a pocket"): a hole open to
+the bed takes a support he pushes out; a closed bore still doesn't. Cost on the screwed box: Orca fills the box with tree support,
+2 h 12 min and 71 g against 1 h 39 min and 60 g. Open: supports, or turn the floor screws so they go in from under the floor and
+the box has nothing hanging (his call).
+
+## 2026-11-14 (late night): Boxes screwed down; the rig loses its posts
+
+Zach's calls tonight, in order: the brain box's lid can't press boxes of different heights, so each box holds itself; straps were
+weighed (a slot-and-lane floor patch drawn, `twin/strap_patch.py`, not printed) and set aside for "what about the inside of the peg having
+a lip a screw could be put through"; "test with what we have now today" (the screw pad test, `twin/screw_pad_test.py`, printed); "for
+the new ones lets please try to have a screw hole on the corners of the normal lid"; and after one drop snapped a rig post at its root
+(L27), "drop the posts". The next rig is a floor strip with the box screwed to it and its top screwed to the box. **Supersedes** the
+11-11 rig (posts and a screwed lid over TPU clips) and 11-09's "the lid holds" for the pack stack.
+
+Bench, same night: the 140 box fits the pack and its leads; the rig lid's M3 x 12 screws "fit quite well"; the lid's corner holes broke
+out at its R6 corners (L26, new check K49 hole walls, on Zach's ask "a hole should not be broken by chafer or other cuts").
+
+## 2026-11-14 (night): Most of the layouts' boxes have nothing pressing them
+
+Zach: "the lids have to essentially be held on by pressure right. so in the brain box graphic there are a lot of lids that arent
+covered by anything per the design." Right: the holders are held by pegs sideways and the brain box's lid from above, through stacks
+of box tops and TPU clips, and the three options were drawn with one flat lid over boxes of different heights. New check
+`brain_box_options.loose()` (a box is pressed if what sits on it, or the lid, is within the clip's 3.0, and that is pressed; control:
+option 1's PCA box 5 mm shorter reads loose). Unpressed: option 1, 4 of 12 (the Pi box, regulator, INA219: 21 under the lid; IMU 28);
+option 2, 9 of 12; option 3, all 12 (its deck isn't fastened to anything). The pack box shortened to his caliper, 140 (L25), the
+same night; box plate printed, rig printing.
+
+## 2026-11-14 (evening): A print gate on real measurements; the process audited against the paper; a timeline page
+
+Zach asked for a pass over the recent work against the paper, and then: "we need to gate it to ENSURE that the right things are
+measured before we go to a print. One of the bigger issues we are having is that i am not giving you enough information to make
+prints that fit reality ... gate prints on real measurements if they require them."
+
+- **The audit** (`docs/audit/2026-11-14-process-audit.md`): the brain box prints follow the paper's cheap half (a control on
+  every check, predictions on disk, the ledger) and not the half that makes a check trustworthy (predictions committed before
+  the print, a judge outside the designer, a gate). Each fault from L18 to L24 got a lesson; two got a runnable check. One kind
+  of fault, a part drawn from something other than the real thing, has come back six times with its lesson already written.
+- **The print gate** (`checks/print_gate.py`, K46; R11 in `checks/README.md`). `tools/k2.py start` now needs `--part` and refuses
+  a BLOCKED part. A part's manifest (`checks/measures/<part>.csv`) lists every number and fact it rests on with its source. A
+  number the fit hangs on must be his caliper, his model, a tested fit or his word; a photo, a listing, his "about" or a guess
+  blocks unless he waives the row in his own words. Every real part is asked four things whether or not the model shows them:
+  its outline, where its leads leave, what stands proud, which way round it goes. A photo must have been looked at, the
+  predictions written and unscored, the check registered. It fails closed. Control: a clean part and a waived row pass, and 17
+  planted faults each block.
+- **Its first real run blocked the pack stack**, whose box plate was already printing: which corner the leads are on was read
+  off his photo and never confirmed. The rig plate stays blocked until he looks or waives it.
+- **Known weak point:** the designer writes the manifest and marks which rows the fit hangs on. The gate prints every unmeasured
+  row it lets through, for Zach to overrule. The adversary agent still hasn't run on a twin part.
+- **The timeline** (`tools/timeline.py`, `docs/timeline/`, artifact "Scorpion Timeline"): every published page one click away,
+  grouped by area, and a dated feed of decisions (this file, each entry readable in place), workflow changes
+  (`docs/timeline/workflow.csv`) and findings (the two ledgers). A new page gets a row in `docs/timeline/graphics.csv`.
+- **Asked, not answered yet:** whether photos he sends may be kept in the repo (it's public); whether a predictions-only commit
+  may go in before each print without asking; what else the timeline should carry.
+
+## 2026-11-14 (later): The pack's leads leave at a corner; measurement sheets
+
+Zach, with a photo of the pack's lead end: "looks like the bottom wall would cover the cord out for this". It did, and more: the
+pack box's lead window was 18 wide, centred, from 10 mm up, but both leads leave through notches at one corner, open to the side
+face. His caliper, off a sheet drawn from the photo (`docs/measure-sheets/2026-11-14-pack-end.html`, artifact "Pack End
+Measurements"): main notch 8 wide, 5 to 16 down from the top; balance notch 5 wide, 5 to 11 up from the bottom; no end cap
+standing proud; the main pair 9 across; straight run before a bend about 10 (main) and 5 (balance), both "maybe"; balance plug
+25 long, 9 wide, 12 tall (for the charge port).
+- **`pack_stack.py`:** each end of the pack box has a slot at one corner, 9 in from the side face (the notch + 1), open at the top
+  and down to 2 over the bottom; on opposite corners (+y at +x, -y at -x), so the pack goes in either end first with its main lead
+  up. Which corner is read off the photo (main lead up, notches on the right), not measured: if it only fits one way round, that's
+  the reading to check. The rig's posts lose their end leg at those two corners, where it stood 2 mm in front of the main lead.
+  Checks pass; controls: the old window covers the balance lead (57.9 mm3) and part of the main one, the old leg blocks the main
+  lead, and the pack still meets an end wall 0.3 along. Plates: box + top 1 h 20 min, 55 g; rig 1 h 23 min, 45 g. **Supersedes**
+  the 11-11 plate (both the box and the rig). part_boxes.py's pack box and brain_box.py keep the old window until they're next used.
+- **Bed grip on the long plates** (Zach: corners warping on the 11-11 plate). Re-sliced with a 60 C bed (was 50), an 8 mm brim
+  (was 5), a 225 C first layer at 35 mm/s, and no fan for the first 3 layers: box + top 1 h 22 min, rig 1 h 24 min. His old plate
+  passed 10 % flat ("10% works"), then was cancelled for these. Box + top started on his word ("beds clear"); the rig waits. If they
+  print flat, these go into `print-on-k2` as the settings for long flat parts.
+- **Logged through the check library** (Zach: "follow the process for our printing skill and the checks please note the found
+  issue, with its cause"). L23, the lead blockage. Its cause: the pack model has no leads, so the window was a guess, and its
+  check tested the guess, not the leads; C20 records the false pass. L24, the corner lift: long flat footprints on a 50 C bed
+  with the fan at full from layer 2, and the plate's cleanliness, not yet told apart. The pack stack's checks were never
+  registered: now K44, fixed with the old window as a control. K45 (lead exits measured) is proposed by the rule of two,
+  after the ESC frame's squashed lead (11-08). The 11-11 predictions are scored as superseded. Today's are in
+  `checks/predictions/2026-11-14-pack-corner-slots.md`, written after the start: R5 slipped, and so did the filament half of
+  the bed question. `print-on-k2` now asks for both, and carries the grip settings as untested.
+- **Measurement sheets go into the design process** (Zach: "these sheets are very useful put them in our design process for
+  measuring parts"): `design-part` step 1.4.
+
+## 2026-11-14: The brain box packed three ways, with its centre of gravity
+
+Zach asked to see "the full brain box, with the components inside, maybe a couple packing options and a little sphere for the
+position of the center of gravity". `twin/brain_box_options.py`, artifact "Brain Box Options": today's parts in the plain 250 x
+139.5 box, each holder drawn as its outline, checked for clashes with a control. Option 1 is brain_box.py's 11-08 layout, and
+options 2 and 3 are grid_layouts' D and C redrawn round today's boxes. CoG over the box's underside, with the holders and the
+printed box counted: 1 (packs on the walls) 32.1 mm up, 9.6 mm ahead of the middle; 2 (packs down the middle) 29.6 up, 0.5 off;
+3 (packs flat, deck over) 36.2 up, with a box 32 mm taller. The parts alone read 27.5 / 26.3 / 26.3 mm up. So option 3's lower
+packs are cancelled by the Pi riding on the deck. Nothing decided; the layouts are still on hold behind the holders (11-08).
+
+## 2026-11-11 (late): The screw plate read: M3 3.1 tap, 3.5 pass; M2 2.1 tap, 2.5 pass
+
+Zach, once "tap" was explained (the screw cuts its own thread in the hole): "m3 tap fits only 3.1, m2 tap fits only 2.3 and
+2.1, m2 passes at 2.5, m3 passes at 3.5". His first reading of the pass rows ("M3 passes 3.1 and 3.3 others are too big",
+M2 2.1 and 2.3) came before the explanation and is superseded. **Every M3 tap hole drawn so far (2.5) was too tight**, which
+is the walled bay's "biggest issue" (L22). The sizes hold for vertical holes in normal PLA; `print-on-k2` section 5 carries
+them. Old generators (the head's `pan_coil_b`, `tree_parts`, `walled_bay`) keep their old numbers until they're next printed.
+Next plate: bigger or raised labels ("its hard to read them when printed").
+
+## 2026-11-11 (night, later): The pack stack: no walls
+
+Zach: "no walls feels right to me too". The floor stays a plain pegged plate and nothing is fused to it or to a box below.
+Charging: the pack has "a seperate little plug for the charging" (its balance lead); a JST balance extension "seems fine",
+and "for now i dont mind just unscrewing it to charge it". So no charge port yet; its slot waits on his caliper of the plug.
+
+`twin/pack_stack.py`, artifact "Pack Stack": part_boxes.py's pack box on the spring stack's joint (two 4.6 locating pegs,
+4.0 backups, 5.1 holes), its rim lowered to 50.7 so the clips get the ESC box's 3.0 of room; two TPU clips under the top
+(x ±45) and two on it (x ±15); no side windows, since the box prints mouth down and they'd be 54 mm bridges. A bench rig
+(floor strip, rounded corners after the bay's patch broke at one, four corner posts 2.0 off the box, a lid on four M3 × 12)
+tests the pegs alone: a box found against a post means the pegs failed. Checks pass with controls. Plates: box + top
+1 h 21 min, 54 g (can print now); rig 1 h 25 min, 46 g (its screw holes wait on the screw plate). Predictions in
+`checks/predictions/2026-11-11-pack-stack.md`. **After the screw plate:** the rig's holes set to 3.1 tap and 3.5 pass, its
+posts 6.2 thick (1.55 of wall); the screw check now reads plastic all round each tap hole, since a printed hole comes out
+under its drawn size. Zach: "its good to print now queue it up". One plate, all four pieces: 2 h 45 min, 102 g, started on his word ("Bed clear, start").
+
+## 2026-11-11 (night): The walled bay on the bench; the screw plate
+
+**The bay** (Zach): "it lasted 5 drops and one pretty hard kick, broke some of the plastic on the coner of the plate, and the
+pca9865's top slid off a bit but it was still contained in its box ... The stack didnt move at all, so that portion is solid."
+Walls fix L20's sideways slide (K43's need is real; the walls answer it). He then corrected it: "a corner for the actual floor
+broke the actual box was fine", so the break was the loose patch's own corner, not at a post. Scored in
+`checks/predictions/2026-11-11-walled-bay.md`: the stack and the posts held (hits); the screws missed.
+
+**Screw holes** (Zach): "The biggest issue is the screw holes. We have done a lot of printing and i should have given this
+feedback earlier but these holes most of the time dont fit the screw type that you plan." Every part so far drew M3 at a
+2.5 tapping hole and a 3.4 clearance hole, never tested on the K2. His fix: "print me a screw plate with portions for m2 and
+m3 screws with small variations in size that are labled". `twin/screw_plate.py`, artifact "Screw Plate": four rows, holes
+through, engraved sizes in 0.2 steps (M3 tap 2.3-3.1 in 10 mm, M2 tap 1.5-2.3 in 6, M3 pass 3.1-3.9 and M2 pass 2.1-2.9 in 3).
+Sliced normal PLA, no supports: 35 min, 14 g. Started on his word ("beds clear looks good"). Until it's read, every screw
+hole is a guess.
+
+**His design calls, for the next revision:**
+- **The PCA tray goes into the PCA box:** "lay the part as a part of the box not a seperate one, the bottom portion where the
+  pca sits in. That part is essentially fused in with the fit it gives anyways at this point."
+- **Corner columns belong to the biggest box, not the floor:** "the legs or corners ... are fused to the box [floor]. This means
+  that a floor thats supposed to be modular is not limited when we want to stack ... if we want stacking parts we can put the
+  larger parts on the bottom and fuse the corner columns to that part instead of the floor part in the future." The floor
+  stays a plain pegged plate; the bottom (largest) box carries the walls for what stacks on it. **Then, the same evening:**
+  "maybe fusing to the bottom piece is a bad move … stacking would be nice but idk if its the best solution." Open.
+
+**The packs** (Zach): "we have a model of the batteries thats been calipered in the past and worked find and use that model."
+That's `chassis-v1/from_fusion/TEST-PRINT-2_Configuration 1_LeftBattery.stl`, a plain box 141 x 45.7 x 26 with no leads. The
+twin's "not calipered" notes on it were wrong. **Charging:** "packs should be able to be charged in place, id prefer us being
+able to maybe buy a little extension that can go to some kind of mount hole for charging maybe." So the pack box has a charge
+port: an extension lead's plug held in a hole in a wall you can reach with the lid on.
+
+## 2026-11-11 (evening): The walled bay, in place of the hoop
+
+Zach's pick for the next print: "Walled bay". `twin/walled_bay.py`, artifact "Walled Bay": his floor patch reprinted with an
+L-shaped post at each corner of the PCA box (0.4\* off its faces, 5.8\* thick, legs 12\*), the middle of every side open for
+wires, and a 3 mm lid on the posts at the hoop's top-bar height (the same 0.75 squeeze), held by four M3 × 12 (Zach: "I have
+M3x12's use that") in 2.5\* pilots, 9 mm into bare PLA. The boxes, tops and clips are reused. Checks, all with controls: the
+posts clear every piece and every piece comes down between them in order; the pegs (0.25 of room) locate before a post
+(0.4); the ESC's lead window and the PCA's ends stay open; the lid squeezes the clip 0.75; the screws thread 9.0 with 1.65
+of wall. Registered as part of K38's scope; predictions in `checks/predictions/2026-11-11-walled-bay.md`. Sliced together,
+draft, no supports, 5 mm brim: 1 h 35 min, 50 g. Uploaded as `walled_bay_orca_PLA_1h35m.gcode` and started on his word ("Bed clear, start").
+
 ## 2026-11-11 (later): The TPU clips on the bench; one design workflow
 
 **The clips** (Zach): "tpu print went well. I noticed that the little square parts lock into the top very well. The part is

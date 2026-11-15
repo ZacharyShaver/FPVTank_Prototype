@@ -1,0 +1,99 @@
+<title>Pack End Measurements</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f4f2ee;--fg:#22262b;--mute:#666b73;--card:#fffdf9;--line:#dcd6cc;--accent:#c4602f;--pack:#3a3d43;--packfill:#e7e3dc;--wall:#e0b35c;--red:#c8372b;--blue:#2f6fb0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--pack:#c9ccd2;--packfill:#2b2f36;--wall:#c99a45;--red:#e5584b;--blue:#6aa6e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--pack:#c9ccd2;--packfill:#2b2f36;--wall:#c99a45;--red:#e5584b;--blue:#6aa6e6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance}h2{font-size:16px;margin:0 0 8px}p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:680px){.figs{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}figcaption{font-size:13px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.tag{display:inline-block;min-width:22px;text-align:center;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:0 5px;font-size:13px}
+.flag{border-left:3px solid var(--red);padding-left:10px}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:6px"><h1>Your pack's lead end: what to measure</h1>
+<p class="mute">The end your leads come out of, drawn from your photo. Every lettered size is one I'd like from your caliper. The positions drawn are only read off the photo.</p></header>
+<p class="flag"><b>You're right: the pack box blocks both leads.</b> The opening at each end is 18 mm wide, centred, and starts 10 mm above the pack's underside. Your leads come out at one corner, so the wall covers the balance lead completely and about half of the main lead. Once I have the numbers below, the fix is to open the end at that corner, down to the floor, at both ends, so the pack can face either way.</p>
+<div class="figs">
+<figure class="card">
+<svg viewBox="0 0 340 470" role="img" aria-label="End face of the pack, 26 wide by 45.7 tall, with the main lead notch at the top right and the balance lead notch at the bottom right, the box's centred opening dashed, and lettered dimensions A to F">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--red)" stroke-width="2"/></pattern></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- box wall round the pack (8 px/mm): pack x 70..278, y 50..416; wall 2.25 = 18 px; bottom 2 = 16 px -->
+<path d="M52,30 H296 V432 H52 Z M70,50 H278 V416 H70 Z" fill="var(--wall)" fill-opacity=".35" fill-rule="evenodd" stroke="var(--wall)"/>
+<!-- the current opening: x -9..+9 from the centre (102..246), from 10 mm above the underside (336) to the top -->
+<rect x="102" y="30" width="144" height="306" fill="var(--card)" stroke="var(--wall)" stroke-dasharray="5 4" stroke-width="1.5"/>
+<text x="174" y="24" text-anchor="middle" fill="var(--mute)">box's opening now: 18 wide</text>
+<!-- pack end face -->
+<rect x="70" y="50" width="208" height="366" rx="6" fill="var(--packfill)" stroke="var(--pack)" stroke-width="2"/>
+<!-- main lead notch, from the photo: 8.4 wide at the right edge, 3.6 to 14 from the top -->
+<rect x="211" y="79" width="67" height="83" fill="var(--card)" stroke="var(--pack)" stroke-width="1.5"/>
+<circle cx="233" cy="120" r="17" fill="#222" stroke="var(--pack)"/><circle cx="258" cy="120" r="17" fill="var(--red)" stroke="var(--pack)"/>
+<!-- balance notch: 3.6 wide at the edge, 5.6 to 12.5 above the bottom -->
+<rect x="249" y="316" width="29" height="55" fill="url(#hatch)" stroke="var(--red)" stroke-width="1.5"/>
+<circle cx="263" cy="330" r="5" fill="#e0b000"/><circle cx="263" cy="343" r="5" fill="var(--red)"/><circle cx="263" cy="356" r="5" fill="#222"/>
+<!-- dims -->
+<line x1="211" y1="66" x2="278" y2="66" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="244" y="62" text-anchor="middle" font-weight="700" fill="var(--accent)">A</text>
+<line x1="310" y1="50" x2="310" y2="79" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="318" y="69" font-weight="700" fill="var(--accent)">B</text>
+<line x1="326" y1="50" x2="326" y2="162" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="331" y="112" font-weight="700" fill="var(--accent)">C</text>
+<line x1="249" y1="386" x2="278" y2="386" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="263" y="402" text-anchor="middle" font-weight="700" fill="var(--accent)">D</text>
+<line x1="310" y1="371" x2="310" y2="416" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="318" y="398" font-weight="700" fill="var(--accent)">E</text>
+<line x1="326" y1="316" x2="326" y2="416" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="331" y="368" font-weight="700" fill="var(--accent)">F</text>
+<line x1="70" y1="452" x2="278" y2="452" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="174" y="466" text-anchor="middle" fill="var(--mute)">26.0 (have)</text>
+<line x1="30" y1="50" x2="30" y2="416" stroke="currentColor" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="22" y="236" text-anchor="middle" fill="var(--mute)" transform="rotate(-90 22 236)">45.7 tall (have)</text>
+<text x="160" y="292" text-anchor="middle" fill="var(--red)" font-weight="600">blocked:</text><text x="160" y="307" text-anchor="middle" fill="var(--red)">under the opening</text><text x="160" y="322" text-anchor="middle" fill="var(--red)">and past its side</text>
+<line x1="205" y1="315" x2="246" y2="335" stroke="var(--red)"/>
+</g></svg>
+<figcaption>Looking straight at the lead end, as in your photo. Tan: the pack box's wall. Dashed: the opening it has now. Main lead at the top right, balance lead at the bottom right.</figcaption>
+</figure>
+<figure class="card">
+<svg viewBox="0 0 340 470" role="img" aria-label="Side view of the pack's lead end with the end cap step G, the main lead running out to its plug with straight run H and bundle width J, and the balance lead with straight run K and its plug L">
+<defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- pack body side view: long face, end at x 150 -->
+<rect x="10" y="50" width="140" height="366" fill="var(--packfill)" stroke="var(--pack)" stroke-width="2"/>
+<rect x="150" y="46" width="14" height="374" rx="3" fill="var(--packfill)" stroke="var(--pack)" stroke-width="2"/>
+<text x="70" y="240" text-anchor="middle" fill="var(--mute)">pack</text><text x="70" y="256" text-anchor="middle" fill="var(--mute)">(long side)</text>
+<!-- G: cap step -->
+<line x1="150" y1="34" x2="164" y2="34" stroke="currentColor" marker-start="url(#ar2)" marker-end="url(#ar2)"/><text x="157" y="26" text-anchor="middle" font-weight="700" fill="var(--accent)">G</text>
+<!-- main lead -->
+<path d="M164,120 H230 Q262,120 262,152 V250" fill="none" stroke="var(--red)" stroke-width="9" stroke-linecap="round"/>
+<path d="M164,108 H230 Q274,108 274,152 V250" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+<rect x="250" y="250" width="36" height="44" rx="4" fill="#d9b23c" stroke="var(--pack)"/><text x="296" y="276" fill="var(--mute)">plug</text>
+<line x1="164" y1="88" x2="230" y2="88" stroke="currentColor" marker-start="url(#ar2)" marker-end="url(#ar2)"/><text x="197" y="82" text-anchor="middle" font-weight="700" fill="var(--accent)">H</text>
+<line x1="178" y1="98" x2="178" y2="130" stroke="currentColor" marker-start="url(#ar2)" marker-end="url(#ar2)"/><text x="184" y="146" font-weight="700" fill="var(--accent)">J</text>
+<!-- balance lead -->
+<path d="M164,343 H200 Q218,343 218,360 V430" fill="none" stroke="#e0b000" stroke-width="3"/>
+<path d="M164,338 H202 Q223,338 223,360 V430" fill="none" stroke="var(--red)" stroke-width="3"/>
+<path d="M164,348 H198 Q213,348 213,362 V430" fill="none" stroke="#222" stroke-width="3"/>
+<rect x="206" y="430" width="26" height="22" rx="3" fill="#f2f2f2" stroke="var(--pack)"/>
+<line x1="164" y1="318" x2="202" y2="318" stroke="currentColor" marker-start="url(#ar2)" marker-end="url(#ar2)"/><text x="183" y="312" text-anchor="middle" font-weight="700" fill="var(--accent)">K</text>
+<text x="240" y="446" font-weight="700" fill="var(--accent)">L</text><text x="254" y="446" fill="var(--mute)">balance plug</text>
+<text x="246" y="212" fill="var(--mute)" font-size="11" text-anchor="end">turns here</text>
+</g></svg>
+<figcaption>Looking at the pack's long side, lead end on the right. How far each lead runs straight before it'll turn decides how much room the box leaves past the end.</figcaption>
+</figure>
+</div>
+<section class="card"><h2>What to measure</h2><div class="tbl"><table>
+<tr><th></th><th>Measure</th><th>From the photo</th><th>Why</th></tr>
+<tr><td><span class="tag">A</span></td><td>Main lead notch: its width, from the side face in</td><td>about 8</td><td>How far the corner opening goes in from the side.</td></tr>
+<tr><td><span class="tag">B</span></td><td>Top edge of the pack to the top of the main notch</td><td>about 3.5</td><td>Where the opening starts. The current one is open at the top, so it may already clear this.</td></tr>
+<tr><td><span class="tag">C</span></td><td>Top edge of the pack to the bottom of the main notch</td><td>about 14</td><td>How deep the opening must go for the main lead.</td></tr>
+<tr><td><span class="tag">D</span></td><td>Balance lead notch: its width, from the side face in</td><td>about 3.5</td><td>The balance lead's way out.</td></tr>
+<tr><td><span class="tag">E</span></td><td>Bottom edge of the pack to the bottom of the balance notch</td><td>about 5.5</td><td>The opening has to reach below this, which means through the box's bottom 2 mm or close to it.</td></tr>
+<tr><td><span class="tag">F</span></td><td>Bottom edge of the pack to the top of the balance notch</td><td>about 12.5</td><td>The balance notch's full height.</td></tr>
+<tr><td><span class="tag">G</span></td><td>The end cap: does it stand out past the long sides, top or bottom? If so, by how much</td><td>a seam shows</td><td>If it's proud, the box is too tight at that end.</td></tr>
+<tr><td><span class="tag">H</span></td><td>How far the main lead goes straight out before you can bend it 90 degrees by hand</td><td>-</td><td>The room the box needs past the end. I guessed 15.</td></tr>
+<tr><td><span class="tag">J</span></td><td>Across both main wires where they leave the notch (and one wire's thickness)</td><td>-</td><td>The width of the slot they pass through.</td></tr>
+<tr><td><span class="tag">K</span></td><td>The same as H, for the balance lead</td><td>-</td><td>Usually short; it's thin.</td></tr>
+<tr><td><span class="tag">L</span></td><td>The balance plug: length x width x height</td><td>-</td><td>For the charge port later, the one still owed.</td></tr>
+</table></div>
+<p class="mute" style="font-size:13px;margin-top:10px">One more, not a number: are the notches on the same long side as the label? A photo of the long side does it. That tells me which way the pack faces in its box.</p></section>
+</div>

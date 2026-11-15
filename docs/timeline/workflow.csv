@@ -1,0 +1,17 @@
+date,change,why,where
+2026-11-14,Every print on the timeline with its result,"Zach: ""Prints and the results would be nice on the timeline"". The K2's job history feeds a Prints tab; the result is written when he reports the bench. A Back button steps back through tabs and filters.",tools/print_history.py; docs/timeline/prints.csv; print-on-k2 skill
+2026-09-26,The CAD moved into its own repo,"The robot's code repo is what the Pi pulls, so no CAD belongs there.",docs/decisions.md 2026-09-26
+2026-09-27,Two lessons became checking rules: zero overlap isn't a fit; seated isn't assembled,Set 1 printed with every check green and couldn't be put together.,"docs/lessons/2026-09-27-*.md; CLAUDE.md, Checking rules"
+2026-10-24,"The check library, draft 1","The paper's method as a working process: a registry of checks with controls, planted faults, predictions before a print, a findings ledger, four agents.",checks/README.md
+2026-10-26,The repo went public behind a leak scanner,Wi-Fi details and the printer's address moved to local files; a pre-commit hook scans every commit.,docs/decisions.md 2026-10-26; tools/leakscan.py
+2026-11-04,No calibration on the printer from Claude,"Zach: ""no more mucking with calibration for claude"". Start, pause, cancel and read-only logs only.",print-on-k2 skill
+2026-11-08,The working rules,"From an audit of the decision log: the sim stays within reach of a real test, requirement before part, three sets means stop patching, at most three calls at once.","CLAUDE.md, Working rules"
+2026-11-10,A whole-project review,Zach took a mule first and ordered every part on the list.,docs/audit/2026-11-10-fable-review.md
+2026-11-11,Two skills: design-part and the print lessons,"The order of work for a part, with the failure behind each step; fits that have been on the bench, with what each was tested on.",".claude/skills/design-part, .claude/skills/print-on-k2 section 5"
+2026-11-11,A 3D model view before anything goes to the printer,Zach couldn't tell what a plate was for from its picture.,print-on-k2 skill
+2026-11-11,One workflow: the design skill runs the check library,Two processes had grown side by side and didn't mention each other; the library had sat unused since 10-24.,docs/decisions.md 2026-11-11 (later)
+2026-11-11,Hole sizes come from a printed test plate,"""These holes most of the time dont fit the screw type that you plan."" M3: 3.1 to thread into, 3.5 to pass.",print-on-k2 section 5; twin/screw_plate.py
+2026-11-14,Measurement sheets,"A lettered 2D drawing of what to caliper, answered by letter. Zach: ""these sheets are very useful put them in our design process"".",design-part step 1.4; docs/measure-sheets/
+2026-11-14,The print gate,"A part reaches the printer only when every number its fit hangs on was measured on the real thing. Six parts had been drawn from a datasheet, a photo or a guess.",checks/print_gate.py; docs/audit/2026-11-14-process-audit.md
+2026-11-14,Bed and filament asked in one question; predictions before the start,Both slipped on the same print.,print-on-k2 skill
+2026-11-14,This timeline,"Zach: ""a clean way for me to navigate all these graphics ... a development timeline"".",tools/timeline.py; docs/timeline/

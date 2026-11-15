@@ -1,0 +1,85 @@
+<title>Screw Pad Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f3ef;--fg:#23262b;--mute:#6b6f76;--card:#fffdf9;--line:#ddd8cf;--accent:#c4602f;--chip:#efe9df;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea5;--card:#202328;--line:#33373d;--accent:#e98a5a;--chip:#2a2e34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea5;--card:#202328;--line:#33373d;--accent:#e98a5a;--chip:#2a2e34;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance}h2{font-size:16px;margin:0 0 8px}p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+#stage{height:min(60vh,460px);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;touch-action:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+#cap{min-height:3em}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin:0;display:flex;flex-direction:column;gap:8px}dt{font-weight:600}dd{margin:0}
+.flag{border-left:3px solid var(--accent);padding-left:10px}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:6px"><h1>Screw pad test</h1>
+<p class="mute">Does one of your M3 screws hold a box down by cutting its own thread into a pad under the floor? Four stations, one coupon (a square of box floor) each, no nuts.</p></header>
+<p class="flag"><b>Your idea is B: a hollow 6 mm peg with the screw through it.</b> A is the other way, the screw through a plain hole beside the peg spot, so it threads the floor as well as the pad. Notches on the strip's edge count the station: 1 = B8, 2 = B10, 3 = B12, 4 = A8.</p>
+<div class="tbl"><table id="st"></table></div>
+<div id="stage"></div>
+<div class="bar" id="steps"></div>
+<p id="cap"></p>
+<div class="bar"><button id="explode">Pull apart</button><button id="rigbtn" class="on">Screws shown</button></div>
+<section class="card"><h2>Your four questions</h2><dl id="qa"></dl></section>
+<section class="card"><h2>Guessed numbers, for you to OK or measure</h2><div class="tbl"><table id="guess"></table></div></section>
+<section class="card"><h2>One plate</h2><div class="tbl"><table id="prints"></table></div>
+<p class="mute" style="font-size:13px;margin-top:8px">PLA, draft, no supports, the grip settings. The strip prints top face down with the pads standing up; the coupons print top face down with their pegs up.</p></section>
+<section class="card"><h2>The test</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+<li>Drive each screw by hand with the 2 mm key until the coupon is snug. Does it thread, and does the head stay on the lip?</li>
+<li>Pull and twist each coupon by hand. Which hold, and which strip or crack?</li>
+<li>Out and back in three times at each station (a box is taken out now and then). Still holding?</li></ol></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+if(!window.PARTS){stage.textContent='Template only. Run python twin/screw_pad_test.py to write twin/out/screw_pad_test_view.html.';return;}
+const M=window.META,I=M.info||{};
+const CAP=['The floor strip: your 2.6 mm floor with four pads under it, each with a 3.1 hole like your screw plate. The B stations have a 6.3 hole for the hollow peg; A has only the 3.1 hole.',
+'The coupons: squares of the box\'s 2.0 mm floor. B ones have a 6 mm hollow peg with a 3.5 hole through it (1.25 of wall); A has a plain 3.5 hole.',
+'Your M3 button heads: x 8, x 10, x 12 in B, x 8 in A. Each tip stops 0.5 above its pad\'s bottom.'];
+document.getElementById('st').innerHTML='<tr><th>Station</th><th>Screw</th><th>Thread</th><th>Pad under the floor</th></tr>'+M.st.map(s=>'<tr><td>'+s.n+'</td><td>M3 x '+s.L+'</td><td>'+s.thread.toFixed(1)+' mm'+(s.hollow?' (pad only)':' (floor + pad)')+'</td><td>'+s.pad.toFixed(1)+' mm</td></tr>').join('');
+const QA=[['How does it get in?','The coupon drops on the strip (its peg in the 6.3 hole for B), then the screw goes in from above through the coupon and cuts its thread in the pad.'],
+['What holds it?','The screw\'s thread in the plastic pulls the coupon down; the head bears on the 2.0 lip. The peg only locates.'],
+['Why does it go this way?','Your call tonight: screw from inside the box, reachable from above with the part out, and your screws today, without nuts.'],
+['What happens upside down?','Nothing moves while the thread holds. That\'s what the pull test finds out.']];
+document.getElementById('qa').innerHTML=QA.map(q=>'<dt>'+q[0]+'</dt><dd>'+q[1]+'</dd>').join('');
+const G=[['Thread hole','3.1','Your screw plate, 10 mm deep there. Here 3.4 to 10 mm: the short ones are new.'],
+['Hollow peg','6.0 in a 6.3 hole','From the peg test\'s 6 mm row. Not checked on your bench at this size.'],
+['Screw head','5.7 across, 1.65 tall','The ISO size (Xem Studio sheet). Not calipered on yours.'],
+['Pad','8 across','Picked: 2.45 of wall round the hole.'],
+['Room past the tip','0.5','Picked.']];
+document.getElementById('guess').innerHTML='<tr><th>What</th><th>Number</th><th>Why</th></tr>'+G.map(g=>'<tr><td>'+g[0]+'</td><td>'+g[1]+'</td><td>'+g[2]+'</td></tr>').join('');
+const P2=[['Strip + 4 coupons','plate',' tonight']];
+document.getElementById('prints').innerHTML='<tr><th>Plate</th><th>Time, grams</th><th>When</th></tr>'+P2.map(p=>{const x=I[p[1]]||{};return '<tr><td>'+p[0]+'</td><td>'+(x.time?x.time+', '+x.g.toFixed(0)+' g':'not sliced')+'</td><td>'+p[2]+'</td></tr>';}).join('');
+const dec=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,3000);cam.up.set(0,0,1);cam.position.set(-60,-130,90);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555555,.75));const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(-80,-120,200);scene.add(dl);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.target.set(0,0,0);
+const meshes=window.PARTS.map(p=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:.7,transparent:true,opacity:1}));m.userData=p;scene.add(m);return m;});
+let step=meshes.length-1,exp=false,rig=true;
+const steps=document.getElementById('steps');
+meshes.forEach((m,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+m.userData.name;b.onclick=()=>{step=i;draw();};steps.appendChild(b);});
+function draw(){meshes.forEach((m,i)=>{const k=m.userData.k;const isRig=(k==='screws');
+ m.visible=i<=step&&(rig||!isRig);m.material.opacity=(i===step)?1:(isRig?0.35:0.85);m.position.z=exp?i*14:0;});
+ [...steps.children].forEach((b,i)=>b.classList.toggle('on',i===step));document.getElementById('cap').innerHTML=CAP[step];
+ document.getElementById('explode').classList.toggle('on',exp);document.getElementById('rigbtn').classList.toggle('on',rig);document.getElementById('rigbtn').textContent=rig?'Screws shown':'Screws hidden';}
+document.getElementById('explode').onclick=()=>{exp=!exp;draw();};document.getElementById('rigbtn').onclick=()=>{rig=!rig;draw();};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function theme(){renderer.setClearColor(css('--card')||'#fffdf9');}
+size();theme();draw();window.addEventListener('resize',size);try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);}catch(e){}
+(function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop);})();
+})();
+</script>

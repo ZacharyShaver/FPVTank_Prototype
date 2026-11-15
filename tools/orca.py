@@ -178,10 +178,31 @@ def creality_header(src, dest):
         shutil.copyfileobj(fi, fo)
 
 
-def slice_parts(stls, name=None, sets=(), outdir=GCODE, material='PLA'):
+def overhang_guard(stls, sets, ok=None):
+    """supports off: refuse a part with an overhang (tools/overhangs.py, K51). The screw pad test's rings drooped
+    into their holes, sliced with supports off copied from the box scripts (L28, C23). `ok` is Zach's word."""
+    sup = [x.split('=', 1)[1].strip() for x in sets if x.split('=', 1)[0].strip() == 'enable_support']
+    if not sup or sup[-1] not in ('0', 'false'):
+        return
+    import overhangs
+    bad = {os.path.basename(s): overhangs.report(s, quiet=True) for s in stls}
+    bad = {k: v for k, v in bad.items() if v}
+    if not bad:
+        return
+    lines = ['  %s: %s' % (k, '; '.join('z %.1f at %s, %.1f mm2 unreached' % (p['z'], tuple(p['xy']), p['hang']) for p in v))
+             for k, v in bad.items()]
+    if ok:
+        print('supports off over overhangs, on Zach\'s word: "%s"\n%s' % (ok, '\n'.join(lines)))
+        return
+    raise SystemExit('supports off, but these parts print in mid-air (tools/overhangs.py):\n%s\n'
+                     'Turn supports on, redraw the part, or pass --overhangs-ok "Zach\'s words".' % '\n'.join(lines))
+
+
+def slice_parts(stls, name=None, sets=(), outdir=GCODE, material='PLA', overhangs_ok=None):
     """slice the STLs onto one plate; returns the G-code's path. One part keeps its drawn orientation,
-    centred on the bed; several are left to Orca's arrange."""
+    centred on the bed; several are left to Orca's arrange. Supports off runs the overhang guard first."""
     name = name or os.path.splitext(os.path.basename(stls[0]))[0]
+    overhang_guard(stls, sets, overhangs_ok)
     work = tempfile.mkdtemp(prefix='orca_')
     if len(stls) == 1:
         stls = [centred(stls[0], os.path.join(work, os.path.basename(stls[0])))]
@@ -227,10 +248,11 @@ if __name__ == '__main__':
     ap.add_argument('--out', default=GCODE)
     ap.add_argument('--draft', action='store_true', help='PLA test parts: speed over finish (DRAFT)')
     ap.add_argument('--material', default='PLA', choices=sorted(MATERIALS))
+    ap.add_argument('--overhangs-ok', metavar='WORDS', help="supports off over an overhang, on Zach's word only")
     a = ap.parse_args()
     if a.draft and a.material != 'PLA':
         sys.exit('--draft is measured on PLA only')
-    path, s = slice_parts(a.stl, a.name, (DRAFT if a.draft else []) + a.set, a.out, a.material)
+    path, s = slice_parts(a.stl, a.name, (DRAFT if a.draft else []) + a.set, a.out, a.material, a.overhangs_ok)
     print(path)
     print('  %(time)s, %(grams)s g, %(layers)s layers, %(height)s mm tall, supports: %(support)s, '
           'start G-code ok: %(start_ok)s' % s)

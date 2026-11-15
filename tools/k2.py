@@ -4,15 +4,18 @@
     python tools/k2.py files [N]                 # the newest G-codes on the printer
     python tools/k2.py history [N]               # past jobs: completed, cancelled
     python tools/k2.py upload FILE.gcode         # copy to the printer; doesn't start it
-    python tools/k2.py start NAME --bed-clear    # start a G-code already on the printer
+    python tools/k2.py start NAME --bed-clear --part PART    # start a G-code already on the printer, once PART passes the print gate
     python tools/k2.py pause | resume | cancel
     python tools/k2.py watch [SECONDS]           # print status lines until the job ends
 
 Nothing here can see the bed: the printer's camera isn't on Moonraker. So `start` wants --bed-clear,
 said only after Zach has said the last part is off the plate. It also refuses unless the printer is idle
-and the filament sensor sees filament. Pause and cancel run Creality's own PAUSE and CANCEL_PRINT macros.
+and the filament sensor sees filament. Since 2026-11-14 it also runs the print gate (checks/print_gate.py PART) and refuses a
+BLOCKED part: every number the part has to fit must have been measured on the real thing, and its predictions written.
+--no-gate "Zach's words" is for a print with nothing to fit (a test plate of his, a keepsake); it is logged.
+Pause and cancel run Creality's own PAUSE and CANCEL_PRINT macros.
 Slice with tools/orca.py."""
-import argparse, datetime, os, sys, time
+import argparse, datetime, os, subprocess, sys, time
 import requests
 import config
 
@@ -67,6 +70,8 @@ def main():
                                     'cancel', 'watch'])
     ap.add_argument('arg', nargs='?')
     ap.add_argument('--bed-clear', action='store_true', help='Zach has said the plate is empty')
+    ap.add_argument('--part', help='the part in checks/measures/index.csv; start runs its print gate')
+    ap.add_argument('--no-gate', metavar='WHY', help="skip the gate, with Zach's own words for why; logged")
     a = ap.parse_args()
     if not config.PRINTER:
         sys.exit('set PRINTER in tools/config_local.py or FPVTANK_PRINTER')
@@ -87,6 +92,16 @@ def main():
                     data={'root': 'gcodes'}, timeout=300)
         print('uploaded', r['item']['path'])
     elif a.cmd == 'start':
+        bypass = False
+        gate = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'checks', 'print_gate.py')
+        if a.part:
+            r = subprocess.run([sys.executable, gate, a.part, '--for', a.arg])
+            if r.returncode != 0:                                   # fails closed: a crash in the gate is a refusal too
+                sys.exit('the print gate blocks %s: measure what it lists (print_gate.py %s --sheet), or Zach waives a row' % (a.part, a.part))
+        elif a.no_gate and len(a.no_gate.strip()) >= 8:
+            bypass = True
+        else:
+            sys.exit('say --part PART (a manifest in checks/measures/), or --no-gate "his words" for a print with nothing to fit')
         state, line = status()
         names = [f['path'] for f in api('GET', '/server/files/list?root=gcodes')]
         if a.arg not in names:
@@ -97,6 +112,9 @@ def main():
             sys.exit('no filament: ' + line)
         if not a.bed_clear:
             sys.exit('say --bed-clear, once Zach has said the plate is empty')
+        if bypass:
+            sys.path.insert(0, os.path.dirname(gate)); import print_gate
+            print_gate.log('(none)', 'BYPASS', a.arg, a.no_gate)
         api('POST', '/printer/print/start', params={'filename': a.arg})
         time.sleep(3)
         print(status()[1])

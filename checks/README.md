@@ -4,11 +4,30 @@
 this file is the library's reference. From 10-24 to 11-11 nothing used it; the twin checks are now K38-K43.
 
 Draft 1, 2026-10-24. The paper's method (*Checks That Can Fail*, `research/paper/`) turned into the way parts get
-designed, gated, printed and learned from here. Status: design and baseline only. Nothing gates a print yet.
+designed, gated, printed and learned from here. Status: design and baseline, and since 2026-11-14 one gate that
+runs: the print gate below.
 
 **The idea in one line.** Every print is an experiment. Checks predict before it, the bench scores after it, and
 every escape (a fault a check should have caught but didn't) becomes a planted fault that every future check must
 catch.
+
+## The print gate (2026-11-14)
+
+`python checks/print_gate.py PART` reads `checks/measures/PART.csv`, the part's manifest: every number and fact the design
+rests on, with its source. `tools/k2.py start` runs it and refuses a BLOCKED part. Its docstring is the reference. In short:
+
+- a number the fit hangs on must be measured: his caliper, his model, a tested fit (`print-on-k2` section 5) or his word.
+  A photo, a listing, his "about" or a guess blocks, unless Zach waives that row in his own words;
+- every real part is asked four things whether or not the model shows them: its outline, where its leads and plugs leave,
+  what stands proud of it, and which way round it goes. A question with no row blocks;
+- a photo of the real part has been looked at (the second set of eyes);
+- a number about a printed joint may be "under test" if this print's predictions cover it. A real part's number may not;
+- the predictions file exists and isn't scored yet, and the part's check is in the registry;
+- no manifest, a typo, or a crash is BLOCKED. `--control` plants 17 faults and each must block.
+
+A blocked number goes to Zach as a measurement sheet (`print_gate.py PART --sheet`; `design-part` step 1.4). The gate's
+weak point is that the designer writes the manifest and decides which rows the fit hangs on. So the report prints every
+unmeasured row it let through, and the start question shows them to Zach. Why it exists: `docs/audit/2026-11-14-process-audit.md`.
 
 ## Principles (the defensive baseline)
 
@@ -118,6 +137,8 @@ Each one has a test, and each test has a negative control.
 - **R9** Statistical checks report coverage in the decision region and the count of real positives, not only the
   average.
 - **R10** Every gate report lists the guessed numbers its verdict rests on.
+- **R11** Every print started from here passes the print gate, or carries Zach's words for skipping it; both are logged in
+  `checks/gate_log.csv`. *Control:* `print_gate.py --control`.
 - **R11** The agents are checks too, so each one gets a backtest. Replay a past change whose bench escape is
   known, and require the agent to find it: the adversary must produce a mutant like it, and intake must trace it to
   the right check. An agent that can't find a known escape isn't trusted on new ones.

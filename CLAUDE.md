@@ -91,6 +91,10 @@ From the 2026-11-08 audit of `docs/decisions.md`. Zach: the sim "ran away way to
   happens upside down, what holds it? They caught what the checks missed.
 - **Ask for the goal first, and bring at most three calls at once.** Of 11 picks approved together, 8 changed
   within a day.
+- **Measured before printed** (2026-11-14). A part goes to the printer only through the print gate (`checks/print_gate.py`,
+  run by `tools/k2.py start`): every number its fit hangs on is his caliper, his model, a tested fit or his word. Ask with a
+  measurement sheet (a lettered 2D drawing; `docs/measure-sheets/`), and look at a photo of the real part. Six parts were
+  drawn from a datasheet, a photo or a guess before this (`docs/audit/2026-11-14-process-audit.md`).
 - **Keep the log current.** At the end of a session, log his calls, mark the old entry and any test that no longer
   covers the design, and ask whether to commit.
 

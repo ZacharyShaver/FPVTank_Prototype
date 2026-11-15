@@ -113,6 +113,32 @@ from a low pack.
 each row; buying there brings "now" to about **$90-150**. The calls in it:
 - **Motors:** the other four from the same listing as the one coming (3256807403055518, option 330rpm 12V, $11.15 with
   bracket, coupling and wheel), so all five match. That listing also offers 76 rpm, which is where "76" came from.
+- **2026-11-11: the first motor came, and it's a 12 V 176 rpm one** (Zach, off its label: "dc 12v 176 rpm"), not 330: a
+  different gear ratio, about half the speed and twice the torque. The other four (330) arrive "in a few days". The 176 is
+  a spare and a bench piece: its can, shaft and mount should match the 330s, so it can be calipered for the drawings now,
+  but it doesn't go on the robot with them. **His caliper, same day:** gearbox 37 across, motor can 33 across, a 6 mm
+  D-shaft "about 10 mm long" (his "about": to pin down). Still to measure: the gearbox's and can's lengths, the width across
+  the flat, and the face's screw pattern. **His photo of the face:** the output shaft is off-centre (it sits toward one edge,
+  inside a round boss), so the wheel's axis isn't the can's axis; six open mounting holes round the rim, plus three small
+  Phillips screws that hold the gearbox together (not for mounting); and a multi-colour lead (red, blue, yellow, white...),
+  which looks like a Hall encoder. From the photo only: the offset, the hole circle and the wire count need his caliper and eye.
+  **His caliper, after:** opposite mounting holes 32 centre to centre, and an M3 threads them "correctly". Edge to shaft 20
+  on the long side, "about 6" on the short: these don't add up to the 37 face with a 6 shaft (20 + 6 + 6 = 32), so which
+  feature each was taken to is open. His photo of the back: a Hall encoder board (a magnet disc on the motor shaft, two Hall
+  sensors Q1 and Q2), dated 2025.06.05, with a 6-pin plug and six wires (white, blue, green, yellow, black, red); the
+  silkscreen reads M2, VCC, C1, C2, GND by the pins, so the motor's own two tabs are soldered to the board and the motor's
+  power runs through the same plug as the encoder (M1/M2 motor, VCC/GND, C1/C2 the two pulse channels). Which colour is which
+  pin isn't readable in the photo. **His caliper, last:** the boss round the shaft is 12 across, 6 from the face's edge on
+  the near side (so its centre sits about 6.5 off the face's centre); the gearbox is 24 long; the shaft's flat is 12 long.
+  **The listing's drawings (2026-11-11), which he said to use where they match** ("just use the listings numbers its more
+  detailed"): face 37, six M3 on a 31 circle at 60°, the shaft 7 off centre in a 12 boss, shaft 6 (-0.03) with a flat 5.5
+  across, 21 ± 0.5 from the face to the tip and the flat 12 long; the motor end 22.8 behind the gearbox; gearbox length L by
+  ratio (22 for the ~320 rpm ratio, 24-26.5 for the slower ones; his 176 is 24). Against his numbers: all within his
+  caliper's reach except the hole circle (his 32 across the centres vs 31: take 31). Still his to measure: one 330's gearbox
+  length, and the encoder board and plug behind the motor. The bracket (comes with the 330s): an L of 3.2 plate, 40.2 wide;
+  its face takes the six M3 and has two shaft holes, at 20 and 34 over the base (the motor turns over to pick one: 7 up or
+  7 down); its base has four Ø3.5 holes on 30 × 24.2. The wheel: 65 across, 27 wide, hub 52. The 330s are "the same basically" and come
+  with a mount and a wheel.
 - **Regulator:** a Mini560 Pro 5 V ($2-4) is on the page beside the Pololu. Its dropout isn't published, so it gets a bench
   test at 7.0 V in and 3 A before the Pi rides on it; the Pololu stays the fallback.
 - **IMU:** stays Adafruit. The cheap AliExpress "BNO085" listings were a GY-85 board or a BNO080.

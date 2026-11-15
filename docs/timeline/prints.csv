@@ -1,0 +1,69 @@
+date,time,file,status,minutes,grams,area,result
+2026-08-18,18:10,PCA9685_Simple_Case-2.stl_PLA_20m21s.gcode,completed,21,9,Brain box,
+2026-09-19,20:24,ball_minus.stl_PLA_2h2m44s.gcode,completed,125,38,Head,
+2026-09-22,18:32,BODY_NUMBA1 (1) (1).stl_PLA_54m34s.gcode,cancelled,34,12,Head,
+2026-09-22,19:22,BODY_NUMBA1 (1) (1).stl_PLA_57m4s.gcode,completed,58,18,Head,
+2026-09-23,21:26,stitch.stl_PLA_40m5s.gcode,completed,41,7,Head,
+2026-09-24,10:13,stitch.stl_PLA_40m5s.gcode,completed,41,7,Head,
+2026-09-24,18:15,stitch.stl_PLA_40m5s.gcode,completed,41,7,Head,
+2026-09-24,19:31,BODY_NUMBA1 (1) (1).stl_PLA_1h20m52s.gcode,completed,82,28,Head,
+2026-09-25,12:55,BODY_NUMBA1_snap.stl_PLA_1h30m15s.gcode,cancelled,41,14,Head,
+2026-09-25,20:58,ball_plus_PLA_1h52m15s.gcode,cancelled,14,5,Head,
+2026-09-26,09:28,ball_plus_PLA_1h52m15s.gcode,cancelled,5,1,Head,
+2026-09-26,10:50,ball_plus_PLA_1h49m17s.gcode,cancelled,16,4,Head,
+2026-09-26,19:39,ball_servo_post_v3.stl_PLA_14m27s.gcode,completed,15,4,Head,
+2026-09-27,10:19,ball_minus_9_27.stl_PLA_1h26m12s.gcode,cancelled,3,1,Head,
+2026-09-27,10:49,ball_minus_revised.stl_PLA_1h19m29s.gcode,completed,81,26,Head,
+2026-09-27,12:42,cradle_PLA_4h3m21s.gcode,completed,247,96,Head,
+2026-09-27,18:01,base_PLA_2h45m21s.gcode,completed,168,58,Head,
+2026-10-02,12:35,cradle.stl_PLA_1h34m25s.gcode,cancelled,87,33,Head,Round 1 cradle: the wires thread well.
+2026-10-02,14:28,cradle.stl_PLA_1h34m25s.gcode,completed,96,35,Head,Round 1 cradle: the wires thread well.
+2026-10-02,17:40,ball_minus_cup.stl_PLA_38m13s.gcode,cancelled,11,3,Head,
+2026-10-02,18:10,ball_minus_cup.stl_PLA_28m35s.gcode,completed,29,10,Head,
+2026-10-02,18:57,stub.stl_PLA_15m42s.gcode,completed,16,4,Head,
+2026-10-03,12:29,base_orca_PLA_2h51m.gcode,completed,166,52,Head,
+2026-10-03,15:28,head_set_draft_orca_PLA_2h59m.gcode,completed,170,69,Head,
+2026-10-04,09:35,pan_set6_orca_PLA_41m.gcode,completed,39,15,Head,Coned drum bore with no supports; the spline-in input gear. Post v3 fits.
+2026-10-04,10:57,spares_pins_tabblock_orca_PLA_10m.gcode,cancelled,3,0,Head,Small parts came loose without a raft; reprinted with one.
+2026-10-04,11:10,spares_raft_orca_PLA_12m.gcode,completed,12,3,Head,
+2026-10-04,12:25,pan_set7_orca_PLA_2h3m.gcode,completed,120,46,Head,The drop-in shelf ring printed support-free. The stub snapped on tightening: set 8.
+2026-10-04,16:47,claude_pla_bearing_orca_PLA_15m.gcode,completed,15,7,Head,Print-in-place bearing spins at a 0.5 mm gap.
+2026-10-09,18:30,pan_set8_orca_PLA_41m.gcode,completed,39,14,Head,Wires threaded end to end. On the bench the pan gear slipped and dragged: redesigned as set 9.
+2026-10-10,18:17,pan_set9_a_orca_PLA_51m.gcode,completed,48,18,Head,The horn in a pocket at 0.10 a side held; the 688 on the barrel smooth; the gear fits.
+2026-10-10,19:37,pan_set9_reprint_orca_PLA_57m.gcode,completed,53,21,Head,The horn in a pocket at 0.10 a side held; the 688 on the barrel smooth; the gear fits.
+2026-10-10,20:46,pan_set9_b_base_orca_PLA_1h18m.gcode,completed,74,35,Head,The horn in a pocket at 0.10 a side held; the 688 on the barrel smooth; the gear fits.
+2026-10-11,12:35,bench_stand_orca_PLA_45m.gcode,completed,44,31,Head,
+2026-10-11,16:48,pan_set10_a_orca_PLA_45m.gcode,completed,43,19,Head,
+2026-10-11,19:09,pan_set10_b_base_orca_PLA_1h15m.gcode,completed,71,34,Head,
+2026-10-12,15:16,bench_stand_v2_orca_PLA_1h6m.gcode,cancelled,42,31,Head,
+2026-10-12,19:44,bench_stand_v2_orca_PLA_1h6m.gcode,cancelled,23,17,Head,
+2026-10-12,20:24,nose_A_ring_orca_PLA_3h34m.gcode,cancelled,12,6,Body,
+2026-10-13,11:27,tumble_bodies_E123_orca_PLA_4h23m.gcode,completed,257,174,Sim and gauges,
+2026-10-13,18:16,nose_A_ring_brim_orca_PLA_3h35m.gcode,completed,212,104,Body,
+2026-10-14,11:42,spacers_v2_E123_orca_PLA_21m.gcode,completed,19,10,Sim and gauges,
+2026-10-14,17:13,ball_pla_40_orca_PLA_20m.gcode,completed,20,9,Head,
+2026-10-17,08:43,drop_stand_orca_PLA_1h54m.gcode,completed,114,95,Sim and gauges,
+2026-10-17,13:26,drop_stand_rest_orca_PLA_1h44m.gcode,completed,102,82,Sim and gauges,The box prints: friction pegs and 0.3 pad gaps sit inside print noise. His call: the lid holds.
+2026-10-25,14:24,E4_weeble_orca_PLA_1h36m.gcode,completed,92,68,Sim and gauges,"Drops stopped halfway, all upright: settled, not scored."
+2026-10-31,17:04,minis_orca_PLA_3h34m.gcode,cancelled,10,4,Sim and gauges,The mini T3 and the low winner.
+2026-10-31,17:31,minis_orca_PLA_3h34m.gcode,completed,210,92,Sim and gauges,The mini T3 and the low winner.
+2026-11-03,10:46,trainer_tub_orca_PLA_10h22m.gcode,completed,611,236,Body,"All fits loose, nothing held, the back empty, the tub too long."
+2026-11-08,07:54,pi_box_ring_test_brim_orca_PLA_33m.gcode,completed,33,17,Brain box,
+2026-11-08,13:10,peg_test_orca_PLA_44m.gcode,completed,43,22,Brain box,"A 5 mm peg wants a 5.1 hole: slightly tight, a little snap. 5.3 and up fall out when tipped."
+2026-11-08,15:40,peg_frame_v2_orca_PLA_9m.gcode,completed,8,3,Brain box,
+2026-11-08,20:54,stack_test_orca_PLA_1h27m.gcode,completed,86,46,Brain box,The box prints: friction pegs and 0.3 pad gaps sit inside print noise.
+2026-11-09,07:57,rest1_esc_esp_orca_PLA_1h1m.gcode,completed,58,32,Brain box,The box prints: friction pegs and 0.3 pad gaps sit inside print noise. His call: the lid holds.
+2026-11-09,15:56,rest5_small_orca_PLA_26m.gcode,completed,26,9,Brain box,The box prints: friction pegs and 0.3 pad gaps sit inside print noise. His call: the lid holds.
+2026-11-09,17:19,rest4_pi_sleeve_orca_PLA_2h20m.gcode,completed,137,54,Brain box,The box prints: friction pegs and 0.3 pad gaps sit inside print noise. His call: the lid holds.
+2026-11-10,18:40,spring_plate_orca_PLA_1h41m.gcode,completed,99,61,Brain box,"PLA parts fit with no force, 0.1-0.3 mm of wiggle; both ESCs go in both boxes."
+2026-11-11,09:09,spring_clips_orca_TPU_38m.gcode,completed,39,4,Brain box,"TPU clips, for the spring stack."
+2026-11-11,14:05,walled_bay_orca_PLA_1h35m.gcode,completed,95,50,Brain box,A square corner of the 2.6 floor patch broke in the drops; later floors get rounded corners.
+2026-11-11,16:13,screw_plate_orca_PLA_34m.gcode,completed,33,14,Brain box,"Read by Zach: M3 threads by hand into 3.1, passes 3.5 (vertical holes, PLA)."
+2026-11-11,17:53,pack_all_orca_PLA_2h44m.gcode,cancelled,17,11,Brain box,"Corners lifted (L24). Rerun after a wash held flat to 10 %, then cancelled for the corner-slot design."
+2026-11-12,17:54,pack_all_orca_PLA_2h44m.gcode,cancelled,35,23,Brain box,"Corners lifted (L24). Rerun after a wash held flat to 10 %, then cancelled for the corner-slot design."
+2026-11-12,18:44,pack_all_orca_PLA_2h44m.gcode,cancelled,9,5,Brain box,"Corners lifted (L24). Rerun after a wash held flat to 10 %, then cancelled for the corner-slot design."
+2026-11-14,10:41,pack_all_orca_PLA_2h44m.gcode,cancelled,25,17,Brain box,"Corners lifted (L24). Rerun after a wash held flat to 10 %, then cancelled for the corner-slot design."
+2026-11-14,11:07,pack_parts_grip_orca_PLA_1h22m.gcode,completed,81,56,Brain box,"Corner slots: the pack and both leads fit. About 3 mm of play along the length: the box was drawn from the model's 141, never calipered (L25). Redrawn at 140."
+2026-11-14,13:53,pack_parts_grip_orca_PLA_1h23m.gcode,completed,81,55,Brain box,"The 140 box: the pack and its leads fit. The broken holes he saw were the rig lid's (L26), not this top's."
+2026-11-14,15:25,pack_rig_grip_orca_PLA_1h24m.gcode,completed,83,45,Brain box,Rig + lid: the lid's four corner screw holes broke out at the edge; its R6 corners left 0.15 mm of plastic (L26). Lid redrawn at R3. The pack and its leads go in the box in the rig.
+2026-11-14,19:01,screw_pad_test_orca_PLA_26m.gcode,completed,25,12,Brain box,Supports off: the pad rings over the three hollow-peg holes drooped into strands (L28). Threads and pegs not yet reported.

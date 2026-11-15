@@ -1,0 +1,11 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+pack size,pack,outline,"140 x 26 x 45.7",caliper,yes,"length: Zach 2026-11-14 caliper; width and height his model, fit on the 11-14 bench",
+lead notches,pack,exits,"corner notches, A-F of the 11-14 sheet",caliper,yes,"Zach 2026-11-14, docs/measure-sheets/2026-11-14-pack-end.html",
+which corner,pack,orientation,"main lead up: +y at +x",tested fit,yes,"bench 11-14: leads out the corner slot (photo)",
+pack proud,pack,proud,"leads only",tested fit,no,"bench 11-14",
+pack photo,pack,photo,"lead end and in the box",photo,no,"2026-11-14 photos",
+corner screw thread,,joint,"M3 x 12, 9.0 into 3.1",tested fit,yes,"rig lid 2026-11-14: ""screws fit quite well""",
+nut under a 5.1 hole,,joint,"M3 through 5.1 with a nut, 0.2 under each flat",tested fit,yes,"Zach's photo 2026-11-15: an M3 and nut through a standard hole, seated",
+floor screws clamp the box,,joint,"4 x M3 x 10 through 3.0 plates, 1.05 a side in the holes",under test,yes,"prediction #1",
+corner plates hold,,joint,"3.0 plate off the post and walls",under test,yes,"prediction #2",
+fit round the pack,,joint,"0.25 a side, 140.5 inside",under test,yes,"prediction #3",

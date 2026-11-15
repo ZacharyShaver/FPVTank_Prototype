@@ -1,0 +1,10 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+thread hole,,joint,"3.1 tap, 3.5 pass",tested fit,yes,"his screw plate 2026-11-11, vertical holes in PLA (10 mm deep there)",
+thread length in a pad,,joint,"3.4 to 10 mm",under test,yes,"prediction #1 and #2: the test itself",
+hollow peg in its hole,,joint,"6.0 in 6.3",under test,yes,"prediction #3: from peg_test's 6 mm row, not benched at this size",
+screw lengths,M3 screw,outline,"8, 10, 12 button heads",his word,yes,"Zach 2026-11-14: M3 and M2 on hand, nothing short; memory note: M3 x 8, 10, 12 button",
+screw head,M3 screw,outline,"5.7 across, 1.65 tall",listing,no,"ISO 7380 (Xem Studio sheet); the lip is 2.0 wide round a 3.5 hole either way, so the head size doesn't decide the fit",
+screw photo,M3 screw,photo,"his kit listing photo",photo,no,"2026-11-14: the M3 kit arriving 11-20; button heads, as his own",
+screw exits,M3 screw,exits,"none",drawn,no,"a screw has no leads",
+screw orientation,M3 screw,orientation,"down from the coupon's top",drawn,no,"",
+screw proud,M3 screw,proud,"head 1.65 over the coupon",drawn,no,"",

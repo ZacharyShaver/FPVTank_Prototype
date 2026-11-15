@@ -61,18 +61,31 @@ python tools/orca.py part.stl --set layer_height=0.24 --set wall_loops=3 --name 
 
 ```
 python tools/k2.py upload head-v2/out/gcode/<file>.gcode
-python tools/k2.py start <file>.gcode --bed-clear
+python tools/k2.py start <file>.gcode --bed-clear --part <part>
 ```
 
 - **Model first:** don't upload, and don't ask the bed question, until he has had the model view (section 1).
+- **The print gate** (2026-11-14): `start` runs `checks/print_gate.py <part>` and refuses a BLOCKED part. Run the gate
+  yourself before the bed question, and show Zach its notes (the unmeasured numbers it let through). A blocked row
+  goes to him as a measurement sheet, or he waives it in his own words. `--no-gate "his words"` is only for a print with
+  nothing to fit, and is logged. A part with no manifest in `checks/measures/` is blocked: write it (`design-part`).
+- **Predictions first** (checks/README.md, R5): `checks/predictions/<date>-<part>.md` is written before `start`, with what
+  the bench and the first layers should show. On 2026-11-14 a plate started before its file was written; the file says so.
 - **Bed check:** nothing can see the bed (the camera isn't on Moonraker). Before every start, ask Zach
-  whether the plate is empty and the right filament is loaded. Pass `--bed-clear` only after he says yes.
+  whether the plate is empty **and** which filament is loaded, both in one question. Pass `--bed-clear` only after he
+  answers both. "Beds clear" alone doesn't answer the filament (2026-11-14: started on it, with PLA left from the last job).
   `start` also refuses if the printer is busy, the file isn't on it, or the sensor sees no filament.
 - **Filament:** the CFS (the 4-spool filament box) reads `disconnect`, so he feeds from the side spool
   holder. If the box ever reads connected, check which slot the job's `T0` pulls before starting.
 - **After the start:** run `status` once more to confirm it's heating, or on layer 1. Then stop.
   **Don't watch the print.** The K2 has its own AI failure detection, and he asked not to spend tokens on
   progress reports. Check `status` only when he asks.
+
+## 3b. On the timeline
+
+When he reports a print's result, run `python tools/print_history.py` (it reads the printer's job list and keeps every result
+already written), write the result into that print's row of `docs/timeline/prints.csv`, then `python tools/timeline.py` and republish
+the timeline at the URL in `docs/timeline/README.md`. The Prints tab shows them (Zach, 2026-11-14).
 
 ## 4. During a print, on his word
 
@@ -99,6 +112,9 @@ it's a guess, so print a small test piece first. ASA shrinks more, and none of t
 | Sleeve pressed into a bearing | 20.0 and 20.1 in a 6704's 20 bore | the +Y sleeve, both printed to try (10-03) | "the press held"; which of the two isn't recorded |
 | Bearing in a printed seat | the 688's seat in `pan_coil_b.py` | pan base, set 9 (10-11) | "fits beautifully, feeling very smooth" |
 | Screw head in a bore | 0.25 a side | Pi box rings, 4.75 for a 4.25 head (11-08) | "perfect fit" |
+| Screw threads into bare PLA (tap) | **M3: 3.1. M2: 2.1** (2.3 also works) | screw plate, holes through 10 mm (M3) and 6 mm (M2), vertical, normal PLA (11-11) | "m3 tap fits only 3.1", "m2 tap fits only 2.3 and 2.1". The old M3 2.5 was too tight: the escape behind "these holes most of the time dont fit the screw type that you plan" (walled bay and before). 3.1 is the plate's biggest M3 tap, so a bigger one wasn't tried |
+| Screw slides through a hole (pass) | **M3: 3.5. M2: 2.5** | screw plate, 3 mm plate, vertical, normal PLA (11-11) | "m2 passes at 2.5", "m3 passes at 3.5", after the tap rows were explained; his first reading of the pass rows (3.1/3.3 and 2.1/2.3) came before that and is superseded |
+| Horizontal holes, other printers' settings, draft mode | not tested | | the plate was vertical holes in normal PLA only: past that it's a guess again |
 | TPU prong in a PLA hole | 3.0 x 4.6 prong, 5.1 hole | spring stack clips, TPU 95A, four walls (11-11) | "lock into the top very well" |
 | Printed-in-place turning joint | 0.5 mm gap, 45° V-groove | keepsake coin, his default settings, no supports or brim (10-04) | broke free, "spins quite well" |
 | Metal spline pressed into PLA | don't rely on it | input gear, set 6 (10-04, 10-10) | "nice and tight" at first; within a week it wore smooth and slipped. Grip the horn's arms |
@@ -119,6 +135,10 @@ Print the fit as a row of sizes on one plate and let him pick: the 5.1-5.4 hole 
   - Holes and slits through a wall get a pointed roof (set 7).
   - Pick the way up so no support can land in a bore (the gears print bottom face down).
   - Snug supports save time and pack holes: don't (the `--draft` note above).
+- **Support what hangs, with supports he can push out** (L28, 11-15: "you must use supports for sections like this"). A flat
+  ring round a hole, printed upside down, is not a bridge: its inner edge hangs free, and the screw pad rings drooped. Supports
+  off is refused by `orca.py` when `tools/overhangs.py` finds an overhang. A hole open to the bed takes a support he pushes out;
+  a closed bore still doesn't. With supports on, map the G-code's support back onto each overhang: on is not proof.
 - **A screw must squeeze the part, not pull it apart across its layers** (set 8, 10-09). The drum's seat "keeps snapping":
   the M3 threaded below a step, at a sharp corner, on a part printed upside down. Thread into the bulk above the step.
 - **A part that has to bend to go together snaps** (10-03). The cradle's arm spread 5 mm each time the ball went in. Make
@@ -134,6 +154,9 @@ Print the fit as a row of sizes on one plate and let him pick: the 5.1-5.4 hole 
 
 - **Slide it together in order first.** Set 1 printed and couldn't be assembled: the small gear couldn't reach its hole,
   while every pair check read zero (09-27). `docs/lessons/2026-09-27-seated-is-not-assembled.md`.
+- **Where a model has no leads, measure where they leave** (L23, 11-14). His pack model is a plain box; the box's lead window
+  was a centred guess, and its check passed because it only tested the guess. The real leads leave at one corner, low.
+  Ask for the exits with a measurement sheet (`design-part` step 1.4) before the holder is drawn.
 - **Draw it round his part, not a typical one.** The ESP32 box, drawn round a typical board, "can fly around in there and
   eventually out" (11-09). The servo's datasheet box and the camera's photo offset each cost a reprint (CLAUDE.md).
 - **Test a big part's seat with a thin slice of it.** The Pi box's bottom 9 mm (33 min, 17 g) settled the seat before the
@@ -142,6 +165,11 @@ Print the fit as a row of sizes on one plate and let him pick: the 5.1-5.4 hole 
   test; two went on hold when its joints failed (11-09).
 - **Settings that have worked for PLA test boxes:** `--draft`, supports off, `--set brim_type=outer_only --set
   brim_width=5` (Pi ring test, 11-08; spring stack plate, 11-10). Tiny parts get a raft instead (below).
+- **Long flat parts lifted at the corners** with those settings (the 11-11 pack plate: a box printed mouth down on a 2 mm rim
+  145 long, and a 162 x 47 rig plate; L24). Being tried, **not yet scored** (11-14): `--set textured_plate_temp=60 --set
+  textured_plate_temp_initial_layer=60 --set brim_width=8 --set nozzle_temperature_initial_layer=225 --set
+  initial_layer_speed=35 --set close_fan_the_first_x_layers=3`. His plate: hot water and dish soap, isopropyl alcohol
+  after. Its verdict goes here.
 
 ## Things learned (2026-10-03)
 

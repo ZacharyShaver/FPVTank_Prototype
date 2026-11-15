@@ -1,0 +1,92 @@
+<title>Pack Stack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f5f3ef;--fg:#23262b;--mute:#6b6f76;--card:#fffdf9;--line:#ddd8cf;--accent:#c4602f;--chip:#efe9df;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea5;--card:#202328;--line:#33373d;--accent:#e98a5a;--chip:#2a2e34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea5;--card:#202328;--line:#33373d;--accent:#e98a5a;--chip:#2a2e34;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance}h2{font-size:16px;margin:0 0 8px}p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+#stage{height:min(60vh,460px);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;touch-action:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+#cap{min-height:3em}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin:0;display:flex;flex-direction:column;gap:8px}dt{font-weight:600}dd{margin:0}
+.flag{border-left:3px solid var(--accent);padding-left:10px}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:6px"><h1>Pack stack</h1>
+<p class="mute">Your pack in a box held only by its pegs and two TPU clips, with no walls, on a bench rig you can drop and kick.</p></header>
+<p class="flag"><b>Shortened to your caliper: the pack is drawn 140 long (you read 139, maybe 140), so the box is 140.5 inside, 1 mm shorter than the one on your bench.</b> That leaves 0.5 mm of play if it's 140, 1.5 if it's 139; the box you printed had about 3. The rig's posts moved in with it. Nothing else changed.</p>
+<p><b>The leads leave at the corner, where your pack's notches are</b> (on the bench 11-14: fits). Each end has a slot 9 mm in from the side, open at the top and down to 2 mm over the bottom, on opposite corners. So the pack goes in either end first, as long as its main lead is up. The old centred window covered the balance lead and half the main one. The rig's posts lost their end leg at those two corners, which stood 2 mm in front of the main lead. Screw holes: 3.1 to thread into, 3.5 to pass through, from your screw plate.</p>
+<div id="stage"></div>
+<div class="bar" id="steps"></div>
+<p id="cap"></p>
+<div class="bar"><button id="explode">Pull apart</button><button id="rigbtn" class="on">Rig shown</button></div>
+<section class="card"><h2>Your four questions</h2><dl id="qa"></dl></section>
+<section class="card"><h2>Guessed numbers, for you to OK or measure</h2><div class="tbl"><table id="guess"></table></div></section>
+<section class="card"><h2>Two plates</h2><div class="tbl"><table id="prints"></table></div>
+<p class="mute" style="font-size:13px;margin-top:8px"><b>Both the box and the rig change, so both plates reprint.</b> The plate you printed on 11-11 is superseded. PLA, draft, no supports, 5 mm brim. The box prints mouth down, as the ESC boxes did. Clips: four of your TPU ones (the 1.6 blades if you have them, since a pack weighs far more than an ESC).</p></section>
+<section class="card"><h2>The test</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+<li>Build it, lid screwed down. Does every piece go in by hand?</li>
+<li>Drop it and kick it, as with the bay. Afterwards, is the box still on its holes, or touching a post? The posts stand 2 mm off, so if the box reaches one, the pegs didn't hold.</li>
+<li>Upside down and shaken: does the pack rattle?</li></ol></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+if(!window.PARTS){stage.textContent='Template only. Run python twin/pack_stack.py to write twin/out/pack_stack_view.html.';return;}
+const M=window.META,I=M.info||{};
+const CAP=['The test floor: your 2.6 mm floor with the pack\'s 5.1 holes, and four corner posts (no end leg at the two lead corners) that stand '+M.gap.toFixed(1)+' mm off the box. They\'re only there to hold the lid, and to show it if the pegs fail. Bench only; the robot\'s floor won\'t have them.',
+'The pack box drops on its pegs: two 4.6 on a diagonal locate it with '+M.room.toFixed(2)+' a side, and the rest are 4.0 backups. Each end has a slot at one corner for the leads, 9 wide, open at the top: +y at the +x end, -y at the -x end. No side walls.',
+'Your pack: 140 long (your caliper, 139 or 140), 26 x 45.7 from your model, on edge, main lead up. It clicks past the ridges. Its leads go out the corner slot.',
+'Two TPU clips, blades down, plugged under the top at x &plusmn;45. They press the pack down 0.75.',
+'The pack top. Its ring drops into the box\'s mouth.',
+'Two more clips on the top, blades up, at x &plusmn;15.',
+'The rig lid, on the posts, squeezing those clips 0.75. In the robot, the hull\'s lid does this.',
+'Four of your M3 x 12, through 3.5 holes in the lid and 9 mm into 3.1 holes in the posts.'];
+const QA=[['How does it get in?','Everything comes down from above, in the order of the buttons: box on its pegs, pack (main lead up, its leads dropping into the corner slot), two clips under the top, the top, two clips on it, then the lid and its screws.'],
+['What holds it?','Sideways: the two 4.6 pegs in the floor, '+M.room.toFixed(2)+' of play. Down and up: the clips, squeezed between the lid and the pack. There are no walls; the posts only catch a failure.'],
+['Why does it go this way?','The hoop let the stack slide because nothing pegged it to anything fixed. Here the floor is fixed, like the robot\'s, and only the pegs and the lid hold it, which is the question.'],
+['What happens upside down?','The pack drops 0.75 onto the clips under the top, the top onto its clips, and those onto the lid. The lid is screwed down, so nothing comes out.']];
+document.getElementById('qa').innerHTML=QA.map(q=>'<dt>'+q[0]+'</dt><dd>'+q[1]+'</dd>').join('');
+const G=[['Screw holes','3.1 tap, 3.5 pass','Your screw plate (vertical holes, PLA). The rig only.'],
+['Post gap','2.0','Picked: 8 times the pegs\' play, so only a failed peg reaches a post.'],
+['Room over the pack','3.0','The ESC box\'s, so the same clips squeeze the same 0.75. The box is 50.7 tall, down from 53.'],
+['Clip spots','x &plusmn;45 under, &plusmn;15 over','Picked, on the top\'s own holes. One each way would rock on a 140 mm top.'],
+['Side windows','none','Removed: printed mouth down, they\'d be 54 mm bridges.'],
+['Fit round the pack','0.25 a side','The ESC box\'s, which you called slightly loose.'],
+['Lead slots','9 in from the side, 2 over the bottom','Your caliper: main notch 8 wide, 5-16 down from the top; balance 5 wide, 5-11 up from the bottom. The extra 1 mm and the 2 mm floor are mine.'],['Which corner','+y at the +x end','Read off your photo: looking at the lead end with the main lead up, the notches are on the right. If the pack only goes in one way round, this is the one to check.'],
+['Charge port','not yet','You unscrew to charge for now. The balance plug\'s slot waits on your caliper.']];
+document.getElementById('guess').innerHTML='<tr><th>What</th><th>Number</th><th>Why</th></tr>'+G.map(g=>'<tr><td>'+g[0]+'</td><td>'+g[1]+'</td><td>'+g[2]+'</td></tr>').join('');
+const P2=[['Pack box + top','pack_parts',' ready'],['Rig: floor with posts + lid','pack_rig',' ready']];
+document.getElementById('prints').innerHTML='<tr><th>Plate</th><th>Time, grams</th><th>When</th></tr>'+P2.map(p=>{const x=I[p[1]]||{};return '<tr><td>'+p[0]+'</td><td>'+(x.time?x.time+', '+x.g.toFixed(0)+' g':'not sliced')+'</td><td>'+p[2]+'</td></tr>';}).join('');
+const dec=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,3000);cam.up.set(0,0,1);cam.position.set(-150,-230,170);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555555,.75));const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(-80,-120,200);scene.add(dl);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.target.set(0,0,30);
+const meshes=window.PARTS.map(p=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:.7,transparent:true,opacity:1}));m.userData=p;scene.add(m);return m;});
+let step=meshes.length-1,exp=false,rig=true;
+const steps=document.getElementById('steps');
+meshes.forEach((m,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+m.userData.name;b.onclick=()=>{step=i;draw();};steps.appendChild(b);});
+function draw(){meshes.forEach((m,i)=>{const k=m.userData.k;const isRig=(k==='rig'||k==='lid'||k==='screws');
+ m.visible=i<=step&&(rig||!isRig);m.material.opacity=(i===step)?1:(isRig?0.35:0.85);m.position.z=exp?i*14:0;});
+ [...steps.children].forEach((b,i)=>b.classList.toggle('on',i===step));document.getElementById('cap').innerHTML=CAP[step];
+ document.getElementById('explode').classList.toggle('on',exp);document.getElementById('rigbtn').classList.toggle('on',rig);document.getElementById('rigbtn').textContent=rig?'Rig shown':'Rig hidden';}
+document.getElementById('explode').onclick=()=>{exp=!exp;draw();};document.getElementById('rigbtn').onclick=()=>{rig=!rig;draw();};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function theme(){renderer.setClearColor(css('--card')||'#fffdf9');}
+size();theme();draw();window.addEventListener('resize',size);try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);}catch(e){}
+(function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop);})();
+})();
+</script>

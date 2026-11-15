@@ -16,7 +16,10 @@ second process. Each step touches it:
 - checking: every check is a registry row (runner, control, born_from); a new check gets its row the day it's written;
   run the rows whose scope the change touches, each with its control. The `gatekeeper` and `adversary` agents are for a
   joint or mechanism new to the robot, or when Zach asks; a resize of a tested part doesn't need them;
-- before the print: write `checks/predictions/<date>-<part>.md` (observable, expected, the guesses it rests on);
+- while drawing: keep the part's manifest, `checks/measures/<part>.csv` (every number and fact it rests on, with its source),
+  and a row for it in `checks/measures/index.csv`;
+- before the print: write `checks/predictions/<date>-<part>.md` (observable, expected, the guesses it rests on), then run
+  **the print gate**, `python checks/print_gate.py <part>`. `k2.py start` runs it too and refuses a BLOCKED part;
 - after the bench: score that file, add a ledger row per finding, an escape gets a `check_failures.csv` row or a proposed
   registry row; tested fits go into `print-on-k2` section 5. The `bench-intake` agent can do this.
 
@@ -38,10 +41,48 @@ Related: fits, print shapes and slicing are in the `print-on-k2` skill, section 
 4. **Get his real part.** His model or a caliper number, not a datasheet, a photo or "a typical board". The servo's
    datasheet box, the camera posts and the ESP32 box each cost a print. Ask which face a caliper number was taken across
    (the ESC's 24 was never pinned down, 11-08). Keep his measurements apart from his guesses. "Ish" means measure it.
+   **Ask for numbers with a measurement sheet** (Zach, 11-14: "these sheets are very useful put them in our design
+   process for measuring parts"). The example is `docs/measure-sheets/2026-11-14-pack-end.html`. It has:
+   - a 2D drawing of the part, one view per side that matters, drawn from his photo or model;
+   - every size wanted, lettered (A, B, C...), with an arrow that names both ends: which edge or face it's measured from;
+   - sizes already known, marked "have", so he doesn't measure them twice;
+   - a table with each letter's measure, the photo's reading ("about 8"), and why it matters;
+   - what the part's current design does there, drawn over it, when the sheet comes from a clash (the box's opening was
+     dashed over his pack end);
+   - questions that aren't numbers (which side, which way up) in a line under the table.
+   **A reference library for the first draft and the sheet's drawing** (Zach, 11-14): Xem Studio, `https://xemstudio.com`.
+   No account: `GET /api/geometry?q=<text>` to search, `/objects/<slug>/sheet.txt` for a part's sizes, hole patterns and
+   mating features. It has the Pi 5, the Adafruit PCA9685 and INA219, the ESP32-DevKitC, JST XH plugs, XT60, the Pololu
+   37D gearmotor, ISO screws and bearings. Use it to draw a part that hasn't arrived, to draw the sheet with real features
+   on it, and to cross-check his caliper (a mismatch is a question for him, not a correction). In the manifest it is a
+   `listing`, so it never passes the gate for a fit number: its own sheets say "clones vary ... measure before committing
+   an enclosure", and its standard 2S hardcase (139 x 47 x 25.1) isn't his pack (141 x 45.7 x 26).
+   Publish it as an Artifact so it opens on his phone; he answers by letter ("A. 8 B. 5 ..."). Positions read off the
+   photo are drawn only to show what to measure; never build on them. His "maybe" next to a number makes it a guess:
+   give it room. Copy the sheet into `docs/measure-sheets/` with the date, since `out/` isn't tracked.
 5. **Ask what screws and bearings he has now,** and size to those. Set 10 used M3 × 16 because he had "quite a few" and
    few M2 left.
 6. **When one of his rules blocks the design, ask what exactly he rejected.** "No folds, ever" turned out narrower.
 7. **Ask for the goal, and bring at most three calls.** Of 11 picks approved together, 8 changed within a day.
+
+### The measurement gate (2026-11-14)
+
+Zach: "i am not giving you enough information to make prints that fit reality ... gate prints on real measurements". The
+six times a part was drawn from something other than the real thing are in `docs/audit/2026-11-14-process-audit.md`.
+
+1. **Start the manifest with the part**, before drawing: one row per number or fact the design rests on, with its source
+   (`checks/print_gate.py`'s docstring has the columns).
+2. **For every real part the print holds or touches, answer four questions** as rows, whether or not his model shows them:
+   its outline; where its leads and plugs leave; what stands proud (caps, fins, labels, buttons); which way round it goes.
+   "None" is an answer, but it has to be his word or his caliper, not the model's silence.
+3. **Ask for a photo of each face the print touches**, and look at it for what the model doesn't have. His photo of the
+   pack's end is what showed the leads at one corner. Record what was seen and which faces weren't.
+4. **Run `python checks/print_gate.py <part> --sheet`** and turn what it lists into a measurement sheet (step 1.4 above).
+   Don't draw round a number the gate would block: get it first.
+5. **His "about" or "maybe" is an estimate.** Either the design must not hang on it (say why in the row), or it gets measured.
+6. **Only Zach waives a row,** in his own words, copied into the manifest with the date. Never write one for him.
+7. **A print may test a printed joint** ("under test", with its prediction). It may not test a real part's size: that gets
+   measured.
 
 ## 2. Drawing it
 
@@ -66,6 +107,9 @@ Related: fits, print shapes and slicing are in the `print-on-k2` skill, section 
   - The ESC frame held partly because a lead was squashed against it (11-08).
   - Jumpers squashed in the lane held the pan to a sliver of its sweep, and they spring back like solid wire (10-11).
   - Wire lengths set how far apart parts can sit (11-08).
+  - **Where a model has no leads, measure where they leave** (L23, 11-14). The pack model is a plain box, so the pack box's
+    lead window was a centred guess; the real leads leave at one corner, low, and the box would have covered them. Get the
+    exits (position, width, straight run before a bend) with a measurement sheet before drawing the holder. K45, proposed.
   - Size a channel from the cable and from its plug (09-18, 09-27). Two cuts that each clear the cable need not meet
     (`2026-09-27-two-clear-cuts-need-not-meet.md`).
   - Threading: straight holes, a funnel at the mouth, and thread before bolting down. A bent hole was "a massive
@@ -101,6 +145,9 @@ CLAUDE.md's checking rules, with what each one caught.
   control (`2026-09-27-zero-overlap-is-not-a-fit.md`).
 - **Seated isn't assembled.** Slide each part in along its real path, measure gear play, check what each race sits on.
 - **Place a part by the feature it has to pass through,** not a proxy.
+- **A check against a guessed number only checks the guess.** The pack box's lead check passed with its control failing,
+  because it tested the guessed window against the box, not against the leads (C20, 11-14). If a check's verdict rests on
+  a guess, it's not a pass until the guess is measured; say so on the guess list.
 - **Locate a small overlap before naming it.** 3.8 mm³ of "skin" was the servo's tabs on the seam posts.
 - **One position at a time.** Twelve stacked copies hid most of an overlap (`2026-10-05`). Sampling a surface doesn't
   check a solid (`2026-09-19`). An SDF value is a bound, not a distance (`2026-10-02`).
@@ -116,11 +163,21 @@ CLAUDE.md's checking rules, with what each one caught.
 - Beside it: every guessed number, for him to OK or measure; his four questions, a line each; what the change
   supersedes; which parts still carry open guesses, so he can print the settled ones first.
 - A flag for him leads with the question in bold, then short evidence.
+- **Every hole keeps its wall** (Zach, 11-14: "a hole should not be broken by chafer or other cuts"): call `hole_walls.walls()` in a
+  part's check on every hole it has, with its own mouth chamfer excepted; a slot cut into a wall is the control.
+- **The floor is a spec, not a part** (11-15): a design for the brain box must drop onto the real floor as it is. Run
+  `modular_floor.read()` on its strip and parts: posts, pads, rails, slots, odd holes and pegs all read broken.
+- **Read it as it sits on the bed** (L28, 11-15): run `python tools/overhangs.py` on each print-oriented STL. An overhang gets
+  supports he can push out, or a redraw. A prediction that something "needs no support" names the tested part it rests on.
+- **Every published page goes on the timeline** (11-14: he was "scrolling a ton" to find graphics): add its row to
+  `docs/timeline/graphics.csv`, a row to `workflow.csv` if how the work is done changed, run `python tools/timeline.py`, and
+  republish the "Scorpion Timeline" artifact at the URL in `docs/timeline/README.md`.
 - Then the `print-on-k2` skill. It needs this view again before the printer.
 
 ## 5. After the bench
 
-- Write down what the bench should show before the print, so the result scores it.
+- Write down what the bench should show before the print, so the result scores it: `checks/predictions/<date>-<part>.md`
+  goes in before `k2.py start`, not after (it slipped on 11-14).
 - Record his verdict in his own words. An obvious verdict from the bench stands; don't make him finish a formal run.
 - A number he tested goes into `print-on-k2` section 5 with what it was tested on. Past that range it's a guess again.
 - Mark what the change supersedes; never delete it. A check that read green on a broken part gets a lesson file.

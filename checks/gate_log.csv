@@ -1,0 +1,20 @@
+when,part,verdict,gcode,why
+2026-11-14 11:23,pack_stack,BLOCKED,,"C which corner = main lead up: notches at +y at the +x end, -y"
+2026-11-14 11:24,pack_stack,BLOCKED,,"C which corner = main lead up: notches at +y at the +x end, -y"
+2026-11-14 11:24,pack_stack,BLOCKED,pack_rig_grip_orca_PLA_1h24m.gcode,"C which corner = main lead up: notches at +y at the +x end, -y"
+2026-11-14 13:40,pack_stack,BLOCKED,,G the newest predictions (2026-11-14-pack-corner-slots.md) are; C pack size = 141 x 26 x 45.7; the length about 3 short of the
+2026-11-14 13:45,pack_stack,BLOCKED,,G the newest predictions (2026-11-14-pack-corner-slots.md) are
+2026-11-14 13:45,pack_stack,PASS,,
+2026-11-14 13:53,pack_stack,PASS,pack_parts_grip_orca_PLA_1h23m.gcode,
+2026-11-14 15:24,pack_stack,PASS,pack_rig_grip_orca_PLA_1h24m.gcode,
+2026-11-14 17:36,strap_patch,BLOCKED,,A strap_patch is not in checks/measures/index.csv
+2026-11-14 17:36,strap_patch,BLOCKED,,"G no predictions file: checks/predictions/*strap*.md; C strap size = 20 wide, 2 thick rests on a guess: 20 from the "
+2026-11-14 18:55,screw_pad_test,BLOCKED,,"G no predictions file: checks/predictions/*screw_pad*.md; F thread length: a number about the real M3 screw can be measu; F hollow peg: a number about the real coupon can be measured, ; D the coupon: nobody has asked where its leads and plugs leave; D the coupon: nobody has asked what stands proud of it: caps, ; D the coupon: nobody has asked which way round it goes in; E the coupon: no photo of the real thing has been looked at fo"
+2026-11-14 18:55,screw_pad_test,PASS,,
+2026-11-14 19:01,screw_pad_test,PASS,screw_pad_test_orca_PLA_26m.gcode,
+2026-11-14 19:18,pack_screwed,BLOCKED,,"G no predictions file: checks/predictions/*pack-screwed*.md; F floor screw thread: ""under test"" needs a prediction (#n) in ; F hollow peg: ""under test"" needs a prediction (#n) in this pri; F head pocket: ""under test"" needs a prediction (#n) in this pr; F fit round the pack: ""under test"" needs a prediction (#n) in "
+2026-11-15 08:14,pack_corners,PASS,,
+2026-11-15 11:41,pack_through,BLOCKED,,"G no predictions file: checks/predictions/*pack-through*.md; F floor screws clamp the box: ""under test"" needs a prediction ; F pocket skins: ""under test"" needs a prediction (#n) in this p; F fit round the pack: ""under test"" needs a prediction (#n) in "
+2026-11-15 11:41,pack_through,PASS,,
+2026-11-15 11:42,pack_through,PASS,,
+2026-11-15 12:18,pack_through,PASS,pack_through_box_orca_PLA_1h40m.gcode,
