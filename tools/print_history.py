@@ -1,4 +1,4 @@
-"""The K2's print history into docs/timeline/prints.csv, for the timeline (Zach, 2026-11-14: "Prints and the results would be nice on the timeline").
+"""The K2's print history into process/timeline/prints.csv, for the timeline (Zach, 2026-11-14: "Prints and the results would be nice on the timeline").
 
     python tools/print_history.py     # reads the printer's job list (read-only), merges it into prints.csv, keeps every result written there
 

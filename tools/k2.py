@@ -10,7 +10,7 @@
 
 Nothing here can see the bed: the printer's camera isn't on Moonraker. So `start` wants --bed-clear,
 said only after Zach has said the last part is off the plate. It also refuses unless the printer is idle
-and the filament sensor sees filament. Since 2026-11-14 it also runs the print gate (checks/print_gate.py PART) and refuses a
+and the filament sensor sees filament. Since 2026-11-14 it also runs the print gate (process/checks/print_gate.py PART) and refuses a
 BLOCKED part: every number the part has to fit must have been measured on the real thing, and its predictions written.
 --no-gate "Zach's words" is for a print with nothing to fit (a test plate of his, a keepsake); it is logged.
 Pause and cancel run Creality's own PAUSE and CANCEL_PRINT macros.
@@ -70,7 +70,7 @@ def main():
                                     'cancel', 'watch'])
     ap.add_argument('arg', nargs='?')
     ap.add_argument('--bed-clear', action='store_true', help='Zach has said the plate is empty')
-    ap.add_argument('--part', help='the part in checks/measures/index.csv; start runs its print gate')
+    ap.add_argument('--part', help='the part in process/checks/measures/index.csv; start runs its print gate')
     ap.add_argument('--no-gate', metavar='WHY', help="skip the gate, with Zach's own words for why; logged")
     a = ap.parse_args()
     if not config.PRINTER:
@@ -101,7 +101,7 @@ def main():
         elif a.no_gate and len(a.no_gate.strip()) >= 8:
             bypass = True
         else:
-            sys.exit('say --part PART (a manifest in checks/measures/), or --no-gate "his words" for a print with nothing to fit')
+            sys.exit('say --part PART (a manifest in process/checks/measures/), or --no-gate "his words" for a print with nothing to fit')
         state, line = status()
         names = [f['path'] for f in api('GET', '/server/files/list?root=gcodes')]
         if a.arg not in names:

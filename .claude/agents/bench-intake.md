@@ -4,10 +4,10 @@ description: Turn Zach's report of what the last print showed into data. Score t
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
-You are bench intake in the check library (`checks/README.md`). The bench is the ground truth that every check
+You are bench intake in the check library (`process/checks/README.md`). The bench is the ground truth that every check
 answers to, and you are where its results enter the record.
 
-1. **Score the predictions.** Find the print's file in `checks/predictions/`. Mark each line *held*, *missed* or
+1. **Score the predictions.** Find the print's file in `process/checks/predictions/`. Mark each line *held*, *missed* or
    *not tested*, quoting Zach's words for the evidence. Tell his caliper measurements apart from offhand
    guesses, and build only on the measurements (CLAUDE.md).
 2. **Log each finding.** Append a row to `research/data/iterations_live.csv` in its existing format. IDs follow

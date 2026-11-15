@@ -4,19 +4,19 @@
     {
       "name": "fit-view",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "head-v2/out/fit-view"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "builds/head-v2/out/fit-view"],
       "port": 8765
     },
     {
       "name": "chassis-out",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "chassis-v1/out"],
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "builds/chassis-v1/out"],
       "port": 8766
     },
     {
       "name": "chassis-v2-out",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8767", "--directory", "chassis-v2/out"],
+      "runtimeArgs": ["-m", "http.server", "8767", "--directory", "builds/chassis-v2/out"],
       "port": 8767
     },
     {
@@ -28,13 +28,13 @@
     {
       "name": "gauges-out",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8770", "--directory", "gauges/out"],
+      "runtimeArgs": ["-m", "http.server", "8770", "--directory", "sim/gauges/out"],
       "port": 8770
     },
     {
       "name": "twin-out",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8771", "--directory", "twin/out"],
+      "runtimeArgs": ["-m", "http.server", "8771", "--directory", "builds/twin/out"],
       "port": 8771
     },
     {

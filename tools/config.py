@@ -1,14 +1,14 @@
 """Where everything lives -- the one file to edit when a path moves.
 
-Every script starts by importing this. It puts tools/, head-v2/fixes/ and the head-v2 generator on
-sys.path, so a script runs from anywhere:  python head-v2/checks/check_snap.py
+Every script starts by importing this. It puts tools/, builds/head-v2/fixes/ and the head-v2 generator on
+sys.path, so a script runs from anywhere:  python builds/head-v2/checks/check_snap.py
 
 A script finds this file by walking up from its own folder until it sees tools/config.py (the one line that
 starts `sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents ...`). It doesn't count
 folders, so a script keeps working when its folder moves. Every folder that another folder reaches into has a
 name below; scripts use the name, never the folder's spelling (docs/reorg-2026-11/PLAN.md, phase 1).
 
-The generator lives in head-v2/generator/ (moved from FPVTank_Control in phase B, 2026-09-27). Its
+The generator lives in builds/head-v2/generator/ (moved from FPVTank_Control in phase B, 2026-09-27). Its
 scripts find their output folders by relative paths (generators/../tree-parts-b), so the tree moved
 whole. Bytecode caching stays off so no .pyc files land beside the generator."""
 import os, sys
@@ -19,7 +19,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 
 # The camera head, v2, and the folders inside it that other code opens.
-HEAD = os.path.join(REPO, 'head-v2')
+HEAD = os.path.join(REPO, 'builds', 'head-v2')
 GENERATOR = os.path.join(HEAD, 'generator')
 HEAD_CHECKS = os.path.join(HEAD, 'checks')
 
@@ -44,27 +44,27 @@ PRINT = os.path.join(OUT, 'print')
 FIXES = os.path.join(HEAD, 'fixes')
 
 # The chassis: v1 as used on the robot (with Zach's body exports), v2 the Scorpion body designs.
-CHASSIS1 = os.path.join(REPO, 'chassis-v1')
-CHASSIS2 = os.path.join(REPO, 'chassis-v2')
+CHASSIS1 = os.path.join(REPO, 'builds', 'chassis-v1')
+CHASSIS2 = os.path.join(REPO, 'builds', 'chassis-v2')
 
-# The requirement gauges (gauges/README.md) and the research sims they build on. GAUGES_OUT is untracked.
-GAUGES = os.path.join(REPO, 'gauges')
+# The requirement gauges (sim/gauges/README.md) and the research sims they build on. GAUGES_OUT is untracked.
+GAUGES = os.path.join(REPO, 'sim', 'gauges')
 GAUGES_OUT = os.path.join(GAUGES, 'out')
 RESEARCH = os.path.join(REPO, 'research')
 TUMBLE = os.path.join(RESEARCH, 'tumble')
-# The search whose finalists the gauge pages show (gauges/view.py, gauges/export.py). The shape study since 2026-10-28,
+# The search whose finalists the gauge pages show (sim/gauges/view.py, sim/gauges/export.py). The shape study since 2026-10-28,
 # when G4-G7 went on the scorecard: its T3 is the design the targets are read against (the body search's before).
 GAUGES_CURRENT = os.path.join(GAUGES_OUT, 'search_shape')
 
 
 # The real twin (2026-11-03): printed parts that test the sim's numbers against the real robot. TWIN_OUT is untracked.
-TWIN = os.path.join(REPO, 'twin')
+TWIN = os.path.join(REPO, 'builds', 'twin')
 TWIN_OUT = os.path.join(TWIN, 'out')
 
-# The check library and the print gate (checks/README.md), and the records the timeline page is built from.
-CHECKS = os.path.join(REPO, 'checks')
-DECISIONS = os.path.join(REPO, 'docs', 'decisions.md')
-TIMELINE = os.path.join(REPO, 'docs', 'timeline')
+# The check library and the print gate (process/checks/README.md), and the records the timeline page is built from.
+CHECKS = os.path.join(REPO, 'process', 'checks')
+DECISIONS = os.path.join(REPO, 'process', 'decisions.md')
+TIMELINE = os.path.join(REPO, 'process', 'timeline')
 
 
 # Zach's Creality K2 Pro: its stock Moonraker (Klipper's HTTP API), on his LAN, no login. tools/k2.py
@@ -84,7 +84,7 @@ def _local(name):
 
 
 PRINTER = _local('PRINTER') or os.environ.get('FPVTANK_PRINTER')
-# The robot's Pi over ssh, as user@address, for twin/wifi_test.py. Not committed either: PI_SSH in config_local.py,
+# The robot's Pi over ssh, as user@address, for builds/twin/wifi_test.py. Not committed either: PI_SSH in config_local.py,
 # or FPVTANK_PI_SSH. None when neither is set.
 PI_SSH = _local('PI_SSH') or os.environ.get('FPVTANK_PI_SSH')
 
@@ -95,7 +95,7 @@ def zach(name):
 
 
 def out(*parts):
-    """a path under head-v2/out/, creating the folder"""
+    """a path under builds/head-v2/out/, creating the folder"""
     p = os.path.join(OUT, *parts)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     return p
@@ -104,7 +104,7 @@ def out(*parts):
 if not os.path.isfile(os.path.join(GEN, 'tree_parts_b.py')):
     raise SystemExit('tools/config.py: no generator at %s' % GEN)
 # tools/ first, then the generator, then fixes/, ahead of whatever the script had put on sys.path. Moved to the front
-# even when already there: gauges/ and tools/ both have an export.py, and fixes/ and gauges/ both have a snap.py, so
+# even when already there: sim/gauges/ and tools/ both have an export.py, and fixes/ and sim/gauges/ both have a snap.py, so
 # the order decides which one a script gets. Before 2026-11-15 the order hung on how the script had spelled tools/.
 for _p in (FIXES, GEN, TOOLS):
     while _p in sys.path:

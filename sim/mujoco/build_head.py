@@ -6,9 +6,9 @@ Three moving pieces, all in the head's frame (X toward the lens, Y along the til
   tilt  (Y axis, through X 0 Z 52) both ball halves, the tilt servo, the camera
 
 Reads the current exports, so run these first (they write the files below):
-    python head-v2/fixes/build_all.py                                   # ball halves, post
-    python head-v2/generator/generators/tree_parts_b.py fork            # the cradle
-    python head-v2/generator/generators/pan_coil_b.py                   # drum, well, bay, gear, servo
+    python builds/head-v2/fixes/build_all.py                                   # ball halves, post
+    python builds/head-v2/generator/generators/tree_parts_b.py fork            # the cradle
+    python builds/head-v2/generator/generators/pan_coil_b.py                   # drum, well, bay, gear, servo
 Then:
     python sim/mujoco/build_head.py        # writes out/head.xml, prints the mass table and a servo test
     python sim/mujoco/view_head.py         # opens it: sliders move the servos, Ctrl+drag shoves the head

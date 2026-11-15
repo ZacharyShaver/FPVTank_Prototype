@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = HERE
 while not os.path.isfile(os.path.join(REPO, 'tools', 'config.py')):
     REPO = os.path.dirname(REPO)
-SKIP = ('archive/v1-2024/', 'docs/reorg-2026-11/proof/')       # 2024 microcontroller code; this folder
+SKIP = ('archive/v1-2024/', 'builds/archive/v1-2024/', 'docs/reorg-2026-11/proof/')       # 2024 microcontroller code, before and after the move; this folder
 PATHISH = ('__file__', 'os.path', 'pathlib', 'config.')
 
 

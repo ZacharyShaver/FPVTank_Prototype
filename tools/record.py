@@ -1,4 +1,4 @@
-"""Checks call record() with the numbers the regression table compares (head-v2/checks/regression.py)."""
+"""Checks call record() with the numbers the regression table compares (builds/head-v2/checks/regression.py)."""
 import json, os
 import config
 

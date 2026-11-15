@@ -1,17 +1,17 @@
 """The project's timeline page: every graphic one click away, with the decisions, workflow changes and findings in date order.
 
-    python tools/timeline.py      # writes docs/timeline/out/timeline.html (the "Scorpion Timeline" artifact)
+    python tools/timeline.py      # writes process/timeline/out/timeline.html (the "Scorpion Timeline" artifact)
 
 Zach, 2026-11-14: "a clean way for me to navigate all these graphics ... a development timeline that someone can look back on over
 this project, built for both people and yourself in the future".
 
 Sources, all in the repo:
-  docs/timeline/graphics.csv    one row per published page: date, title, url, area, kind, what. Add a row when a page is published
-  docs/timeline/workflow.csv    one row per change to how the work is done: date, change, why, where
-  docs/decisions.md             every "## date: title" entry, with its text
+  process/timeline/graphics.csv    one row per published page: date, title, url, area, kind, what. Add a row when a page is published
+  process/timeline/workflow.csv    one row per change to how the work is done: date, change, why, where
+  process/decisions.md             every "## date: title" entry, with its text
   research/data/iterations.csv, iterations_live.csv    the findings (P and L rows)
-  docs/timeline/prints.csv      every print of the robot's, from the K2's history (python tools/print_history.py), with its result
-Republish with the Artifact tool and the url in docs/timeline/README.md, so the link stays the same.
+  process/timeline/prints.csv      every print of the robot's, from the K2's history (python tools/print_history.py), with its result
+Republish with the Artifact tool and the url in process/timeline/README.md, so the link stays the same.
 """
 import csv, html, json, os, re, sys
 import config

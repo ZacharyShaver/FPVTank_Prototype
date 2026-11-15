@@ -1,5 +1,5 @@
 """Workstream D (Aim 2 pilot): does the robot land upright after a tumble? A MuJoCo drop simulation of the Trainer-
-style robot under a pill-shaped shell (chassis-v2/sleek_sketch.py), as a function of its shape and mass layout.
+style robot under a pill-shaped shell (builds/chassis-v2/sleek_sketch.py), as a function of its shape and mass layout.
 
     python research/tumble/tumble.py --demo          # three shapes, 200 drops each
     from tumble import trials; trials(params, n)     # counts of each rest state
@@ -17,7 +17,7 @@ Parameters (all in mm and g, body frame: X forward, Z up, ground clear of everyt
           is not given, used for its mutant
 
 The mass model is a component list (4 wheel modules, 2 packs, head, electronics, shell); at the defaults its CoM is
-~20 mm lower than chassis-v2/out/trainer.json's estimate, and the dz sweep covers both. A drop starts from a uniformly
+~20 mm lower than builds/chassis-v2/out/trainer.json's estimate, and the dz sweep covers both. A drop starts from a uniformly
 random orientation with its lowest point 5 mm over the floor and a random spin up to 3 rad/s, and runs until the robot
 has been still for 0.3 s (8 s at most). The rest state is the body axis nearest world up.
 """

@@ -11,7 +11,7 @@ Evidence for the research plan "Checks That Can Fail" (UM-LANL SPARC AI Research
 | `paper/` | The research plan, draft v6 (2026-10-25): `checks-that-can-fail-v6.html` and its PDF, Figure 1 `fig1_v6.png` from `make_fig1.py`; the PDF comes from Edge's print dialog, Save as PDF, or `pagefit.py --pdf` (US Letter, 3 pages; `pagefit.py --print` checks the fit first). `review-v3.md`, `review-v4.md` and `review-v5.md` (a cold read by a fresh agent) hold the reviews that made v4, v5 and v6. **Superseded:** drafts v5 and v4 (`checks-that-can-fail-v5.html`, `-v4.html`, their PDFs, `fig1_v4.png`) and draft v3 (`checks-that-can-fail-v3.html`, its PDF, `fig1.png`), kept as they were. The Oct 13 draft stays in the session folder. |
 
 **How the data was made.** Finding times come from the session transcripts (Zach's message reporting the finding) or
-from the check or slicer run. Fix times come from G-code and superseded-folder timestamps, or from `docs/decisions.md`
+from the check or slicer run. Fix times come from G-code and superseded-folder timestamps, or from `process/decisions.md`
 dates. `time_basis` says which: `exact` (minute), `approx`, `day`, `reconstructed`. Only `exact` rows enter the
 cycle-time statistics. The transcripts themselves stay out of the repo; findings are paraphrased.
 

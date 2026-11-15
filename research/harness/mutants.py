@@ -1,4 +1,4 @@
-"""Workstream C (Aim 1 pilot): seeded faults ("mutants") for the pan coil model, head-v2/generator/generators/pan_coil_b.py.
+"""Workstream C (Aim 1 pilot): seeded faults ("mutants") for the pan coil model, builds/head-v2/generator/generators/pan_coil_b.py.
 
 A mutant patches the model module, its part functions, its PARTS table and its constants, in a fresh process, before the
 check module is imported. The checks themselves are not edited: `checks.py` calls pan_coil_b_check's functions as they

@@ -7,7 +7,7 @@ paths, private claude.ai links, and metadata in binaries, in a folder, in HEAD's
     python tools/leakscan.py --path site/out  # any folder (the Pages site before it is published)
     python tools/leakscan.py --staged         # what the index adds or changes against HEAD (the pre-commit hook)
     python tools/leakscan.py --strict         # 'decide' findings fail too (the Pages gate)
-    python tools/leakscan.py --report docs/audit/leak-report.md
+    python tools/leakscan.py --report process/audit/leak-report.md
     python tools/leakscan.py --allow FILE     # accepted findings from FILE instead of tools/leakscan_allow.txt
 
 Values are always redacted. Accepted findings: tools/leakscan_allow.txt, one 'rule glob' per line.

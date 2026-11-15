@@ -1,4 +1,4 @@
-"""EXPLORATORY (2026-10-25): the drop-pose lab, step 1, passive poses. Guard arm E (chassis-v2/guard_arm.py) on the
+"""EXPLORATORY (2026-10-25): the drop-pose lab, step 1, passive poses. Guard arm E (builds/chassis-v2/guard_arm.py) on the
 four-wheel Trainer (SCORPION_LEGS=wheels): which pose, held through a fall, lands it on its wheels most often?
 
     python research/tumble/pose3.py cache      # the Trainer's parts and masses from chassis-v2 (CadQuery, ~10 s)

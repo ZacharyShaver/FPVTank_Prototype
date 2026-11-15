@@ -12,7 +12,7 @@ output (`**/out/`, `reference/downloads/`) stays untracked. Layout and commands:
   time they come up ("spline, the ridged metal stub the horn grips"). Be brief: lead with the finding
   or the action.
 - Show a new or changed design as an interactive 3D model before he prints it (the fit view,
-  `head-v2/fixes/fit_view.py`). Put beside it the list of every guessed number in the part, for him to
+  `builds/head-v2/fixes/fit_view.py`). Put beside it the list of every guessed number in the part, for him to
   OK or measure. For quick change summaries, use pictures and graphics.
 - It's a prototype phase. Find failures; don't chase precision. Keep the process light too: add a check
   only where a real failure happened, and keep the writing short.
@@ -58,10 +58,10 @@ output (`**/out/`, `reference/downloads/`) stays untracked. Layout and commands:
 - Check the hardware as well as the parts: screw heads, pins, the real servo and camera solids. The
   seam screws jammed because the pocket rule ignored the ball's curve under the head.
 - Zero overlap isn't a fit. Where parts join, also probe the bolt axes, bores and cable paths for open
-  space, with the old version as the control (`docs/lessons/2026-09-27-zero-overlap-is-not-a-fit.md`).
+  space, with the old version as the control (`process/lessons/2026-09-27-zero-overlap-is-not-a-fit.md`).
 - Seated isn't assembled. Slide each part in along its real path, in assembly order; measure gear
   play; check that each bearing's turning race touches only turning parts
-  (`docs/lessons/2026-09-27-seated-is-not-assembled.md`).
+  (`process/lessons/2026-09-27-seated-is-not-assembled.md`).
 - Place a part by the feature it actually has to pass through, measured directly (the pin in the wall
   hole), not by a proxy fit.
 - Locate a small nonzero overlap before calling it anything. 3.8 mm³ dismissed as "skin" was the servo
@@ -73,13 +73,13 @@ output (`**/out/`, `reference/downloads/`) stays untracked. Layout and commands:
 
 ## Working rules
 
-From the 2026-11-08 audit of `docs/decisions.md`. Zach: the sim "ran away way too far vs what we can test".
+From the 2026-11-08 audit of `process/decisions.md`. Zach: the sim "ran away way too far vs what we can test".
 
 - **The sim stays within reach of a test.** Before a new search, gauge or knob, name the real test that will
   check it. If nothing owned or on order can run that test, park the work. A search needs one real reading on
   each gauge it ranks by. By 2026-11-08 the runs had screened about 23,000 designs with no gauge read on a
   full-size robot.
-- **No winner without a spread.** Read a design with at least two seed sets and run `gauges/noisy.py` before
+- **No winner without a spread.** Read a design with at least two seed sets and run `sim/gauges/noisy.py` before
   reporting it, and give the spread with the number. T3 read 50, 90 or 150 mm on the same step.
 - **Three sets on one subsystem means stop patching.** Redraw from the requirement and ask what forces the route.
   Don't reject an option because of something that option would remove. The wire lane ran six sets.
@@ -91,10 +91,10 @@ From the 2026-11-08 audit of `docs/decisions.md`. Zach: the sim "ran away way to
   happens upside down, what holds it? They caught what the checks missed.
 - **Ask for the goal first, and bring at most three calls at once.** Of 11 picks approved together, 8 changed
   within a day.
-- **Measured before printed** (2026-11-14). A part goes to the printer only through the print gate (`checks/print_gate.py`,
+- **Measured before printed** (2026-11-14). A part goes to the printer only through the print gate (`process/checks/print_gate.py`,
   run by `tools/k2.py start`): every number its fit hangs on is his caliper, his model, a tested fit or his word. Ask with a
-  measurement sheet (a lettered 2D drawing; `docs/measure-sheets/`), and look at a photo of the real part. Six parts were
-  drawn from a datasheet, a photo or a guess before this (`docs/audit/2026-11-14-process-audit.md`).
+  measurement sheet (a lettered 2D drawing; `process/measure-sheets/`), and look at a photo of the real part. Six parts were
+  drawn from a datasheet, a photo or a guess before this (`process/audit/2026-11-14-process-audit.md`).
 - **Keep the log current.** At the end of a session, log his calls, mark the old entry and any test that no longer
   covers the design, and ask whether to commit.
 
@@ -112,19 +112,22 @@ Mark superseded files; don't silently replace them.
 
 ## History
 
-- Never delete a reversed decision; mark it superseded (`docs/decisions.md`, `archive/`).
-- Lessons go in `docs/lessons/`. `head-v2/NOTES.md` is the live state: drained, not grown.
+- Never delete a reversed decision; mark it superseded (`process/decisions.md`, `builds/archive/`).
+- Lessons go in `process/lessons/`. `builds/head-v2/NOTES.md` is the live state: drained, not grown.
 - Commit only when asked. Never push without asking.
 
 ## Where things are
 
-- `tools/config.py` holds every path. The generator is in `head-v2/generator/` (moved from Control in
+- `tools/config.py` holds every path. The generator is in `builds/head-v2/generator/` (moved from Control in
   phase B, 2026-09-27). No CAD goes back into Control.
 - A script finds `tools/` with the walk-up line at its top (copy it from any script), never by counting `..`, and
-  reaches another folder by its `config` name, never by spelling the folder. The folders are due to move
-  (`docs/reorg-2026-11/PLAN.md`), and that keeps the move to one file.
-- Run with `python` (3.10; it has cadquery). `python head-v2/fixes/build_all.py` regenerates the
-  hand-off; `python head-v2/checks/regression.py` must reproduce its table.
+  reaches another folder by its `config` name, never by spelling the folder. Then a folder move edits one file
+  (the 2026-11-15 move: `docs/reorg-2026-11/PLAN.md`).
+- Each top-level folder holds several related things: `builds/` (parts that get printed), `sim/`, `process/` (checks,
+  the print gate, decisions, lessons), `research/`, `reference/`, `tools/`, `docs/`. A new project goes under the one
+  it belongs to, never at the top (Zach, 2026-11-15).
+- Run with `python` (3.10; it has cadquery). `python builds/head-v2/fixes/build_all.py` regenerates the
+  hand-off; `python builds/head-v2/checks/regression.py` must reproduce its table.
 - Designing or changing a part: the `design-part` skill (the order of work, and the lesson behind each step).
 - Reviewing a new Fusion revision: the `review-revision` skill.
 - Slicing and printing on his K2 Pro: the `print-on-k2` skill (`tools/orca.py`, `tools/k2.py`).

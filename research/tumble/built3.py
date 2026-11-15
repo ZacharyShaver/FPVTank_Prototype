@@ -2,7 +2,7 @@
 the built four-wheel Trainer and chassis3's stand-in for the same layout. chassis3's step model, hard floor; the pods
 (drop plates included) are their own convex geoms, so they can't bridge into a skid plate under the body.
 
-    python research/tumble/built3.py   -> research/results/chassis3/built.json, chassis-v2/out/trainerstep_steps.png
+    python research/tumble/built3.py   -> research/results/chassis3/built.json, builds/chassis-v2/out/trainerstep_steps.png
 """
 import os, sys, json, pickle, subprocess, time
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):

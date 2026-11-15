@@ -16,4 +16,4 @@ The license is CC BY-NC-SA 4.0, per the saved Printables page.
 - The other 26 STLs are as downloaded.
 
 The parts as used on the robot, with Zach's edits, are in FPVTank_Control's `docs/chassis/parts/`
-until phase B moves them to `chassis-v1/`.
+until phase B moves them to `builds/chassis-v1/`.

@@ -1,7 +1,7 @@
 # Umbrella layout: the plan
 
-Written 2026-11-15 by the architecture pass (`FABLE-PROMPT.md`). **Status: Zach OK'd the plan. Phase 1 is done
-(results at the end). No folder has moved: phase 2 waits for his word.**
+Written 2026-11-15 by the architecture pass (`FABLE-PROMPT.md`). **Status: done, 2026-11-15.** Phase 1 (scripts find the root by looking) and phase 2 (the move) are both in, with their
+results at the end. The table below is the old-to-new map for every dated record that keeps the old paths.
 
 The goal is Zach's rule: each top-level folder holds several related ideas. The root goes from 13 tracked folders to 7.
 
@@ -148,6 +148,35 @@ Both were tested in phase 1 and are closed.
 
 Not run: the long gauge searches, the MuJoCo head model and `research/harness/run.py`. Check 4 loaded each of them
 and their imports resolve as before, but none was run to the end.
+
+## Phase 2 results, 2026-11-15
+
+The move: 539 tracked files moved with `git mv`. Git pairs 537 of them as renames. Two tiny files, a `.bat` launcher and
+the gate's `index.csv`, whose path edits are most of their text, show as a delete and an add. Then:
+- `tools/config.py`: eight folder names. It is the only Python file whose code changed for paths.
+- `proof/pathmap.py apply` rewrote 942 old paths in 203 live files: data (`registry.csv`, the gate's `measures/index.csv`,
+  the gallery manifest), the skills and agents, `README.md`, `CLAUDE.md`, `THIRD_PARTY.md`, `launch.json`, the leak-scan
+  allow list, and docstrings and help text. The dated records keep their old paths.
+- By hand: four `.gitignore` rules; the `.bat` launchers (two folders up now, `sim\gauges	omorrow.py`); the adversary's
+  future `checks/mutants/` folder; one test that spelled `'head-v2'` (it had started skipping); the README's layout table.
+- `oneclick/` went file by file: Windows refused to rename the folder, and an empty `oneclick/` stays at the root until
+  whatever holds it (an Explorer window?) lets go. It's empty and untracked, so `rmdir oneclick` then.
+
+| # | Check | After the move | Control |
+|---|---|---|---|
+| 1 | `build_all.py`, `builds/head-v2/out/` | 371 files the same, 40 rewritten with identical bytes; the 15 STEP and 3MF differ, as on every run | as phase 1 |
+| 2 | `regression.py` | all 33 rows reproduce | the table's own control column |
+| 3 | The six gate parts, built into scratch | 20 STLs identical; the six view pages differ only in their help text (`builds/twin/...`) | |
+| 3 | Gate verdicts | PASS, CGI, GI, FGI, GI, PASS, as before | `--control`: every planted fault blocked |
+| 4 | Imports, all 287 scripts by lookup and 225 by real loading | 0 resolve to a different file; `sys.path` order the same once folder names are mapped | as phase 1 |
+| 5 | Registry audit | identical once folder names are mapped (70 lines) | `--control`: 7 of 7 flagged |
+| 5 | Timeline page; `launch.json` folders; `.bat` paths | page identical but for its help text; all 7 server folders and the launchers' script exist | |
+| 6 | Old paths in live files (`proof/pathmap.py scan`) | 0 | a planted old path reads 1 |
+| 7 | Ignore rules | all 20 third-party files and output folders ignored | a tracked file reads not ignored; a new file in `builds/twin/out/` reads ignored |
+| 8 | Unit tests; leak scan | 366 pass, 0 skipped; leak scan of the staged move: 0 blocking | the scanner's own tests |
+
+**Before resuming an old gauge run:** `tools/stamp.py` keys its stamps by repo path, so a run stamped before the move
+refuses to resume. `--resume-anyway` is the way through; none was in use.
 
 ## Not in this pass
 

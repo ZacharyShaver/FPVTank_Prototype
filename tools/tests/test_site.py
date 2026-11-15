@@ -2221,7 +2221,7 @@ class RealPages(unittest.TestCase):
         self.assertGreater(pieces, 10)                                                              # the servos fused into the pan coil bases
 
     def test_the_real_servo_and_horn_are_found_whichever_way_they_are_turned(self):
-        fit = os.path.join(B.ROOT, 'head-v2', 'out', 'fit-view', 'head-pan-coil-fit.html')
+        fit = os.path.join(B.ROOT, 'builds', 'head-v2', 'out', 'fit-view', 'head-pan-coil-fit.html')
         if not os.path.isfile(fit):
             self.skipTest('the fit view is not built here')
         parts = {m.node.get('label', ''): B._decode(m.node) for blk in B._scan(read(fit)).blocks for m in blk.meshes}

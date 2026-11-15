@@ -1,0 +1,7 @@
+part,generator,registry,predictions,note
+pack_stack,builds/twin/pack_stack.py,K44,pack,"The first manifest, written 2026-11-14 while its box plate was printing"
+strap_patch,builds/twin/strap_patch.py,K47,strap,"2026-11-14: the strap test patch"
+screw_pad_test,builds/twin/screw_pad_test.py,K48,screw-pad,"2026-11-14: M3 thread in a pad under the floor"
+pack_screwed,builds/twin/pack_screwed.py,K50,pack-screwed,"2026-11-14: the pack box screwed down; no posts"
+pack_corners,builds/twin/pack_corners.py,K53,pack-corners,"2026-11-15: corner plates, nuts under the floor; supersedes pack_screwed"
+pack_through,builds/twin/pack_through.py,K54,pack-through,"2026-11-15: screws through the end peg spots, nuts under the floor; 138 inside; replaces pack_corners"

@@ -6,20 +6,20 @@ description: Design a new printed part for the Scorpion robot, or change one (a 
 # Design a part
 
 The order of work for a part that will be printed, with the failure behind each step. Collected 2026-11-11 from
-`docs/decisions.md`, `docs/lessons/` and CLAUDE.md's rules (Zach: "lets also formalize a design skill with lessons
+`process/decisions.md`, `process/lessons/` and CLAUDE.md's rules (Zach: "lets also formalize a design skill with lessons
 learned"). CLAUDE.md is still the rule book; this is the checklist that applies it. Dates are 2026, and each points at
-its entry in `docs/decisions.md` or its file in `docs/lessons/`.
+its entry in `process/decisions.md` or its file in `process/lessons/`.
 
-**This is the one design workflow** (2026-11-11). The check library in `checks/` (`checks/README.md`) is its data, not a
+**This is the one design workflow** (2026-11-11). The check library in `process/checks/` (`process/checks/README.md`) is its data, not a
 second process. Each step touches it:
 - before drawing: read the registry rows and ledger findings (`research/data/iterations_live.csv`) for the part's scope;
 - checking: every check is a registry row (runner, control, born_from); a new check gets its row the day it's written;
   run the rows whose scope the change touches, each with its control. The `gatekeeper` and `adversary` agents are for a
   joint or mechanism new to the robot, or when Zach asks; a resize of a tested part doesn't need them;
-- while drawing: keep the part's manifest, `checks/measures/<part>.csv` (every number and fact it rests on, with its source),
-  and a row for it in `checks/measures/index.csv`;
-- before the print: write `checks/predictions/<date>-<part>.md` (observable, expected, the guesses it rests on), then run
-  **the print gate**, `python checks/print_gate.py <part>`. `k2.py start` runs it too and refuses a BLOCKED part;
+- while drawing: keep the part's manifest, `process/checks/measures/<part>.csv` (every number and fact it rests on, with its source),
+  and a row for it in `process/checks/measures/index.csv`;
+- before the print: write `process/checks/predictions/<date>-<part>.md` (observable, expected, the guesses it rests on), then run
+  **the print gate**, `python process/checks/print_gate.py <part>`. `k2.py start` runs it too and refuses a BLOCKED part;
 - after the bench: score that file, add a ledger row per finding, an escape gets a `check_failures.csv` row or a proposed
   registry row; tested fits go into `print-on-k2` section 5. The `bench-intake` agent can do this.
 
@@ -42,7 +42,7 @@ Related: fits, print shapes and slicing are in the `print-on-k2` skill, section 
    datasheet box, the camera posts and the ESP32 box each cost a print. Ask which face a caliper number was taken across
    (the ESC's 24 was never pinned down, 11-08). Keep his measurements apart from his guesses. "Ish" means measure it.
    **Ask for numbers with a measurement sheet** (Zach, 11-14: "these sheets are very useful put them in our design
-   process for measuring parts"). The example is `docs/measure-sheets/2026-11-14-pack-end.html`. It has:
+   process for measuring parts"). The example is `process/measure-sheets/2026-11-14-pack-end.html`. It has:
    - a 2D drawing of the part, one view per side that matters, drawn from his photo or model;
    - every size wanted, lettered (A, B, C...), with an arrow that names both ends: which edge or face it's measured from;
    - sizes already known, marked "have", so he doesn't measure them twice;
@@ -59,7 +59,7 @@ Related: fits, print shapes and slicing are in the `print-on-k2` skill, section 
    an enclosure", and its standard 2S hardcase (139 x 47 x 25.1) isn't his pack (141 x 45.7 x 26).
    Publish it as an Artifact so it opens on his phone; he answers by letter ("A. 8 B. 5 ..."). Positions read off the
    photo are drawn only to show what to measure; never build on them. His "maybe" next to a number makes it a guess:
-   give it room. Copy the sheet into `docs/measure-sheets/` with the date, since `out/` isn't tracked.
+   give it room. Copy the sheet into `process/measure-sheets/` with the date, since `out/` isn't tracked.
 5. **Ask what screws and bearings he has now,** and size to those. Set 10 used M3 × 16 because he had "quite a few" and
    few M2 left.
 6. **When one of his rules blocks the design, ask what exactly he rejected.** "No folds, ever" turned out narrower.
@@ -68,16 +68,16 @@ Related: fits, print shapes and slicing are in the `print-on-k2` skill, section 
 ### The measurement gate (2026-11-14)
 
 Zach: "i am not giving you enough information to make prints that fit reality ... gate prints on real measurements". The
-six times a part was drawn from something other than the real thing are in `docs/audit/2026-11-14-process-audit.md`.
+six times a part was drawn from something other than the real thing are in `process/audit/2026-11-14-process-audit.md`.
 
 1. **Start the manifest with the part**, before drawing: one row per number or fact the design rests on, with its source
-   (`checks/print_gate.py`'s docstring has the columns).
+   (`process/checks/print_gate.py`'s docstring has the columns).
 2. **For every real part the print holds or touches, answer four questions** as rows, whether or not his model shows them:
    its outline; where its leads and plugs leave; what stands proud (caps, fins, labels, buttons); which way round it goes.
    "None" is an answer, but it has to be his word or his caliper, not the model's silence.
 3. **Ask for a photo of each face the print touches**, and look at it for what the model doesn't have. His photo of the
    pack's end is what showed the leads at one corner. Record what was seen and which faces weren't.
-4. **Run `python checks/print_gate.py <part> --sheet`** and turn what it lists into a measurement sheet (step 1.4 above).
+4. **Run `python process/checks/print_gate.py <part> --sheet`** and turn what it lists into a measurement sheet (step 1.4 above).
    Don't draw round a number the gate would block: get it first.
 5. **His "about" or "maybe" is an estimate.** Either the design must not hang on it (say why in the row), or it gets measured.
 6. **Only Zach waives a row,** in his own words, copied into the manifest with the date. Never write one for him.
@@ -153,7 +153,7 @@ CLAUDE.md's checking rules, with what each one caught.
   check a solid (`2026-09-19`). An SDF value is a bound, not a distance (`2026-10-02`).
 - **Exact OCC booleans** on anything shipped (`tools/kit.py`), every cut overrunning its face, the mesh report on every
   export.
-- **A new printed joint goes through `twin/print_noise.py`** before it prints.
+- **A new printed joint goes through `builds/twin/print_noise.py`** before it prints.
 - The fuller gate, when he asks for it: the `adversary` and `gatekeeper` agents.
 
 ## 4. Showing it
@@ -170,17 +170,17 @@ CLAUDE.md's checking rules, with what each one caught.
 - **Read it as it sits on the bed** (L28, 11-15): run `python tools/overhangs.py` on each print-oriented STL. An overhang gets
   supports he can push out, or a redraw. A prediction that something "needs no support" names the tested part it rests on.
 - **Every published page goes on the timeline** (11-14: he was "scrolling a ton" to find graphics): add its row to
-  `docs/timeline/graphics.csv`, a row to `workflow.csv` if how the work is done changed, run `python tools/timeline.py`, and
-  republish the "Scorpion Timeline" artifact at the URL in `docs/timeline/README.md`.
+  `process/timeline/graphics.csv`, a row to `workflow.csv` if how the work is done changed, run `python tools/timeline.py`, and
+  republish the "Scorpion Timeline" artifact at the URL in `process/timeline/README.md`.
 - Then the `print-on-k2` skill. It needs this view again before the printer.
 
 ## 5. After the bench
 
-- Write down what the bench should show before the print, so the result scores it: `checks/predictions/<date>-<part>.md`
+- Write down what the bench should show before the print, so the result scores it: `process/checks/predictions/<date>-<part>.md`
   goes in before `k2.py start`, not after (it slipped on 11-14).
 - Record his verdict in his own words. An obvious verdict from the bench stands; don't make him finish a formal run.
 - A number he tested goes into `print-on-k2` section 5 with what it was tested on. Past that range it's a guess again.
 - Mark what the change supersedes; never delete it. A check that read green on a broken part gets a lesson file.
-- Log his calls in `docs/decisions.md`, and ask whether to commit.
+- Log his calls in `process/decisions.md`, and ask whether to commit.
 
 The hand-off's contents are in CLAUDE.md, "Deliverables".

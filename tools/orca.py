@@ -1,6 +1,6 @@
 """Slice parts headless with OrcaSlicer's CLI for Zach's Creality K2 Pro, with his settings.
 
-    python tools/orca.py head-v2/out/print-pan/base.stl                 # his settings, G-code in head-v2/out/gcode/
+    python tools/orca.py builds/head-v2/out/print-pan/base.stl                 # his settings, G-code in builds/head-v2/out/gcode/
     python tools/orca.py part.stl --set layer_height=0.24 --set wall_loops=3 --name part_draft
     python tools/orca.py a.stl b.stl --draft          # PLA test parts: ~20% faster (DRAFT below)
     python tools/orca.py clip.stl --material TPU      # Creality's own TPU numbers for the K2 Pro (MATERIALS below)
