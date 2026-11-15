@@ -19,3 +19,5 @@ reference/pca9685/*.FCStd
 head-v2/generator/pan-coil-b/MG90S.3MF
 head-v2/generator/pan-coil-b/horn/MG90_Arm.step
 head-v2/generator/pan-coil-b/horn/MG90s_Arm02.stl
+# MuJoCo writes its instability warnings here, in whatever folder the run started from
+MUJOCO_LOG.TXT
