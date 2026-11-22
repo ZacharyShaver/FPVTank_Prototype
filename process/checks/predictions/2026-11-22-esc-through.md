@@ -1,0 +1,13 @@
+# Predictions: the screwed ESC boxes (`builds/twin/esc_through.py`, 2026-11-22)
+
+Written before the start. Two boxes and two tops on one plate, 1 h 47 min, 48 g, boxes mouth down on supports from the plate. The
+11-10 box's inside (45.0 x 24.5, window, ridges) and the 11-11 clip room (3.0), on the pack box's hold: four M3 x 8 down through the
+corner peg spots into nuts under the floor, the top on four M3 x 12 into end blocks. Box floor 3.7 (was 2.0).
+
+| # | Observable | Expected | Confidence | Rests on |
+|---|---|---|---|---|
+| 1 | Each ESC into each box, leads out the window | slides in by hand, no force, as 11-10 | 85 % | the same opening and window, tested 11-10 |
+| 2 | Top on, clip in, four M3 x 12 tight | sits flat, no bow; the ESC doesn't rattle shaken upside down | 70 % | 3.0 of room with today's clips, as 11-11; the pack top's screws |
+| 3 | The supports | come out of the floor and the four pockets by hand or pliers; each head seats flush in its pocket | 65 % | Orca's trees; not yet tried on a pocket (the tall pack box is unprinted) |
+| 4 | Box on the floor, four M3 x 8 and nuts | won't budge, as the pack box | 85 % | the pack box 11-15, same screws and floor |
+| 5 | Drop or kick, the boxes on a floor piece | the ESC stays in; no screw pulls through | 70 % | the pack box held; an ESC is lighter than a pack |
