@@ -23,3 +23,16 @@ bottoms, with nothing hanging.
 
 Loads, named: screw torque on the M2 pilots (#1, #7); a drop's inertia on a ~3 g board (tiny, #2); the jumpers' wire tug, taken by the
 pins and the plugs' grip, not by the holder (#8); a kick on the holder, taken by two M3 clamps with nothing pegging it (#5).
+
+## Scored 2026-11-22: printed, not yet on the bench
+
+Printed 17:07-17:18 on the new PEI plate, no brim trouble. Zach cleared it and moved on ("beds clear"). Score when he reports.
+
+| # | Result |
+|---|---|
+| 1 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 2 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 3 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 5 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 7 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 8 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
