@@ -30,9 +30,15 @@ Printed 17:07-17:18 on the new PEI plate, no brim trouble. Zach cleared it and m
 
 | # | Result |
 |---|---|
-| 1 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
-| 2 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
-| 3 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
-| 5 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+| 1 | **pass**: all four M2 x 6 bit and tightened; the board sits flat, no rock on the 2.1 stubs (Zach: "yes") |
+| 2 | **pass**: "pretty much perfect no way its going any where" |
+| 3 | **pass**: jumpers go on every pin, clear of the screw heads (Zach: "yes") |
+| 5 | **pass**: screwed to the floor piece, it doesn't budge or twist on two screws (Zach: "yes") |
 | 7 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
 | 8 | not tested: printed 17:18, Zach moved on before the bench (2026-11-22); score when he reports |
+
+Zach on the bench, 2026-11-22: "it seems pretty much perfect no way its going any where and a quick print too". #2 (no play) reads
+as a **pass** on his word; the other rows wait on the questions asked the same evening (screws, jumpers, the floor).
+
+Zach: "yes to all three that was your first one shot": the first part to pass its bench on its first print. #7 (M2 reuse) and #8
+(a drop) not tried.
