@@ -1,8 +1,9 @@
 # Predictions: the screwed ESC boxes (`builds/twin/esc_through.py`, 2026-11-22)
 
-Written before the start. Two boxes and two tops on one plate, 1 h 47 min, 48 g, boxes mouth down on supports from the plate. The
+Written before the start. Two boxes and two tops on one plate, 2 h 9 min, 47 g, boxes mouth down on supports from the plate. The
 11-10 box's inside (45.0 x 24.5, window, ridges) and the 11-11 clip room (3.0), on the pack box's hold: four M3 x 8 down through the
-corner peg spots into nuts under the floor, the top on four M3 x 12 into end blocks. Box floor 3.7 (was 2.0).
+corner peg spots into nuts under the floor, the top on four M3 x 12 into end blocks. Box floor 3.7 (was 2.0). Heat vents (Zach, same day):
+34 diamond windows, the vented pack box's (10 pitch, 7 across, corner up), on the back wall, under the lead window and on both ends.
 
 | # | Observable | Expected | Confidence | Rests on |
 |---|---|---|---|---|
@@ -11,3 +12,5 @@ corner peg spots into nuts under the floor, the top on four M3 x 12 into end blo
 | 3 | The supports | come out of the floor and the four pockets by hand or pliers; each head seats flush in its pocket | 65 % | Orca's trees; not yet tried on a pocket (the tall pack box is unprinted) |
 | 4 | Box on the floor, four M3 x 8 and nuts | won't budge, as the pack box | 85 % | the pack box 11-15, same screws and floor |
 | 5 | Drop or kick, the boxes on a floor piece | the ESC stays in; no screw pulls through | 70 % | the pack box held; an ESC is lighter than a pack |
+| 6 | The diamond vents | print clean with no supports in them: no sag or strings across a window's top corner | 75 % | 45 degree edges; overhangs.py finds nothing new facing down; no diamond printed yet |
+| 7 | Squeezing the box by hand at the vents | no crack; the walls feel as stiff as the 11-10 box's | 70 % | the pack sim: all windows open kept 84 % under a 300 g pack |
