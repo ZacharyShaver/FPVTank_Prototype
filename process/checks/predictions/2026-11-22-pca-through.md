@@ -13,3 +13,16 @@ the middle two locating; box floor 3.7 (was 2.0); the top on four M3 x 10 into 8
 | 4 | Box on the floor, four M3 x 8 and nuts | won't budge | 85 % | the pack box 11-15 |
 | 5 | The top's head pockets and screws | heads sit flush or just under; the top holds flat and doesn't slide (the 11-10 top did) | 75 % | 8.9 of thread in the posts |
 | 6 | Upside down, shaken | the case stays in; no rattle | 70 % | the ridges, and the top 1.5 over the case |
+
+## Scored 2026-11-22: queued
+
+Queued behind the ESC boxes (one open print at a time). When it prints, its predictions are copied to a new file dated that day.
+
+| # | Result |
+|---|---|
+| 1 | not printed: queued behind the ESC boxes, 2026-11-22 |
+| 2 | not printed: queued behind the ESC boxes, 2026-11-22 |
+| 3 | not printed: queued behind the ESC boxes, 2026-11-22 |
+| 4 | not printed: queued behind the ESC boxes, 2026-11-22 |
+| 5 | not printed: queued behind the ESC boxes, 2026-11-22 |
+| 6 | not printed: queued behind the ESC boxes, 2026-11-22 |
