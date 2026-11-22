@@ -15,3 +15,14 @@ The confidence column is new (reuse survey: score it later with a Brier score).
 | 5 | Upright holes, uses before it spins | 2.9 and 3.0 hard to start or crack the hole; 3.1 lasts the most; 3.3 spins within 3 | 50 % | his plate: 3.1 the only M3 tap that fit |
 | 6 | Sideways holes | fit tighter than the upright hole of the same size (the roof sags) | 60 % | printed arches with no supports (Orca put none) |
 | 7 | Any hole, uses before it spins | under 15 | 65 % | every source: plastic threads last "one to a few" cycles; no published count |
+
+## Scored 2026-11-22: tabled (Zach)
+
+Zach: "lets table these tests for now for the layer adhesion breaking. We should just start getting all the boxes printed for
+the parts we have today". The six 220 C bars printed (brim and a 55 C bed, after two starts lost to a worn plate) and were never
+broken; the cold bars and the ladder were not printed. The FEM keeps its flat 25 MPa guess.
+
+| # | Result |
+|---|---|
+| 1-4 | not tested: tabled by Zach 2026-11-22 (the 220 C bars are printed and kept; the 190 C control never printed) |
+| 5-7 | not printed: tabled by Zach 2026-11-22; heat-set inserts may replace printed threads (his test, same day) |
