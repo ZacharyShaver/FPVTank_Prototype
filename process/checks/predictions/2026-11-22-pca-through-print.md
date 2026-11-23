@@ -14,3 +14,16 @@ the middle two locating; box floor 3.7 (was 2.0); the top on four M3 x 10 into 8
 | 4 | Box on the floor, four M3 x 8 and nuts | won't budge | 85 % | the pack box 11-15 |
 | 5 | The top's head pockets and screws | heads sit flush or just under; the top holds flat and doesn't slide (the 11-10 top did) | 75 % | 8.9 of thread in the posts |
 | 6 | Upside down, shaken | the case stays in; no rattle | 70 % | the ridges, and the top 1.5 over the case |
+
+## Scored 2026-11-22 (Zach, after the print)
+
+Printed 17:24-18:42. The box came out fused; the top is fine (his "new bottom part").
+
+| # | Result |
+|---|---|
+| 1 | not tested: the box fused to its supports; reprinted floor down overnight (2026-11-22) |
+| 2 | not tested: the box fused to its supports; reprinted floor down overnight (2026-11-22) |
+| 3 | **fail**: Zach: "it basically fused to the other part": the box printed mouth down, its floor over trees grown up inside it, and they fused. Read as the inside supports (my reading, not confirmed); the box is reprinted floor down with no pegs |
+| 4 | not tested: the box fused to its supports; reprinted floor down overnight (2026-11-22) |
+| 5 | not tested: the box fused to its supports; reprinted floor down overnight (2026-11-22) |
+| 6 | not tested: the box fused to its supports; reprinted floor down overnight (2026-11-22) |
