@@ -14,3 +14,11 @@ top whose four M3 x 10 heads sink 1.9 into pockets. Box and top, one plate, 2 h 
 | 6 | The diamond windows | print clean with no supports in them | 75 % | 45 degree edges; overhangs.py finds nothing new facing down |
 | 7 | Drop or kick on the floor piece | no crack; if one comes, at the end wall by the lead slot, not through the windows | 60 % | the sim: the end wall by the slot sets the limit up to 75 % open |
 | 8 | The top's head pockets | each M3 x 10 head sinks flush or just under; the support picks out; the top holds flat | 70 % | 1.1 of top under each head |
+
+## Scored 2026-11-22: queued
+
+The ESC boxes print first (one open print at a time). When this box prints, its predictions are copied to a new file dated that day.
+
+| # | Result |
+|---|---|
+| 1-8 | not printed: queued behind the ESC boxes, 2026-11-22 |

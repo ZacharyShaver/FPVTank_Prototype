@@ -15,3 +15,17 @@ the mouth, poked at the seat). Top as the corner box: four M3 x 12 into corner p
 | 5 | The heads | sit under the pack's floor; the pack lies flat | 0.25 under the box floor's top |
 | 6 | Drops with the pack in (`twin/drop_fem.py`, solid skins, a 300 g pack, not weighed) | upright: nothing. Side: the first crack at a corner post's foot or the long wall low down, about 69 g. End: the end wall beside the lead slot, about 48 g. Upside down: the end wall by the slot, about 183 g. Thin draft skins take about half. A 30 cm drop onto a hard floor is roughly 60-300 g, so a side or end landing may crack a wall | voxel FEM; landing g not measured; the top piece not modelled |
 | 7 | Upside down, shaken | the pack doesn't rattle | #1 and the clips' 0.75 squeeze (L30: the clips are about 1 mm too tall, which presses harder) |
+
+## Scored 2026-11-15, evening (Zach on the bench)
+
+| # | Result |
+|---|---|
+| 1 | **pass**: "the fit is essentially perfect". 138 inside is right for his pack |
+| 2 | **pass**: the four screws go in tight and "wont budge". "If hooked to a larger part this would stay very put and very solid"; four on the bottom is plenty |
+| 3 | **fail (nuisance)**: the skins were annoying to get out; he punched them through from the far side with an Allen key. His call: leave them off in future. What he could clear was enough; no screw moved the pack |
+| 4 | **pass**: the nuts seated flat. Washers would be a bonus |
+| 5 | **pass** for the heads: no screw touched the pack (#3). His screws were mixed lengths, all longer than M3 x 8, so their tails stand under the floor; fine under the floor (his rule) |
+| 6 | **partly**: the box itself didn't crack. The floor piece cracked, but it was his old, already-cracked floor plate (the new strip wasn't printed), so this doesn't score the floor. Landing not recorded |
+| 7 | **pass**: no rattle "at all" |
+
+Also found: the TPU clips are far too tall and bend the top (L30, photo to come).

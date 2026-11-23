@@ -11,3 +11,20 @@ with the hex key and backed out. Pull: the luggage scale under the head, straigh
 | 3 | The best hole | 4.2 or 4.4: flush, square, holds the torque | 55 % | the same |
 | 4 | Pull on the best insert | holds past 10 kg; the plastic round it lets go before the brass threads | 60 % | inserts in PLA are published at several hundred newtons pull-out |
 | 5 | Pull on the nut tab | the nut pulls into the 5.1 hole, cracking the tab, before the insert lets go | 55 % | the nut's flats cover only 0.2 of tab past the 5.1 hole (pack_through's kill list) |
+
+## Scored 2026-11-22 (Zach on the bench)
+
+Zach: "None of the holes took it without heat. Ive tried the first three and all three were breakable by my hand. I havent yet tried
+the last two but is it nessesary? nut was better for the frist three i tried. Lets stick with that". "The first three" read as 4.0,
+4.2 and 4.4, left to right as engraved (not confirmed). Not tried: the bigger holes, which leave less plastic to grip, so they can
+only do worse.
+
+| # | Result |
+|---|---|
+| 1 | **fail**: every well needed the heat, 4.8 and 5.1 too |
+| 2 | **fail**: the three he tried broke loose by hand ("breakable by my hand"); torque and pull not told apart |
+| 3 | **fail**: no hole held |
+| 4 | **fail**: the inserts let go by hand, far under 10 kg |
+| 5 | **fail**: "nut was better" |
+
+Also found: his inserts don't hold in PLA at any of these holes; the boxes stay on nuts.
