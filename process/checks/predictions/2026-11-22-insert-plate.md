@@ -28,3 +28,19 @@ only do worse.
 | 5 | **fail**: "nut was better" |
 
 Also found: his inserts don't hold in PLA at any of these holes; the boxes stay on nuts.
+
+**Reopened 2026-11-24 (Zach):** "the inserts were made with a hot glue gun. that effected it, need to test with soldering iron". The
+plan above set them with a soldering iron at about 220 C; a glue gun's nozzle doesn't hold the insert square or reach that heat, so the
+scores above test the glue gun, not the inserts or the holes. The verdict "inserts don't hold in PLA" is withdrawn until an iron test.
+
+## Iron test on the old plate (written 2026-11-24, before he tries it)
+
+Zach: "Use the old plate". The untried wells are 4.6, 4.8 and 5.1. Iron at about 220 C, the insert sinks under the iron's weight, pressed
+flush with something flat. Same torque and pull as above.
+
+| # | Observable | Expected | Confidence | Rests on |
+|---|---|---|---|---|
+| 6 | 4.6 with the iron | sinks square and holds the M3 x 10 tightened hard; harder to pull than the glue-gun ones | 55 % | the usual hole for a 5 mm knurl is about 4.0-4.4: 4.6 still gives 0.2 a side of melt to grip |
+| 7 | 4.8 with the iron | sinks, but turns under hard torque | 55 % | 0.1 a side of melt is little for the knurl to bite |
+| 8 | 5.1 with the iron | turns or pulls out by hand, as with the glue gun | 70 % | it nearly drops in cold |
+| 9 | Against the nut | the nut is still the stronger, unless 4.6 holds | 60 % | a fail at 4.6+ doesn't rule out 4.0-4.4: those need a fresh plate |
