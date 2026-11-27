@@ -15,3 +15,17 @@ goes back on. **Supersedes** the 11-22 ESP32 box.
 | 5 | Floor down, no supports | the stops print clean, nothing inside to pick out | 85 % | overhangs.py: none; the overnight boxes printed this way |
 | 6 | The 11-22 top on the new box | screws down as before | 90 % | the top is unchanged; the stops end 2 under its ring |
 | 7 | With a TPU clip under the top, shaken upside down | no rattle up and down | 60 % | the clip's 3.0 room, as the ESC box; not yet tried in this box |
+
+## Scored 2026-11-27 (Zach on the bench)
+
+His verdict: "the ESP32 box was good enough. I think that it could use like a tiny bit of move either way, but it should be fine."
+
+| # | Result |
+|---|---|
+| 1 | **pass**: in by hand; snug, "could use like a tiny bit of move either way, but it should be fine" (the 2 mm of 11-22 gone) |
+| 2 | not tested: not checked on its own; his verdict on the box, "good enough ... it should be fine" |
+| 3 | **hard**: "I don't think it's going to be easy to plug a micro USB into this thing, but it's possible. The play from the rubber piece on top lets it like bend enough to where you can fit a USB in there." Likely cause (my reading, not measured): the socket sits on the floor at the window, and a plug's body is taller than its socket, so the plug meets the floor unless the board tips up on the clip. L36. His call: "it's fine for now" |
+| 4 | not tested: not checked on its own; his verdict on the box, "good enough" |
+| 5 | not tested: not checked on its own; no fault named |
+| 6 | **pass**: the top and its TPU clip were on ("the rubber piece on top") |
+| 7 | not tested: not checked on its own; he named no rattle |
