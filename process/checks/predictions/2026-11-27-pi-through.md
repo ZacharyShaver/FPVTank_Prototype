@@ -20,3 +20,18 @@ pushed into the wall if it were to sit into something".
 | 8 | The top's head pockets (under test) | the M3 x 10 heads sink flush; the pocket supports pick out | 75 % | as the ESC and pack tops (11-27: flush) |
 | 9 | Upside down, top on | the stack lifts up to 6 mm onto the top and rattles | 60 % | nothing holds it down but the top, 6 over the HAT (named load: a flip) |
 | 10 | Heat, Pi under load with the top on | not throttled in a 10 minute load (`vcgencmd get_throttled`) | 50 % | the Active Cooler under the HAT; the base's slots and the two top slots are the air path; not modelled |
+
+## Scored 2026-11-27 (Zach on the bench)
+
+| # | Result |
+|---|---|
+| 1 | **pass**: "yes" |
+| 2 | **pass**: "yes" |
+| 3 | **pass**: "yes" |
+| 4 | **pass**: "yes" |
+| 5 | **pass**: "yes" |
+| 6 | **pass**: "yes" |
+| 7 | **pass**: "came out well supports were a bit stiff but its fine" |
+| 8 | **pass**: "yes" |
+| 9 | **as predicted, and a fault**: "theres a good chunk of space you can move it up and down". It can't be screwed to the floor: "the standoffs for the hat take up the spot". His fix: "It will need to actually be held down in some way or something maybe some parts that reach down on the lid portion." L37 |
+| 10 | not tested: his offer, "We can do a throttle and heat test with the next print or try it out now" |
