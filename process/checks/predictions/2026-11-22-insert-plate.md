@@ -44,3 +44,6 @@ flush with something flat. Same torque and pull as above.
 | 7 | 4.8 with the iron | sinks, but turns under hard torque | 55 % | 0.1 a side of melt is little for the knurl to bite |
 | 8 | 5.1 with the iron | turns or pulls out by hand, as with the glue gun | 70 % | it nearly drops in cold |
 | 9 | Against the nut | the nut is still the stronger, unless 4.6 holds | 60 % | a fail at 4.6+ doesn't rule out 4.0-4.4: those need a fresh plate |
+
+**Not tried, parked (2026-11-27).** Zach: "don't want to do the soldering, the insert thing right now. I'd rather just screw them in."
+The boxes stay on screws into plastic and nuts. #6-9 stand unscored.

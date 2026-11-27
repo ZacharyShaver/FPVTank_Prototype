@@ -15,3 +15,17 @@ stack first; it waits for the next plate.
 | 5 | Each pack box and its new top, a pack in | slides in by hand; the top sits flat on the clips | 70 % | 138 inside, tested 11-15; the clips' 2.6 room |
 | 6 | The tops' head pockets | the M3 x 10 heads sink flush; the pocket supports pick out | 70 % | as the ESC tops |
 | 7 | A long print on the new plate, no brim | nothing lifts overnight | 80 % | the cradle, PCA and earlier prints on it |
+
+## Scored 2026-11-27 (Zach on the bench)
+
+Printed 11-22 20:18 to 11-23 01:14 (4 h 52 min).
+
+| # | Result |
+|---|---|
+| 1 | **pass**: "They came off cleanly. Bottoms are clean enough", floors flat. His note: the pegs may not be needed with a print this clean, "especially for ones that are normally going to be stacking on top of something" |
+| 2 | **pass**: "Yes, it does that" |
+| 3 | not tested: no case base on hand (it gets stuck once pressed in, "impossible to remove"). Zach: the base stays a separate piece, since the board's screws go into it; "it's fine if it sticks" |
+| 4 | **pass** on the rest and the top ("It fits all right", width fine); **fail** on the hold: "about 2 millimeters off going back to front", it shakes about. The model reads 1.5: the USB socket sits inside the 13 mm cable window, so at that end the board stops on its bare edge, 1.25 short of the wall (0.25 meant). Escape C30 |
+| 5 | **pass**: the pack slides in by hand; the top sits flat |
+| 6 | **pass**: the heads sink flush |
+| 7 | **pass**: finished, nothing lifted (the new PEI plate) |

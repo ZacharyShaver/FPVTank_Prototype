@@ -17,7 +17,7 @@ plastic "for now"). The first set (plain holes, M3 x 12) was cancelled 2 min in 
 | 7 | Squeezing the box by hand at the vents | no crack; the walls feel as stiff as the 11-10 box's | 70 % | the pack sim: all windows open kept 84 % under a 300 g pack |
 | 8 | The top's head pockets | each M3 x 10 head sinks flush or just under; the pocket's support picks out; the top screws hold the top flat | 70 % | 1.1 of top under each head; supports in the pockets printed face down |
 
-## Scored 2026-11-22: printed, not yet on the bench
+## Scored 2026-11-22: printed, not yet on the bench (superseded: scored on the bench 2026-11-27, below)
 
 Printed 12:47-14:57. Zach started the next print before trying them ("put the inu on for print and start drawing the esp", asked
 for the bench read first). Score these when he reports; the rows stay below as not tested until then.
@@ -32,3 +32,16 @@ for the bench read first). Score these when he reports; the rows stay below as n
 | 6 | not tested: printed 14:57, Zach moved on to the next print before the bench (2026-11-22); score when he reports |
 | 7 | not tested: printed 14:57, Zach moved on to the next print before the bench (2026-11-22); score when he reports |
 | 8 | not tested: printed 14:57, Zach moved on to the next print before the bench (2026-11-22); score when he reports |
+
+## Scored 2026-11-27 (Zach on the bench)
+
+| # | Result |
+|---|---|
+| 1 | **pass**: "the escapes are fine. We've done these a lot" |
+| 2 | **pass**: "it sits flat with the screws down"; upside down "it does not rattle, especially with the rubber thing in it" (the TPU clip) |
+| 3 | **pass**: the supports are "easy enough to get out. You just poke them with a pin"; heads flush (#8) |
+| 4 | **pass**: screwed to the floor piece, "No, it does not" budge |
+| 5 | not tested: Zach's call, no drop or kick test for now (he doesn't want to risk the battery) |
+| 6 | **pass**: "the diamond vents are fine. Those are looking good" |
+| 7 | **pass**: "the walls are actually really strong ... They're thick" |
+| 8 | **pass**: the heads sink flush |
