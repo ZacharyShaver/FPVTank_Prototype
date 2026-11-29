@@ -1,0 +1,142 @@
+<title>IMU Holder Draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: both variants in their assembly, his calls, assembly order, his four questions, every number. Same look as the ESC box. */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --tag: #e3eaee; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); } h2 { font-size: 1.35rem; }
+p { margin: 0; }
+.lede { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; }
+#tog { display: flex; flex-wrap: wrap; gap: 8px; }
+#tog button { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+#tog button.on { border-color: var(--ink); }
+#tog button:focus-visible { outline: 2px solid var(--warm); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+dl { margin: 0; display: grid; grid-template-columns: 12rem 1fr; gap: 6px 14px; }
+dt { font-family: var(--display); font-weight: 700; } dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.fine { font-size: .85rem; color: var(--soft); }
+.ask { border-color: var(--warm); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="kicker">Scorpion · brain box · BNO085 IMU · draft, two to pick from</div>
+    <h1>IMU holder: box or cradle</h1>
+    <p class="lede">Your BNO085 on four M2 screws through its own corner holes, so it can't rattle. On the left, a box with a screwed top; the jumper plugs stand up through two slots in it. On the right, an open cradle with no top. Both screw to the floor like the pack box. Cut in half so the board on its corner pads shows; the first button below puts the halves back. Drag to turn, pinch to zoom.</p>
+  </header>
+
+  <div id="stage"></div>
+  <div id="tog"></div>
+  <p class="fine" id="sz"></p>
+
+  <section class="card ask">
+    <h2>Your calls</h2>
+    <ol>
+      <li><b>Box or cradle?</b> Both hold the board the same way. The box covers it and steadies the plugs in its slots but blocks the STEMMA QT ports. The cradle is a third of the plastic and leaves everything open, the QT ports too.</li>
+      <li><b>Is "no vents" OK on the box?</b> Its wall is 3.4 tall between the floor and the top's lead-in, and a diamond needs 7. The two jumper slots are its air (107 mm²), and the IMU draws about 0.05 W. Vents would mean a box about 7 mm taller.</li>
+      <li><b>OK to print these mouth up?</b> The other boxes print mouth down because of their pegs. This one has no pegs (both grid spots under it take screws), so on its flat bottom nothing hangs and it needs no supports.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Putting it together</h2>
+    <ol>
+      <li>Box (or cradle) on the floor. Drop an M3 × 8 into each of the two pockets in its floor, at the middle of each row, and thread a nut on under the floor.</li>
+      <li>Board in, chip side up, onto the four corner pads. It goes either way round, so note which way its X arrow points for the software.</li>
+      <li>Four M2 × 6 button heads down through its corner holes into the pads.</li>
+      <li>Jumpers onto the header pins, straight up.</li>
+      <li>Box only: top down over the plugs, which pass up through its two slots. Four M3 × 10 into the end blocks, heads sunk into pockets in the top.</li>
+    </ol>
+    <p class="fine">Take it apart in reverse: the jumpers come off before the M2 screws, since each head sits 0.8 from the end plug of its row.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <dl>
+      <dt>How does it go together?</dt><dd>Holder screwed down first while it's empty, then the board, its M2 screws, the jumpers, and the box's top last.</dd>
+      <dt>What holds it?</dt><dd>Four M2 screws clamp the board to its pads, in every direction. The walls are 0.25 off each edge, so they catch it if a screw loosens. The holder is held by its two floor screws' clamp. Nothing pegs it, because there's no free grid spot under it.</dd>
+      <dt>Why this way?</dt><dd>An IMU measures motion, so a board that can slide 0.25 inside its walls would read that knock. Screws through its own holes hold it solid. The jumpers go up through the top so the top's height doesn't hang on the plugs' guessed 14.</dd>
+      <dt>Upside down?</dt><dd>The board hangs on its four screws, and the holder on its two. The jumpers stay on by their own grip in both versions; the box's slots only stop them swinging sideways.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Every number, and where it comes from</h2>
+    <div class="tw"><table>
+      <tr><th>What</th><th>Number</th><th>From</th></tr>
+      <tr><td>Board</td><td class="num">25.4 × 22.86 × 1.57</td><td>Yours: Adafruit's model, which you OK'd against your caliper on 11-20.</td></tr>
+      <tr><td>Corner holes</td><td class="num">2.5 at 20.32 × 17.78</td><td>Yours, same model. In line with the header rows.</td></tr>
+      <tr><td>Pins up, stubs under</td><td class="num">9, 1.25</td><td>Your caliper (sheet D, E).</td></tr>
+      <tr><td>QT plugs</td><td class="num">2.96 over the top face</td><td>Yours, the model. One at each end.</td></tr>
+      <tr><td>Room round the board</td><td class="num">0.25 a side</td><td>Tested on the ESC (11-10). Here it only locates; the screws hold.</td></tr>
+      <tr><td>M2 pilot / pass</td><td class="num">2.1 / 2.5</td><td>Tested on the screw plate (11-11).</td></tr>
+      <tr><td>Board screws</td><td class="num">4 × M2 × 6</td><td>My pick from your kit: 4.4 of thread in a 5.0 pilot. An M2 × 8 would run out of its pilot (a check shows it).</td></tr>
+      <tr><td>Corner pads</td><td class="num">2.5 tall, 1.4 of wall</td><td>My pick: your 1.25 stubs plus 1.25 of air.</td></tr>
+      <tr><td>Floor screws</td><td class="num">2 × M3 × 8 + nut</td><td>The pack box's, tested 11-15: "wont budge". The middle grid spot of each row.</td></tr>
+      <tr><td>Box floor</td><td class="num">3.7</td><td>The pack box's, for the head pockets.</td></tr>
+      <tr><td>Top screws</td><td class="num">4 × M3 × 10, sunk 1.9</td><td>The ESC box's: 8.9 of thread in a 3.1 pilot, 11 deep in end blocks.</td></tr>
+      <tr><td>Top's ring over the QT plugs</td><td class="num">1.0</td><td>My pick: the box is as low as the plugs allow.</td></tr>
+      <tr><td>Solder stub width</td><td class="num">1.8</td><td><b>A guess.</b> A pad stands 0.41 from the nearest stub. If yours are wider than 2.6, a pad meets one and the board rocks.</td></tr>
+      <tr><td>Dupont plug, across</td><td class="num">2.54</td><td><b>A guess.</b> The slots leave 0.4 a side, so a row of plugs wider than 3.3 won't pass and the top can't go on.</td></tr>
+      <tr><td>Dupont plug, tall</td><td class="num">14</td><td><b>A guess, and the fit doesn't hang on it.</b> Taller than 6, the plugs stand out of the top. Shorter, their wires still leave by the slots.</td></tr>
+      <tr><td>Header plastic</td><td class="num">2.5</td><td>A guess; it sits under the slots, so nothing rests on it.</td></tr>
+      <tr><td>M2 head</td><td class="num">3.5 × 1.1</td><td>The ISO size, not calipered. It sits 0.8 from the plugs.</td></tr>
+    </table></div>
+    <p class="fine">Two numbers to caliper before it prints: a solder stub's width under the board, and a jumper plug's width across a row of six.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const M=window.META||{};const sz=document.getElementById('sz');const I=M.info||{};const f=(v,i)=>v?v.map(x=>x.toFixed(1)).join(' × ')+' mm'+(i&&i.time?', prints in '+i.time+', '+i.g+' g':''):'';if(sz&&M.box)sz.textContent='Left, the box: '+f(M.box,I.box)+' with its top. Right, the cradle: '+f(M.cradle,I.cradle)+'.';
+const stage=document.getElementById('stage');
+if(!window.PARTS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,3000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const groups={};const box=new THREE.Box3();
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05}));m.userData.cut=p.cut;S.add(m);box.expandByObject(m);(groups[p.k]=groups[p.k]||{name:p.name,ms:[],on:true}).ms.push(m);}
+const bed=new THREE.Mesh(new THREE.PlaneGeometry(260,180),new THREE.MeshStandardMaterial({color:0x888c90,roughness:1,transparent:true,opacity:0.25}));
+const c=box.getCenter(new THREE.Vector3());bed.position.set(c.x,c.y,-0.05);S.add(bed);
+const tog=document.getElementById('tog');
+let cutOn=true;const apply=()=>{for(const k in groups){const g=groups[k];g.ms.forEach(m=>m.visible=g.on&&(m.userData.cut==null||m.userData.cut===cutOn))}};{const b=document.createElement('button');b.textContent='Cut in half';b.classList.add('on');b.onclick=()=>{cutOn=!cutOn;b.classList.toggle('on',cutOn);apply()};tog.appendChild(b);}for(const k in groups){const b=document.createElement('button');b.textContent=groups[k].name;b.classList.add('on');b.onclick=()=>{groups[k].on=!groups[k].on;b.classList.toggle('on',groups[k].on);apply()};tog.appendChild(b);}apply();
+// z is up: set it BEFORE the controls are made, which read camera.up once (set after, a sideways drag tumbled the plate)
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.copy(c);C.position.set(c.x+40,c.y-150,c.z+110);
+ctl.enableDamping=true;ctl.dampingFactor=0.12;ctl.rotateSpeed=0.6;ctl.zoomSpeed=0.8;ctl.screenSpacePanning=true;ctl.maxPolarAngle=Math.PI*0.95;ctl.update();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

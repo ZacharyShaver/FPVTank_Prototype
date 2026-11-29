@@ -3,6 +3,342 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-11-29: The hold-down holds; the fingers keep their offsets
+
+The Pi top with fingers and TPU tips holds the stack: shaken with the top on, it doesn't move "as far as i can tell" (L37 fixed). The top seats
+flat and screws down without force; nothing touches the plugs or ribbons. The tips printed stringy (his photo), and one of the four is
+"slightly to small and fall out" of its finger. Asked why the fingers sit 2.5-3.0 off the HAT screws (the GPIO plugs end 3.6 from two of
+the screws, and the camera slot 1.6 from a third), Zach: "Keep the offsets". He found the camera slot "too wide": drawn at 11.7 (1 past
+each socket, both sockets kept for the tail camera), not printed. ESP32 box with the 15 wide USB window: all six rows pass, his bulky cable
+plugs in (L36 fixed); the board slides slightly end to end, "the rubber top holds it in place well enough".
+
+Later the same day, Zach: "Lets leave the pi box, its working well". He hot-glued the TPU tips into their fingers: "they stay a lot better.
+That kinda just needed glue tighter parts would have caused issues getting it in if we overcorrected glues simpler." So no tip resize and
+no reprint; the 11.7 camera slot is parked and the generator is back at the printed 15.7. The PCA case base "printed clean thats good to
+go". The Pi is plugged in; his question: can its heat soften the hot glue? The heat test (10 minutes under load, top on) answers it.
+
+The heat test, run from here over ssh at his ask ("id rather you run this so you can pipe in some of the data"): top on, 10 minutes of all
+four cores busy, never throttled, but the chip reached 78.5 C (it slows at 80) with the fan at its top from minute 4 (L38). The Pi runs
+at 3.0 GHz with force_turbo, set by hand in config.txt in January; Zach: "i dont remember overclocking the thing". The same run with the
+top off plateaus at the same 77-78.5 C, so the box is not what limits it: a better case or more vents would not help. The lever is the
+clock (stock 2.4 GHz, or at least no force_turbo). Zach: "Yes, back to stock". The three lines were commented out on the Pi (backup
+config.txt.bak-2026-11-29-overclock) and it rebooted at 2.4 GHz. The same run, top off: a flat 65 C (peak 67), 13 under where it slows, the
+fan at about 7100 rpm with room left, and it now idles at 1500 MHz instead of holding 3000 (L38 fixed).
+
+## 2026-11-27 (evening): The Pi box on the bench; the stack needs holding down
+
+The Pi box and top (2 h 12) pass nine of ten predictions: the stack seats on the rings, the floor screws line up, the PCIe ribbon, the
+camera cable through the new slot, the Dupont plugs and the ports all clear, the heads sink flush, and the floor-down print came out well
+("supports were a bit stiff but its fine"). As predicted, nothing holds the stack down but the top 6 mm over the HAT: "theres a good chunk of
+space you can move it up and down" (L37). It can't screw to the floor: "the standoffs for the hat take up the spot". His idea: "maybe some
+parts that reach down on the lid portion". The heat test (10 minutes under load, top on) waits: his offer, "with the next print or try it
+out now". Predictions `2026-11-27-pi-through.md`, scored.
+
+**The hold-down, drawn the same evening** (Zach: "Yes, fingers + TPU tips"). His caliper: the HAT's four corner screw heads sit 10.0 under the
+rim, 4.1-4.25 across; the model had 6 to the HAT, because his 25 runs to the Hailo card's top. Four PLA fingers under the top (7.0 long,
+7.9 across), each 2.5-3.0 off its head toward solid top, since two heads are 2 from the header slot's ends and one 1.6 from the camera slot's;
+a TPU tip plugs up into each: the ESC clip's prong and one of its blades, leaning back over the head, pressed 0.75 of its 1.5 travel. The press
+goes down the standoffs onto the rings. Checked: each blade presses its head, the tips' bodies stop 0.75 over them, tips and fingers clear the
+plugs, camera column, HAT, Pi and box, every finger stands on solid top (control: fingers over their heads stand over the slots), the prong
+holes keep their walls. A solid TPU pad was set aside: the 11-15 clips that pressed hard warped their tops (L30). The top and his PCA case base
+go on one PLA plate (his "pla is still loaded ... throw in a pca bottom part"), 36 min; the tips in TPU, 6.5 min. **Supersedes** this
+morning's top. The ESP32 box with the bigger USB slot joins the PLA plate (Zach: "the esp box can go on sure"). Predictions `2026-11-27-pi-through-hold+esp-through-usb.md`; the case base's and the ESP32 box's rows moved there.
+
+## 2026-11-27 (afternoon): The mule floor is next; motors inside or outside, fit then drive
+
+Zach, asked what to design while the Pi box and case base print: the mule's floor (the plate every box screws into, with the four
+JGB37s under or beside it), a plain box, floor first. None of the 330s, their brackets or the wheels has come ("most should be arriving
+tomorrow"); his 176 spare is on hand. Its tonight's measuring sheet (`process/measure-sheets/2026-11-27-mule-motor.png`): the gearbox face
+to the encoder's back, the plug's stand-out and direction, the lead.
+
+- **The sim's plain box isn't this robot.** It is the Trainer's bounding box: 328 x 279 x 167, 110 mm wheels, 3.2 kg. Every sim body put
+  its motors in printed pods outside the side wall (chassis-v2 `wheels.py`, `sim/gauges/body.py`), and its mount rule can't take 65 mm
+  wheels (the axle needs 28 over the belly; it ran 70-150 mm wheels). Sketches of three places for the motors: A under the floor, B on the
+  floor inside, C in pods outside (`process/measure-sheets/2026-11-27-mule-sim-way.png`).
+- **His call:** "were just gonna have to redo it anyways since the wheels are still different sizes. Lets make a sim for fitting whichever
+  decsion im leaning b or c", then "Fit, then drive". `builds/twin/mule_fit.py` (K65) packs every box into B and C around the motors at
+  the listing's sizes (search over 600 packing orders and corners, then the planner's balance climb), and builds each as a sim robot;
+  `sim/gauges/mule.py` reads B, C and C low (C's floor at B's height) on every gauge, five reads each (noisy.py's wrong builds). Controls
+  pass: the box reads exactly as the noisy run on the same seeds; B with 1 kg high reads lower on the hills (45/50 against 55/60). Page:
+  "Mule Fit".
+- **Result.** Fit: C holds all nine boxes, 117 tall over the ground; B has no place for the Pi box (the motors take both floor ends;
+  holds with no encoder length at all), so it needs a shelf, 143 tall. Worst of the wrong builds, B / C / C low: upright 0.61 / 0.48 /
+  0.49 (C lands upside down in about 45 % of falls, wide and flat); step 21 / 31 / 12 mm; ridge 5 / 10 / 5 degrees; push 0 / 2 / 1.5 kg
+  (B rides up over the load at the higher grips; not traced); hills 55 up, 60 down for all; turn room and tow even inside the noise.
+  Not decided: B or C is his call. Everything rests on listing sizes and guessed masses (the page's list) until tomorrow's parts are
+  measured; the sim's gearmotor is a datasheet guess scaled to 2S.
+
+## 2026-11-27: The overnight plate and the ESC boxes on the bench; the ESP32 loose along its length
+
+The overnight plate (floor down, no pegs, no brim, the new PEI plate) finished and nothing lifted. Each box lines up on the floor by its
+screws alone, the pack boxes take a pack by hand, their tops sit flat and the heads sink flush. The ESC boxes: the ESCs go in by hand, the
+tops sit flat screwed down, the supports poke out with a pin, and the diamond vents print clean. L35.
+
+- **The ESP32 box is about 2 mm loose along the board** (Zach; width fine). The model reads 1.5: the USB socket sits inside the 13 mm cable
+  window, so at that end the board stops on its bare edge, 1.25 short of the wall. The fit check's control grew a board-sized box out to
+  the socket's tip, which met the wall beside the window, so it passed a loose fit (L33, C30). Proposed: stops beside the window at the
+  board's height, 0.25 off its edge. **Drawn the same day** (his "Yes, draw them"): four stops, two each end, catch the board by its
+  own edge (his 54), 0.25 off, rising to 1.0 over the board; at the module end 1.5 clear of the module. The check now slides the real
+  board each way: 0.25 every way, the box without stops 1.25 (the control). Box only, floor down, 17 min, 8.6 g; the 11-22 top goes
+  back on. **Supersedes** the 11-22 ESP32 box. Predictions `2026-11-27-esp-through.md`.
+- **The PCA case base stays a separate piece** (Zach: the board's screws go into it; it gets stuck once pressed in, "impossible to remove",
+  and "it's fine if it sticks"). None was on hand, so the case wasn't tried in the new box (L34). His 11-22 "it basically fused to the
+  other part" may have meant this base stuck in the box, not the box fused to its supports (my reading then); floor down stands either way.
+- **No drop test for now** (Zach: he doesn't want to risk the battery). The ESC boxes' drop prediction stays untested.
+- **The insert iron test is parked** (Zach: "I'd rather just screw them in"). The boxes stay on screws into plastic and nuts.
+- **Pi box: his photos of the stack** (`process/measure-sheets/2026-11-27-pi-stack-*.jpg`), the gate's missing photo row. They match the
+  model (Pi 5, stacking header, M.2 HAT+ with the Hailo, a second header with long pins, Dupont plugs on the far end of the header, nothing
+  in the USB or Ethernet ports). Two exits the model doesn't have, now gate rows: how the Pi gets its 5 V (USB-C or the GPIO pins), and
+  where the IMX219's 200 mm cable leaves the box from the camera sockets by the Ethernet port. Asked. His second set (every side): USB-C and the
+  HDMIs are empty; the camera sockets sit on the HDMI-side edge by the Ethernet, open upward through a notch in the HAT, so a slot in the
+  top over them is the short route (proposed). New: the HAT's PCIe ribbon bends out past the SD-end edge into a 2.85 gap to the base's end
+  wall (photo reads about 2); a gate row until he calipers it. The Active Cooler sits under the HAT. Power settled (Zach: "Yes, GPIO pins"): the Mini560 Pro feeds pins 2/4 and 6,
+  so USB-C needs no opening. The camera cable goes up through a slot in the top (Zach: "Yes, top slot"), drawn the same day:
+  15.7 across both sockets (read off his Pi model), 3 of room each side, 2 past their inner end, open to the HDMI-side edge so the top
+  drops on round a plugged-in cable. Checked: the cable's column is open from the sockets up; the top without the slot closes it (the
+  control); the top's 5.1 holes near it are dropped and the rest keep their walls. Predictions `2026-11-27-pi-through.md`. The print waits
+  on his caliper of the PCIe ribbon and on the ESP32 box's bench.
+- **The ESP32 runs off USB from the Pi** (Zach: "USB from the Pi"): one cable from a Pi USB port to its micro-USB carries its power and
+  the encoder counts as serial. About 0.1-0.3 A with four encoders, inside the 600 mA a GPIO-fed Pi 5 allows its USB ports. The encoders
+  take the ESP32's 3.3 V. The ESP32 box's window already passes the plug; the Pi box's USB end now has a plug and cable standing out of
+  it, so a layout must leave room at both ends of that cable. Not decided before today.
+- **The ESP32 box with end stops, on the bench** (printed 11-27): "good enough ... it could use like a tiny bit of move either way, but it
+  should be fine". The micro-USB goes in only with the board bent up on its TPU clip: "not going to be easy ... but it's possible" (L36;
+  likely the plug's body meeting the floor at the window, which the window check never looked at, C31). His call: fine for now.
+- **The Pi box's PCIe ribbon, waived** (Zach: "PCIe ribbon is flexible enough to be pushed into the wall if it were to sit into something"):
+  no caliper needed; the Pi box's gate is clear. The Pi box and top went to the printer (2 h 6 min).
+- **Next prints** (Zach: "print the PCA case base next, and see if you can make a quick revision to the esp box to give it a bit more room
+  for a micro usb to go in. It should attempt to fit most sizes of micro usb sleve and give a generous slot for it"):
+  - his PCA9685 case base as downloaded, 11 min, uploaded to follow the Pi box (no gate: nothing new is drawn; predictions
+    `2026-11-27-pca-case-base.md`);
+  - the ESP32 box's USB window 13 -> 15 wide (the most the end blocks' pilot rings allow) with the floor under it slotted through, so a plug
+    body up to 14 x 10 centred on the socket slides straight in (common ones 10-12 x 6.5-8.5). Checked with three plug bodies, the 11-22
+    window as the control (stops a 12 x 8.5) and a body 2 wider (meets the box). 17 min. **Supersedes** the end-stop box printed this
+    morning. Its gate waits on the Pi box's and the case base's bench (the gate's rule I).
+
+## 2026-11-24: The insert verdict reopened: set with a glue gun, not an iron
+
+Zach: "the inserts were made with a hot glue gun. that effected it, need to test with soldering iron". The insert plate's fails
+(2026-11-22) tested the glue gun, not the inserts: the plan was an iron at about 220 C. The 11-22 verdict ("boxes stay on nuts") stands
+for now, since nuts work; inserts are back on trial. Next: an iron test of the 4.0-4.4 wells, the ones the first try used up.
+
+## 2026-11-22 (night, latest): Boxes print floor down, no pegs; the overnight plate
+
+The PCA box "basically fused to the other part" (Zach): printed mouth down, its floor bridged over trees grown up inside it, and they
+fused (my reading). `builds/twin/floor_down.py`: the PCA, ESP32 and pack boxes lose their pegs and print floor down, as the IMU cradle (passed,
+screws alone) and the Pi box: nothing hangs inside, no support goes in. The screws locate the box now. The ESC boxes already printed the old
+way (not yet reported). `tools/k2.py start --part a,b,c` gates every part on a mixed plate. Overnight (his "load it up"): Pi box and top,
+the PCA box, the ESP32 box and top, one vented pack box and top, 5 h 5 min, 134 g; a second pack box didn't fit the plate. The Pi box waits
+on one gate row: a photo of his Pi stack.
+
+**Superseded the same night:** Zach chose "start without" the Pi box. With it off, a second vented pack box fit: the plate printed is the
+PCA box, the ESP32 box and top, and two vented pack boxes and tops, 4 h 57 min, 135 g (predictions
+`2026-11-22-overnight-pca-through+esp-through+pack-vent-box.md`). The Pi box still waits for the photo.
+
+## 2026-11-22 (night, later): A brain box planner
+
+Zach: "lets make the master graphic. A little program that we can use to see all of the parts we have with current design inside the
+brain box, with different arrangements. After everything is printed we can work on sim and weight arrangement options."
+`builds/twin/brain_planner.py` exports each box from its own generator (vented pack x2, ESC x2, PCA, Pi, ESP32, IMU cradle, the INA219
+as a placeholder) into one page, "Brain Box Planner": drag on the floor, snap to its holes, quarter turns, overlaps and the 250 x 139.5
+cap in red, a rough balance ball, named layouts saved to the page's database for later sim and weight work. Found on the way: on one
+floor the boxes don't all fit the cap; the auto-packer places 6 of 9 (the PCA box, one ESC box and the IMU cradle left out). Their
+footprints add to 87 % of the cap, so a second level or smaller boxes will be needed.
+
+Zach: "need to be stackable". The planner stacks: a box rests on another's top when every one of its screw and peg spots lands on a free
+5.1 hole in that top (the pack, ESC and PCA tops carry; the Pi and ESP32 tops don't, their plugs stand through them; the IMU cradle has
+none). The auto-packer then places all 9 inside the cap, 3 stacked (the PCA box and the IMU cradle on one pack box, an ESC box on the
+other), 103 tall at the highest. The nut under a top for a stacked box's screw was drawn for the pack box (pack_tall.py); the ESC and PCA
+tops' room for it is not checked yet.
+
+Two sessions wrote the planner's files at once on 11-22 (a fork's template overwrote the stacking one and was published by mistake;
+restored the same evening). Zach split the work: the "Brain box" session owns the planner (`brain_planner*`), the fork owns the sim
+(`sim/gauges/`, `pack_vent*`, `drop_fem`); the planner asks the sim session for any solve.
+
+**Balance, and a quarter box** (Zach: "can it be organized to balance, just with what we have as a test ... couldnt you make a quarter
+box. to offset weight"). `builds/twin/coin_box.py`: two wells of 18 US quarters (5.67 g each, 204 g full), on today's pattern, 43 min,
+not printed. The planner's "Balanced" layout hill-climbs from the auto-packed one (moves, turns, stacks, swaps, the quarter box's place and
+fill), keeping a move only if everything still fits: best of 40 runs, 0.1 mm from the cap's middle with 29 quarters (164 g) on an ESC box,
+120 tall, 1270 g; without the quarters the searches stopped at 4-9 mm. All on listing weights and guesses (the packs at 250 g from Zeee's
+listings): nothing is weighed, so the 0.1 is a test of the method, not the robot.
+
+## 2026-11-22 (night): The ESP32 box; the IMU cradle on the new plate; the ESC boxes printed
+
+The new PEI plate is on (Zach). The ESC boxes finished at 14:57; he moved on before the bench ("put the inu on for print and start drawing
+the esp"), so their predictions read "not tested" until he reports. The IMU cradle printed first on the new plate (17:08, 9 min).
+
+`builds/twin/esp_through.py` (K63) from his sheet (answers in `process/measure-sheets/2026-11-22-esp32-ina219-answers.json`) and photo. His
+board is 54 x 26, not the listing's: the module nearly flush (1 over), 19 pins a row at 22.86, holes small and right in the corners (photo:
+case B), so no screws through it. Pins up (his "no preference"; pins down has no edge to hold, the strips run to 0.3 of the edges): it lies
+on its module and USB, plugs stand up through two slots in the top, a TPU clip presses the bare board between the rows. Two floor screws on a
+diagonal, four pegs; end blocks for the top as the ESC box; a 13-wide USB window open at the top. No diamonds fit (14 tall in all). 41 min.
+
+The cradle printed clean on the new plate (17:07-17:18). On the bench: "pretty much perfect no way its going any where"; screws, jumpers and the floor all
+"yes ... that was your first one shot", the first part to pass on its first print. Zach: "stop using skirts to get it to stick this new bed is working well": the
+queue (ESP32 40 min, PCA 1 h 20, pack 2 h 40) is resliced with no brim; `print-on-k2` notes it.
+
+## 2026-11-22 (evening, later): IMU cradle; a Pi box draft; the ESP32/INA219 sheet
+
+Three helpers ran in parallel (Zach: "Agents !"). The IMU holder (`builds/twin/imu_through.py`, K62) was drawn two ways; Zach: "cradles
+fine i dont think anything is going to be stacked on that tiny thing". The board on four M2 x 6 through its own holes into 2.1 pilots on
+pads clear of its solder stubs; the cradle on two M3 x 8 into nuts, no pegs (no free grid spot), printed mouth up since its bottom is
+flat; no vents (it makes almost no heat). 9 min, queued. The ESP32/INA219 measuring sheet is out
+(`process/measure-sheets/2026-11-22-esp32-ina219.html`); it flags the INA219's default 0x40 against the PCA9685's.
+
+The Pi box: Zach said the 11-08 bottom "worked really well" and asked for "a quick redesign on what you think i would want ... Update it
+to fit our new standards". `builds/twin/pi_through.py` (a first look, not gated): the Pi on the tested bored rings in a box on today's
+pattern, three port windows open at the top, a GPIO slot in the top, 3.0 over the HAT for a clip, 36 diamonds. Waits on his look and
+photos of the plugged-in stack.
+
+**Redrawn the same evening** (Zach: "it looks like you compeltely missed the bottom section that we made previously. It was a good fit"):
+the first draft had plain rings on a flat floor. The box is now his bored rpi5 base itself (`pi_box_base_bored.stl`, whose bottom 9 mm
+is the 11-08 ring test), unchanged inside (checked: only the four floor pockets differ), with a 0.7 plate under it, four floor screws,
+four posts flush to its inner wall faces, and a sunk-head top. No pegs: it prints floor down, as the ring test did. The base's mesh is
+two watertight bodies meeting at z 28.5, so the joins run on manifold3d; OCC booleans on the 62k-triangle solid sewn from it gave wrong
+volumes (a control cut read as untouched), so every check on the box runs on the manifold too. Located, not a fault: the Pi model's USB
+housings touch the base's USB window edges by 0.1 (0.18 mm3), the window his Pi used.
+
+## 2026-11-22 (evening): The PCA box screwed down; the Pi ring test
+
+`builds/twin/pca_through.py` (K61), Zach's pick of the next box: the 11-10 PCA box's inside (75.5 x 30.5 round his case, the snap
+ridges, four wire windows open at the top) on the pack box's hold, with six peg spots (four screws, two locating) and a top on four
+M3 x 10 sunk into 8.5 corner posts. No diamond vents fit: the wall the windows leave carries the ridges or stands in front of the posts,
+so the windows (about 3000 mm2) are the vents. His 11-11 call to fuse his case's base into the box isn't done: the box prints mouth
+down, where the base's standoffs would hang. Box and top 1 h 21 min, queued behind the ESC boxes.
+
+The Pi box: Zach, "pi box print failed i think. that was a couple weeks ago", then: "the literal print failed for that, its also really
+out of date as for now based on what i saw last". So the 11-09 sleeve print itself failed on the printer (the log says completed; about
+half its plastic was tree support filling the tube), and the friction-peg sleeve design is retired. The Pi box is redrawn from scratch on
+today's pattern once his stack is photographed and its exits measured.
+
+## 2026-11-22 (later still): Sunk heads on the tops; top screws stay in plastic; the vented pack box
+
+Zach asked for "slots for the screws to go in at the top" (his pick: head pockets) and "a place for some heated inserts". Asked whether
+inserts are weaker than screws in plastic: good ones aren't (about the same pull-out, better torque and reuse), but cheap ones can be worse
+(Hackaday 2019), and his 4 mm inserts broke loose by hand on the insert plate. His condition ("If not then continue with the heated insert
+plan") isn't met for these inserts, and he'd said "lets run it in the plastic for now": top screws stay in 3.1 pilots; inserts wait for a
+standard M3 x 5.7 insert (4.0 hole, 1.8 of wall).
+
+Every top from here sinks its screw heads: 6.4 x 1.9 pockets, the M3 x 10 head 0.25 under the face, 8.9 of thread (was 9.0 with the
+M3 x 12). The pockets need 1.0 of wall, so the screws move in and their blocks grow: the ESC box's end blocks 6.2 -> 7.25 (59.5 long), the
+pack box's corner posts 6.2 -> 8.5 (43.5 wide). The ESC print running since 12:33 has the first top and stays as a fit test.
+
+The second pack box is the vented one (`builds/twin/pack_vent_box.py`, K57): the tall box with the sim's least-loaded 75 % of windows
+(138; weakest landing 46 g against 49 solid), the bigger posts and a new top; his 11-15 top no longer fits it. Box and top 2 h 43 min. It
+waits on the ESC bench (one open print at a time). Supersedes the solid tall box (`pack_tall.py`, not printed).
+
+## 2026-11-22 (later): The ESC boxes screwed down
+
+First of the boxes for the parts on hand (Zach: "Yes, ESC boxes"). `builds/twin/esc_through.py` keeps the 11-10 box's inside
+(45.0 x 24.5, the lead window, the ridges) and the spring stack's 3.0 of clip room, and takes the pack box's hold: four M3 x 8 down
+through the corner peg spots into nuts under the floor, the two middle pegs left to locate. The box floor goes 2.0 -> 3.7 for the head
+pockets, which print on supports (no skins). The top screws down with four M3 x 12 into blocks across the box's ends, not posts on its
+sides, so the finned face and its window stay clear and the box stays 28.5 wide (57.4 long, 43.7 tall with the top). Two boxes and two
+tops: 2 h 9 min, 47 g. **Heat vents** (Zach: "heat vents should be going on the parts please", "we should have a good idea from our
+simulations what a decent heat vent is going to be like"): the vented pack box's diamonds as its sim settled them (10 pitch, 7 across, corner
+up, 2.1 struts, 2.5 off the floor and corners), every site open, 34 in all: the back wall, under the lead window, both ends clear of the
+top's pilots. Not re-solved: the ESC is far lighter than the 300 g pack that lost 16 % with every window open. Vents go on every box from
+here. Supersedes, for the ESCs: `partbox_esc_box`/`partbox_esc_top` and the spring stack's ESC box (printed, kept).
+
+## 2026-11-22: Bar tests tabled; box every part on hand; heat-set inserts on trial
+
+Zach: "lets table these tests for now for the layer adhesion breaking. We should just start getting all the boxes printed for the
+parts we have today, and just make some movement on the damn thing. The design of the box for the batteries has probably told us
+enough about how we need to accomplish this." The six 220 C bars printed on 11-21 and are kept unbroken; the cold bars and the
+thread ladder are not printed (predictions scored as tabled). The FEM keeps its flat 25 MPa guess.
+
+The pack box's pattern carries to the other boxes: a calipered slide fit, M3 screws down through the box's own peg spots into the
+floor's 5.1 holes, open head pockets on supports (no skins), the top screwed at its corners. A box's screw only passes through it,
+so nuts or inserts change the floor piece, not the box.
+
+Heat-set inserts: the 300 M3*4*5 that came on 11-21 "fit into the size of the peg holes pretty well". He is pressing a few in
+himself and will report; "this is probably the new meta if it works well". Pressed into a 5.1 peg hole, one was "slightly too
+large", so the insert plate (`builds/twin/insert_plate.py`, K59) tests wells 4.0-5.1 and pulls an insert against a nut under a 2.6
+tab. The floor's 5.1 holes stay: an insert's own hole goes in the box. Washers under the nut (more plastic under the squeeze)
+were raised and dropped: "most of those get outdone by a strong twist of my wrist. Lets stick with our current idea."
+
+**Result, same day: nuts stay.** Every well needed the heat; the first three he tried "were breakable by my hand", and the "nut was
+better". His call: "Lets stick with that, im not ruling out a washer under the nut in the future but i dont have one now and we can
+procede without it for the time being." The inserts are off the boxes; the bigger wells weren't pulled.
+
+## 2026-11-20 (afternoon): Vented pack box, and the stress sim off the GPU
+
+Zach asked for the tall box opened up to let heat out, support-free, and its strength checked "as a screwed in part into a larger
+thing with the force going on to the larger shape". `builds/twin/pack_vent.py` cuts 45° diamond windows (no supports) in the long
+walls and opens the least-loaded first (soft kill). The hold model clamps the four screw heads, holds the two pegs sideways, lets the
+floor piece push but not pull, and throws the 300 g pack (a guess) at each face. Weakest landing: solid 49 g, 75 % of windows (31 % of
+the long walls) 46 g, all windows 41 g, where a side hit cracks the wall through its windows. Up to 75 % the end wall by the lead slot
+limits it, not the windows. 75 % is proposed, not chosen: 53 g against 60, 2 h 21 min against 1 h 53. The slit control's first
+version wanted both side hits weaker; the hit on the other wall rightly read the same, so the check was rewritten (slit wall weaker,
+other wall the same). Not printed. The floor piece is taken as rigid, though it is what cracked on the bench.
+
+A rerun on the GPU crashed the PC (`process/lessons/2026-11-20-a-gpu-solve-can-take-the-pc-down.md`). The solve now runs on the CPU, and
+pyamg is on trial as its solver (`research/existing-tools/README.md`, the survey Zach asked for the same day).
+
+The overnight CPU run (`builds/twin/pack_vent_run.py`, log in `out/pack_vent_run.log`): pyamg matched the morning's GPU numbers on all
+six cases of the solid box (worst 0.00 %), so it is the solver for this model now. The slit control passed: 66 -> 17 g with the pack on
+the slit wall, 66 -> 64 g on the other. Page: "Pack Box Vent" (https://claude.ai/artifact/CgcUZrU5nc23WfBXffFow6). The 0.6 mm repeat
+was broken by its own load: the push missed the wall's face at that grid (check_failures C29). Fixed with the 0.75 numbers unchanged;
+the repeat (`pack_vent_run06.py`, the solid's two sides as its control) was killed by a Windows Update restart at 23:29 before it
+saved anything; Zach: rerun it "Later" (2026-11-21).
+
+Zach, 2026-11-21, on what the bench can test: in the robot the box sits inside the body, held by the floor piece, so nothing but its
+mounts ever touches it. A drop or kick on the bench where the ground hits the box is a different load from the sim's; it still counts
+if the box breaks where predicted. Testing the floor plate with force put into the plate is a separate test. The page's limits and
+bench text now say so. Every run hit the 400-step CG cap on some
+pass; the 0.75 parity says the final answers converged, and the rerun logs each case's last solve.
+
+## 2026-11-20: A taller pack box in place of thin clips
+
+Zach reversed the thin clips before they printed. A taller box "give[s] more room for the nut to sit under the head there for stacked
+parts", and "the tpu standoffs we have today gives enough room for them i think. It would be good to maybe find a screw that fits this
+perfectly". His M3 nuts measure 2.1-2.3 tall. `builds/twin/pack_tall.py` raises the 11-15 box's rim 1.3, to 53.7, which leaves 2.6 over
+the pack: today's clips (2.1 solid, 3.0 free) clear by 0.5 and press about 0.4, and the top's 1.5 ring clears by 1.1. The 11-15 ring
+had pressed the pack's edges by 0.2. The snap ridges are dropped, because they would meet the ring. The screw is his M3 x 8: a part
+stacked on this box needs 2.7 of floor under its heads, so the screw ends flush with the nut, 0.3 over the pack. His other call: "Tree
+supports" for the four head pockets, in place of skins. The slicer supports the whole floor bridge, about 9 g of trees. His printed top,
+floor piece, screws and nuts are reused. Supersedes the 11-15 box and the thin-clip strip (**superseded**, not printed).
+
+## 2026-11-15 (evening, later): Thin clips under the pack top (**superseded 2026-11-20**: not printed)
+
+Zach's caliper (`process/measure-sheets/2026-11-15-clip-gap.html`): 1.3 from the rim down to the pack (drawn 3.0; the pack
+stands about 1.7 over his model's 45.7). The old clip's printed solid part is 2.1, so it jammed 0.8 and bowed the top. Asked to
+choose between thinner clips and a box 1.7 taller, he said "Thinner clips". `builds/twin/pack_clips.py` keeps the prongs, drops the solid
+part to 0.8 and uses 0.8 blades at 45°. One TPU strip carries three free heights, 1.8, 2.0 and 2.2. It supersedes the spring stack's
+clip under this box's top. Every other box script still draws the pack 45.7 tall.
+
+## 2026-11-15 (evening): The through-peg pack box holds; no more sacrificial skins
+
+Zach's bench: the pack slides in by hand at 138 inside, "essentially perfect", with no rattle upside down. The four M3 screws
+through the end peg spots into nuts won't budge, and four is plenty on the bottom. His call: **no sacrificial skins in future**.
+He had to punch the pocket skins out with an Allen key, so a pocket stays open, with supports where it hangs. The TPU clips are
+far too tall and bend the top (L30, open). The floor piece cracked in the drops, but it was his old, already-cracked plate.
+Scored: `process/checks/predictions/2026-11-15-pack-through.md`.
+
+## 2026-11-15 (night): The check library's first audit; checks relabelled
+
+Zach asked when the auditor last ran: never, since the library began on 10-24. Its first run (the `auditor` agent) found the
+audit script sound (its control flags 7 of 7), forces as the faults the checks keep missing, no planted fault added since
+10-13, and the gate passing the 140 pack box on "139 (140?)" logged as a caliper reading. Zach: "relabel". 43 rows of
+`process/checks/registry.csv` moved, each with its reason in its notes: the four replaced pack-box designs superseded, the
+screw-pad test retired, the friction-peg box check broken (L18), the spring stack's on watch (L30), and the 36 camera-head,
+chassis-v2 and drop-sim checks dormant. No check is active now. The gate refuses the five superseded or retired parts and
+still passes the through-peg box. Review doc: "Check Labels Review". Still his call: a checking rule for forces, and the
+audit's bookkeeping fixes.
+
+
+The same night, his OK on the audit's other two calls ("all three of those rules provided seem pretty useful"):
+- **Rules** (CLAUDE.md Checking rules, design-part section 3): name the load on every joint, since a geometric pass says
+  nothing about force; hole sizes from the screw plate's tested fits; a real part's model is checked only for what it
+  carries; for a fit under 0.5 a side his caliper wins and a hedged reading is an estimate; every hole keeps its wall
+  (his addition: only 3 of 10 brain-box scripts with holes ran `hole_walls.walls()`).
+- **Bookkeeping:** K47-K54 runners rewritten as `path::function` (the audit now reads 0 BLOCK); the audit flags any
+  escape past a passing check with no check-failure row (16 surfaced; C24-C27 written for L18, L25, L29, L30; the 12
+  older ones stay flagged); the print gate counts a trusted number with "?" as an estimate (reason C; it now catches
+  the pack stack's "139 (140?)"); print-on-k2 asks whether the plate was washed. Controls: the audit 9 of 9, the gate
+  every planted fault, the tests pass.
+- **Asked, not decided:** a library of features (a hole, a peg, a cut) that carry their own checks and their own
+  planted faults, so every part gets them; and a gate that requires a part's checks to catch its planted faults.
 ## 2026-11-15 (evening): An umbrella layout; scripts find the repo root by looking
 
 Zach's rule: "Top level folders should encapsulate multiple ideas, it makes it easier on both of us and others." He moved the

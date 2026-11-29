@@ -1,0 +1,77 @@
+<title>Thin Pack Clips</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f7f5f1;--fg:#1e2024;--mute:#676b72;--card:#fff;--line:#e2ded6;--acc:#c2410c;--stage:#eceae5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:21px;margin:0;text-wrap:balance} h2{font-size:16px;margin:0 0 8px}
+.mute{color:var(--mute)} .flag{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;margin:0;border-radius:6px}
+#stage{height:min(62vh,480px);background:var(--stage);border-radius:10px;overflow:hidden;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+dt{font-weight:600;margin-top:8px} dd{margin:2px 0 0}
+</style>
+<div class="wrap">
+<header><h1>Thin clips for the pack box</h1>
+<p class="mute" style="margin:4px 0 0">Your calliper: 1.3 from the rim to the pack. The old clip's solid part is 2.1, so it jammed 0.8 into the pack and bowed the top. The new clip keeps the same prongs and outline, with a 0.8 solid part and 0.8 blades.</p></header>
+<p class="flag"><b>Three free heights on one TPU strip, 16 min:</b> 1.8, 2.0 and 2.2, pressing the pack 0.5, 0.7 and 0.9. The solid part stays 0.5 clear of the pack in all three. Try 2.0 first.</p>
+<div id="stage"></div>
+<div class="bar" id="tog"></div>
+<p class="mute" style="font-size:13px;margin:0">Cut at mid-width, looking along the box. Drag to turn, pinch or scroll to zoom. Turn the old clips on to see the jam.</p>
+<section class="card"><h2>Which is which</h2><div class="tbl"><table id="which"></table></div>
+<p class="mute" style="font-size:13px;margin:8px 0 0">The hold numbers are rough: they rest on a guess of 40 MPa for printed TPU 95A, which could be half or double. Two clips at about 4 N hold a ~300 g pack (3 N) up off the solid part when upside down. The old drawn clip pressed the same 4 N; the jam was what bent the top.</p></section>
+<section class="card"><h2>Your four questions</h2><dl id="qa"></dl></section>
+<section class="card"><h2>Guessed numbers, for you to OK or measure</h2><div class="tbl"><table id="guess"></table></div></section>
+<section class="card"><h2>The test</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+<li>Two 2.0 clips (one end cut) into the top's holes. Pack in, top on, four corner screws. Is the top flat, with no gap over the rim mid-length?</li>
+<li>Upside down and shaken: does the pack rattle?</li>
+<li>If it rattles, try 2.2 (both ends cut). If the top still bows, try 1.8 (square ends).</li></ol>
+<p class="mute" style="font-size:13px;margin:8px 0 0">Supersedes the spring stack's clip under this box's top. The box, top and screws are unchanged.</p></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+if(!window.PARTS){stage.textContent='Template only. Run python builds/twin/pack_clips.py.';return;}
+const M=window.META,I=M.info||{};
+const W=[['1.8','square','0.5','about '+M.force[0]+' N'],['2.0','one end cut','0.7','about '+M.force[1]+' N'],['2.2','both ends cut','0.9','about '+M.force[2]+' N']];
+document.getElementById('which').innerHTML='<tr><th>Free height</th><th>Its ends</th><th>Presses the pack</th><th>Hold, a clip</th></tr>'+W.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+const QA=[['How does it get in?','Push its two prongs into the top\'s holes, as before, with the blades facing down. Pack in, top on, four corner screws.'],
+['What holds it?','The prongs in the top\'s 5.1 holes, the same 3.0 prongs that "lock in very well". The pack is held by the blades pressing it down, and by the 0.8 solid part as a hard stop 0.5 above it.'],
+['Why does it go this way?','The pack stands 1.3 under the rim, not the 3.0 drawn. The solid part has to be under that gap, so the blades are what touch the pack.'],
+['What happens upside down?','The pack\'s weight, about 3 N, rests on four blades pushing about 8 N. If a drop beats them, the pack moves at most 0.5 before it meets the solid parts.']];
+document.getElementById('qa').innerHTML=QA.map(q=>'<dt>'+q[0]+'</dt><dd>'+q[1]+'</dd>').join('');
+const G=[['Solid part','0.8','Picked: two printed lines, 0.5 under your 1.3. The old one printed 0.15 under its drawing.'],
+['Blade','0.8 thick, at 45°','Picked: the old strip\'s thinnest blade and the old angle.'],
+['TPU stiffness','40 MPa','A guess; it sets only the N numbers.'],
+['Pack weight','300 g','Not weighed.'],
+['Gap','1.3','Your calliper at mid-length. If the ends read differently, tell me.']];
+document.getElementById('guess').innerHTML='<tr><th>What</th><th>Number</th><th>Why</th></tr>'+G.map(g=>'<tr><td>'+g[0]+'</td><td>'+g[1]+'</td><td>'+g[2]+'</td></tr>').join('');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim()||'#eceae5'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,2000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const objs={};
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05,side:THREE.DoubleSide,transparent:p.k==='box'||p.k==='top',opacity:(p.k==='box'||p.k==='top')?0.55:1}));
+S.add(m);objs[p.k]={m,p};}
+const shown={box:1,pack:1,top:1,old:0,'c1.8':0,'c2.0':1,'c2.2':0};
+const tog=document.getElementById('tog');
+for(const k in objs){const b=document.createElement('button');b.textContent=objs[k].p.name;const set=()=>{objs[k].m.visible=!!shown[k];b.classList.toggle('on',!!shown[k])};set();
+b.onclick=()=>{if(k[0]==='c'){for(const j in shown)if(j[0]==='c')shown[j]=0;for(const j in objs)if(j[0]==='c'){objs[j].m.visible=false;}document.querySelectorAll('#tog button').forEach((x,i)=>{const kk=Object.keys(objs)[i];if(kk[0]==='c')x.classList.remove('on')});}
+shown[k]=shown[k]?0:1;set();};tog.appendChild(b);}
+const tz=M.top,ux=M.ux[1];
+C.up.set(0,0,1);/* before the controls: they read camera.up once */const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(ux,0,tz-2);C.position.set(ux+10,-38,tz+4);ctl.update();
+const vb=document.createElement('button');vb.textContent='Whole box';let near=true;vb.onclick=()=>{near=!near;vb.textContent=near?'Whole box':'Close to a clip';
+if(near){ctl.target.set(ux,0,tz-2);C.position.set(ux+10,-38,tz+4);}else{ctl.target.set(0,0,tz-20);C.position.set(60,-230,tz+60);}ctl.update();};tog.appendChild(vb);
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

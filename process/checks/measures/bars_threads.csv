@@ -1,0 +1,12 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+bar strength lying vs standing,,joint,"6 x 6 bars, load 30 mm out",under test,yes,"predictions #1-#4: the test itself",
+cold control,,joint,"standing bars at 190 C",under test,yes,"prediction #3: must break clearly weaker than at 220",
+thread life by hole size,,joint,"2.9 to 3.3, upright and sideways",under test,yes,"predictions #5-#7: the test itself",
+thread hole centre,,joint,"3.1 tap",tested fit,yes,"his screw plate 2026-11-11, vertical holes in PLA (print-on-k2 section 5)",
+screw,M3 screw,outline,"M3 x 10 button head",his word,yes,"Zach 2026-11-14: M3 x 8, 10, 12 button heads on hand",
+screw photo,M3 screw,photo,"his kit listing photo",photo,no,"2026-11-14, as screw_pad_test",
+screw exits,M3 screw,exits,"none",drawn,no,"a screw has no leads",
+screw orientation,M3 screw,orientation,"into each hole, head out",drawn,no,"",
+screw proud,M3 screw,proud,"its head, over the ladder",drawn,no,"",
+bar section,,other,"6 x 6, 30 mm lever",drawn,no,"picked so a break lands between 2 and 8 kg; the load is read, so the size only scales it",
+cold temperature,,other,"190 C (normal 220)",drawn,no,"CNC Kitchen: 190 C bars broke at half strength across the layers",

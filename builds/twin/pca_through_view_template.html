@@ -1,0 +1,122 @@
+<title>PCA Box, Screwed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the 3D model in its assembly, assembly order, the numbers, his four questions. Same look as "Bars and Threads". */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --tag: #e3eaee; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); } h2 { font-size: 1.35rem; }
+p { margin: 0; }
+.lede { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; }
+#tog { display: flex; flex-wrap: wrap; gap: 8px; }
+#tog button { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+#tog button.on { border-color: var(--ink); }
+#tog button:focus-visible { outline: 2px solid var(--warm); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+dl { margin: 0; display: grid; grid-template-columns: 12rem 1fr; gap: 6px 14px; }
+dt { font-family: var(--display); font-weight: 700; } dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.fine { font-size: .85rem; color: var(--soft); }
+.ask { border-color: var(--warm); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="kicker">Scorpion · brain box · PCA9685</div>
+    <h1>PCA box, screwed down</h1>
+    <p class="lede">Your PCA9685 case in the box you tested on 11-10, now held the way the pack and ESC boxes are: four M3 screws through its own peg spots into nuts under the floor, and a top on four sunk-head screws. Cut in half so the case and pockets show; the first button below puts the halves back. Drag to turn, pinch to zoom.</p>
+  </header>
+
+  <div id="stage"></div>
+  <div id="tog"></div>
+  <p class="fine" id="sz"></p>
+
+  <section class="card">
+    <h2>Putting it together</h2>
+    <ol>
+      <li>Box on the floor: an M3 × 8 down each corner pocket, a nut under the floor. The two middle pegs locate it.</li>
+      <li>Your case (board inside, lid on) presses down past the four snap ridges, as in the 11-10 box.</li>
+      <li>Plug in the servo and Dupont leads; they leave by the four wire windows.</li>
+      <li>Top on, four M3 × 10 into the corner posts, heads sinking into their pockets.</li>
+    </ol>
+    <p class="fine">Box mouth down, supports from the plate under its floor and pockets; the top face down with a little support in its pockets.</p>
+  </section>
+
+  <section class="card">
+    <h2>What's kept and what's new</h2>
+    <div class="tw"><table>
+      <tr><th>What</th><th>Number</th><th>From</th></tr>
+      <tr><td>Inside</td><td class="num">75.5 × 30.5</td><td>Your case from your files, plus 0.25 a side. Tested 11-10: it went in; the box held through about 5 drops and a kick.</td></tr>
+      <tr><td>Snap ridges</td><td class="num">0.15 over the case</td><td>The 11-10 box's. They hold the case down.</td></tr>
+      <tr><td>Wire windows</td><td class="num">50 wide on the sides, 18 on the ends</td><td>The 11-10 box's, open at the top, from 8 over the case's bottom.</td></tr>
+      <tr><td>Heat vents</td><td class="num">the windows: about 3000 mm²</td><td>No diamonds fit: the wall left beside the windows carries the snap ridges or stands in front of the posts. The windows open more than three times the ESC box's diamonds.</td></tr>
+      <tr><td>Plugs</td><td class="num">drawn 14 tall</td><td>A guess. There's 9.2 of room over them under the top, the same as the 11-10 box, so a taller plug still fits.</td></tr>
+      <tr><td>Floor screws</td><td class="num">4 × M3 × 8 + nut</td><td>New peg spots, 6 instead of 4: the corner four take screws, the middle two locate.</td></tr>
+      <tr><td>Top</td><td class="num">4 × M3 × 10, sunk</td><td>New: the 11-10 top "slid off a bit"; this one screws to 8.5 corner posts, as the vented pack box. The box goes 34.5 → 47.5 wide at the posts.</td></tr>
+    </table></div>
+    <p class="fine">Not done: your 11-11 idea of making the case's base part of the box. The box prints mouth down, and the base's standoffs and pins would hang in the air. Your case drops in as before.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <dl>
+      <dt>How does it go together?</dt><dd>Box screwed down first, then the case presses in past the ridges, then the leads, then the top.</dd>
+      <dt>What holds it?</dt><dd>The walls sideways; the ridges and the top over the case up and down; the box by four screws, two pegs stop it turning.</dd>
+      <dt>Why this way?</dt><dd>Your case and the 11-10 box fit; only the hold-down and the top change.</dd>
+      <dt>Upside down?</dt><dd>The ridges hold the case, and the top stops it 1.5 later if they let go.</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const M=window.META||{};const sz=document.getElementById('sz');if(sz&&M.long)sz.textContent='Box '+M.long.toFixed(1)+' × '+M.wide.toFixed(1)+' × '+M.tall.toFixed(1)+' mm with its top'+(M.info&&M.info.time?' · the box and top print in '+M.info.time+', '+M.info.g+' g':'')+'.';
+const stage=document.getElementById('stage');
+if(!window.PARTS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,3000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const groups={};const box=new THREE.Box3();
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05}));m.userData.cut=p.cut;S.add(m);box.expandByObject(m);(groups[p.k]=groups[p.k]||{name:p.name,ms:[],on:true}).ms.push(m);}
+const bed=new THREE.Mesh(new THREE.PlaneGeometry(260,180),new THREE.MeshStandardMaterial({color:0x888c90,roughness:1,transparent:true,opacity:0.25}));
+const c=box.getCenter(new THREE.Vector3());bed.position.set(c.x,c.y,-0.05);S.add(bed);
+const tog=document.getElementById('tog');
+let cutOn=true;const apply=()=>{for(const k in groups){const g=groups[k];g.ms.forEach(m=>m.visible=g.on&&(m.userData.cut==null||m.userData.cut===cutOn))}};{const b=document.createElement('button');b.textContent='Cut in half';b.classList.add('on');b.onclick=()=>{cutOn=!cutOn;b.classList.toggle('on',cutOn);apply()};tog.appendChild(b);}for(const k in groups){const b=document.createElement('button');b.textContent=groups[k].name;b.classList.add('on');b.onclick=()=>{groups[k].on=!groups[k].on;b.classList.toggle('on',groups[k].on);apply()};tog.appendChild(b);}apply();
+// z is up: set it BEFORE the controls are made, which read camera.up once (set after, a sideways drag tumbled the plate)
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.copy(c);C.position.set(c.x+60,c.y-190,c.z+120);
+ctl.enableDamping=true;ctl.dampingFactor=0.12;ctl.rotateSpeed=0.6;ctl.zoomSpeed=0.8;ctl.screenSpacePanning=true;ctl.maxPolarAngle=Math.PI*0.95;ctl.update();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

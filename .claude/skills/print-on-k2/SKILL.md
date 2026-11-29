@@ -75,6 +75,9 @@ python tools/k2.py start <file>.gcode --bed-clear --part <part>
   whether the plate is empty **and** which filament is loaded, both in one question. Pass `--bed-clear` only after he
   answers both. "Beds clear" alone doesn't answer the filament (2026-11-14: started on it, with PLA left from the last job).
   `start` also refuses if the printer is busy, the file isn't on it, or the sensor sees no filament.
+- **Wash the plate** (first audit, 2026-11-15): before a long flat part or a small footprint, ask whether the plate has been
+  washed (dish soap and water, dried) since the last fingerprints. A dirty plate lost adhesion three times: the nose (P28), the
+  nose and ring (L01), the 11-11 pack plate (L24). Put it in the same question as the bed and the filament.
 - **Filament:** the CFS (the 4-spool filament box) reads `disconnect`, so he feeds from the side spool
   holder. If the box ever reads connected, check which slot the job's `T0` pulls before starting.
 - **After the start:** run `status` once more to confirm it's heating, or on layer 1. Then stop.
@@ -113,9 +116,11 @@ it's a guess, so print a small test piece first. ASA shrinks more, and none of t
 | Bearing in a printed seat | the 688's seat in `pan_coil_b.py` | pan base, set 9 (10-11) | "fits beautifully, feeling very smooth" |
 | Screw head in a bore | 0.25 a side | Pi box rings, 4.75 for a 4.25 head (11-08) | "perfect fit" |
 | Screw threads into bare PLA (tap) | **M3: 3.1. M2: 2.1** (2.3 also works) | screw plate, holes through 10 mm (M3) and 6 mm (M2), vertical, normal PLA (11-11) | "m3 tap fits only 3.1", "m2 tap fits only 2.3 and 2.1". The old M3 2.5 was too tight: the escape behind "these holes most of the time dont fit the screw type that you plan" (walled bay and before). 3.1 is the plate's biggest M3 tap, so a bigger one wasn't tried |
+| M2 screw into a PLA pad (tap) | **2.1**, 5 deep, M2 x 6 through a 1.6 board | IMU cradle, pads 2.5 tall on a 3.7 floor, draft PLA, vertical (11-22) | all four bit and tightened, board flat; "no way its going any where". Reuse not tried |
 | Screw slides through a hole (pass) | **M3: 3.5. M2: 2.5** | screw plate, 3 mm plate, vertical, normal PLA (11-11) | "m2 passes at 2.5", "m3 passes at 3.5", after the tap rows were explained; his first reading of the pass rows (3.1/3.3 and 2.1/2.3) came before that and is superseded |
+| Heat-set M3 insert (his "M3*4*5") | **don't: use a nut** | insert plate, wells 4.0-5.1 x 5.5 deep, 4 walls, vertical, normal PLA, set with a soldering iron (11-22) | "None of the holes took it without heat." The first three he tried "were breakable by my hand"; "nut was better". 4.6-5.1 not pulled (bigger holes grip less). A washer under the nut is open for later |
 | Horizontal holes, other printers' settings, draft mode | not tested | | the plate was vertical holes in normal PLA only: past that it's a guess again |
-| TPU prong in a PLA hole | 3.0 x 4.6 prong, 5.1 hole | spring stack clips, TPU 95A, four walls (11-11) | "lock into the top very well" |
+| TPU prong in a PLA hole | 3.0 x 4.6 prong, 5.1 hole | spring stack clips, TPU 95A, four walls (11-11); the Pi box's single-blade tips, 0.5 g each, lying on their side (11-27, into PLA fingers) | "lock into the top very well"; the tips printed stringy and 3 of 4 held, one "slightly to small and fall out" (11-29): at this size one in four misses. His fix, a dab of hot glue in the hole: "they stay a lot better ... tighter parts would have caused issues getting it in if we overcorrected glues simpler" |
 | Printed-in-place turning joint | 0.5 mm gap, 45° V-groove | keepsake coin, his default settings, no supports or brim (10-04) | broke free, "spins quite well" |
 | Metal spline pressed into PLA | don't rely on it | input gear, set 6 (10-04, 10-10) | "nice and tight" at first; within a week it wore smooth and slipped. Grip the horn's arms |
 
@@ -170,6 +175,13 @@ Print the fit as a row of sizes on one plate and let him pick: the 5.1-5.4 hole 
   textured_plate_temp_initial_layer=60 --set brim_width=8 --set nozzle_temperature_initial_layer=225 --set
   initial_layer_speed=35 --set close_fan_the_first_x_layers=3`. His plate: hot water and dish soap, isopropyl alcohol
   after. Its verdict goes here.
+
+## The new PEI plate, no brims (2026-11-22)
+
+A new textured PEI plate went on 2026-11-22 after the old one, worn and scrubbed too often, lost its grip (two bar prints cancelled on
+11-21; a 5 mm brim and a 55 C bed got the bars to finish). Zach, after the first print on the new one: "stop using skirts to get it to
+stick this new bed is working well". Slice with `--set brim_type=no_brim`; `pack_stack.GRIP`'s 8 mm brim is off too (its bed and first-layer
+settings stay). If corners lift again, check the plate's age before adding a brim back.
 
 ## Things learned (2026-10-03)
 

@@ -41,6 +41,8 @@ def load():
 
 
 def runner_ok(runner):
+    if re.match(r'\s*python\s', runner):                         # 2026-11-15: K47-K54 were written as shell commands
+        return 'runner is a command, not path::function'
     path, _, fn = runner.partition('::')
     full = os.path.join(ROOT, path)
     if not os.path.isfile(full):
@@ -64,6 +66,9 @@ def audit(L):
             if not k['notes'].strip():
                 out.append(('FLAG', i, f'{st} with no reason in notes'))
             continue
+        if st == 'proposed' and k['runner'].strip().lower() in ('', 'none', 'none yet'):
+            out.append(('INFO', i, 'proposed, no runner yet'))         # it gates nothing until it has one
+            continue
         bad = runner_ok(k['runner'])
         if bad:
             out.append(('BLOCK', i, bad))
@@ -86,10 +91,10 @@ def audit(L):
     for r in L['failures']:
         if r['id'] not in cited:
             out.append(('FLAG', r['id'], 'check failure not cited by any registry check'))
-    for r in L['findings']:
-        if r['check_had_passed'].strip().lower().startswith('yes') and r['id'] not in cited \
-                and not re.search(rf'\b{r["id"]}\b', fail_text):
-            out.append(('FLAG', r['id'], 'escape past a passing check, cited by no check and no check-failure row'))
+    for r in L['findings']:                                    # since 2026-11-15 a registry citation isn't enough: a check's
+        if r['check_had_passed'].strip().lower().startswith('yes') \
+                and not re.search(rf'\b{r["id"]}\b', fail_text):   # born_from was being used as "came after", not "catches it"
+            out.append(('FLAG', r['id'], 'escape past a passing check with no check-failure row'))
     return out
 
 
@@ -116,10 +121,14 @@ def control(L):
              'X4': (dict(born_from='P99'), 'born_from P99'),
              'X5': (dict(status='retired'), 'retired with no reason'),
              'X6': (dict(harness_key='planted_vacuous'), 'vacuous'),
-             'P98': (None, 'escape past a passing check')}
-    L = dict(L, registry=L['registry'] + [dict(base, id=i, **d) for i, (d, _) in plant.items() if d is not None],
+             'X7': (dict(runner='python builds/head-v2/generator/generators/pan_coil_b_check.py'), 'runner is a command'),
+             'P98': (None, 'escape past a passing check'),
+             'P97': (None, 'escape past a passing check')}            # cited by a check's born_from, still no check-failure row
+    L = dict(L, registry=L['registry'] + [dict(base, id=i, **d) for i, (d, _) in plant.items() if d is not None]
+             + [dict(base, id='X8', born_from='P97')],
              kills=dict(L['kills'], planted_vacuous=0),
-             findings=L['findings'] + [dict(id='P98', check_had_passed='yes', finding='planted')])
+             findings=L['findings'] + [dict(id='P98', check_had_passed='yes', finding='planted'),
+                                       dict(id='P97', check_had_passed='yes', finding='planted')])
     out = audit(L)
     missed = [i for i, (_, msg) in plant.items() if not any(o[1] == i and msg in o[2] for o in out)]
     print(f'control: {len(plant) - len(missed)} of {len(plant)} planted faults flagged' + (f'; MISSED {missed}' if missed else ''))

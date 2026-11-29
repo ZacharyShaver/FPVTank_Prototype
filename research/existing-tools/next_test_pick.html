@@ -1,0 +1,196 @@
+<title>Two Bench Tests</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: two option cards, each = a bench sketch, the question, what you do, what it fixes. Same voice as "Already Built". */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --tag: #e3eaee; --wood: #d9c7a8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --wood: #5a4a36; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --wood: #5a4a36; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 26px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; color: var(--soft); }
+p { margin: 0; }
+.lede { color: var(--soft); font-size: 1.08rem; }
+.opt { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { background: var(--tag); border-radius: 99px; padding: 2px 10px; }
+.like { font-style: italic; } .like b { font-style: normal; color: var(--warm); }
+figure { margin: 0; } figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: .85rem; color: var(--soft); margin-top: 6px; }
+.row { display: grid; grid-template-columns: 8rem 1fr; gap: 4px 14px; font-size: .97rem; }
+.row dt { font-family: var(--display); font-weight: 700; color: var(--soft); } .row dd { margin: 0; min-width: 0; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } .row dd { margin-bottom: 8px; } }
+.cmp { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); }
+.pick { border: 2px solid var(--warm); }
+.fine { font-size: .85rem; color: var(--soft); }
+svg .ink { stroke: currentColor; fill: none; stroke-width: 1.5; }
+svg .t { fill: currentColor; font-family: var(--mono); font-size: 12px; }
+svg .ts { fill: currentColor; font-family: var(--mono); font-size: 11px; opacity: .75; }
+svg .warm { fill: var(--warm); } svg .warmS { stroke: var(--warm); fill: none; stroke-width: 2.5; }
+svg .cool { fill: var(--cool); } svg .coolS { stroke: var(--cool); fill: none; stroke-width: 2.5; }
+svg .part { fill: var(--tag); stroke: currentColor; stroke-width: 1.2; }
+svg .wood { fill: var(--wood); stroke: currentColor; stroke-width: 1; }
+svg .metal { fill: var(--soft); opacity: .55; stroke: currentColor; stroke-width: 1; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <div class="kicker">Scorpion · pick the next bench test</div>
+    <h1>Test the plastic, or tune the sim?</h1>
+    <p class="lede">Two ways to spend the next afternoon. Both swap a guess for a measurement. They just fix different guesses.</p>
+  </header>
+
+  <!-- A -->
+  <article class="opt pick">
+    <div class="kicker"><span>Option A</span><span class="pill">two small prints</span><span class="pill">nothing new to buy</span></div>
+    <h2>Break some bars, strip some threads</h2>
+    <p class="like">We know printed plastic is <b>crackers glued with peanut butter</b>. We don't know how strong the peanut butter is on <i>your</i> printer.</p>
+
+    <h3>Test 1: the bars</h3>
+    <figure>
+      <svg viewBox="0 0 680 270" role="img" aria-label="A bar sticks out of a clamped block; a luggage scale or a water jug pulls the tip down until it snaps. Bars printed lying down have layers along the bar; bars printed standing have layers across it.">
+        <!-- bench -->
+        <rect class="wood" x="10" y="150" width="250" height="16"/>
+        <!-- clamp -->
+        <rect class="metal" x="60" y="104" width="70" height="12"/><rect class="metal" x="60" y="166" width="70" height="12"/>
+        <rect class="metal" x="88" y="178" width="12" height="30"/><text class="ts" x="20" y="226">clamp holds the block</text>
+        <!-- block + bar -->
+        <rect class="part" x="70" y="116" width="50" height="34"/>
+        <rect class="part" x="120" y="126" width="110" height="10"/>
+        <!-- pull -->
+        <line class="warmS" x1="225" y1="136" x2="225" y2="196"/><polygon class="warm" points="219,196 225,208 231,196"/>
+        <rect class="ink" x="208" y="210" width="34" height="40" rx="5"/><text class="ts" x="250" y="228">luggage scale,</text><text class="ts" x="250" y="242">or a jug you fill</text><text class="ts" x="250" y="256">with water till it snaps</text>
+        <text class="t" x="128" y="118">bar ~6 × 6 mm</text>
+
+        <!-- two bars, zoomed -->
+        <g transform="translate(400,20)">
+          <text class="t" x="0" y="0">printed lying down</text>
+          <rect class="part" x="0" y="12" width="240" height="30"/>
+          <g class="ink" style="opacity:.6"><line x1="0" y1="20" x2="240" y2="20"/><line x1="0" y1="27" x2="240" y2="27"/><line x1="0" y1="34" x2="240" y2="34"/></g>
+          <text class="ts" x="0" y="60">layers run along the bar: the crackers bend</text>
+
+          <text class="t" x="0" y="100">printed standing up</text>
+          <rect class="part" x="0" y="112" width="240" height="30"/>
+          <g class="ink" style="opacity:.6"><line x1="30" y1="112" x2="30" y2="142"/><line x1="60" y1="112" x2="60" y2="142"/><line x1="90" y1="112" x2="90" y2="142"/><line x1="120" y1="112" x2="120" y2="142"/><line x1="150" y1="112" x2="150" y2="142"/><line x1="180" y1="112" x2="180" y2="142"/><line x1="210" y1="112" x2="210" y2="142"/></g>
+          <line class="warmS" x1="30" y1="106" x2="30" y2="148" stroke-dasharray="3 3"/>
+          <text class="ts" x="0" y="160">layers cross the bar: it peels at the root,</text>
+          <text class="ts" x="0" y="174">like the post that snapped</text>
+          <text class="ts" x="0" y="212">+ one set printed too cold: it must break</text>
+          <text class="ts" x="0" y="226">weaker, or the test can't see the glue</text>
+        </g>
+      </svg>
+      <figcaption>A sketch, not the design. Sizes get picked once you say how you'll pull.</figcaption>
+    </figure>
+
+    <h3>Test 2: the screw ladder</h3>
+    <figure>
+      <svg viewBox="0 0 680 200" role="img" aria-label="A block with M3 holes from 2.9 to 3.3 mm, some vertical and some sideways; you screw in and out and count until the thread spins free.">
+        <rect class="part" x="20" y="40" width="380" height="90"/>
+        <g>
+          <circle class="ink" cx="70" cy="85" r="11.6"/><text class="ts" x="56" y="150">2.9</text>
+          <circle class="ink" cx="140" cy="85" r="12"/><text class="ts" x="126" y="150">3.0</text>
+          <circle class="warmS" cx="210" cy="85" r="12.4"/><text class="t" x="190" y="150">3.1 ★</text>
+          <circle class="ink" cx="280" cy="85" r="12.8"/><text class="ts" x="266" y="150">3.2</text>
+          <circle class="ink" cx="350" cy="85" r="13.2"/><text class="ts" x="336" y="150">3.3</text>
+        </g>
+        <text class="ts" x="20" y="28">hole size, mm (★ = your screw plate's pick)</text>
+        <text class="ts" x="20" y="172">a second row goes in sideways: printed holes on their side</text>
+        <text class="ts" x="20" y="186">have never been tested and may fit differently</text>
+        <g transform="translate(440,40)">
+          <text class="t" x="0" y="0">for each hole:</text>
+          <text class="ts" x="0" y="24">1. screw in, screw out</text>
+          <text class="ts" x="0" y="44">2. add one to the count</text>
+          <text class="ts" x="0" y="64">3. repeat until it spins</text>
+          <text class="ts" x="0" y="84">   without biting</text>
+          <rect class="ink" x="0" y="100" width="180" height="40" rx="4"/>
+          <text class="t" x="12" y="126">3.1 mm: stripped at 7</text>
+          <text class="ts" x="0" y="160">(example of what you'd write down)</text>
+        </g>
+      </svg>
+    </figure>
+
+    <dl class="row">
+      <dt>What it fixes</dt><dd>Things you've already seen break: the post that snapped, and threads that loosen. The stress sim's crack number becomes yours.</dd>
+      <dt>What it doesn't</dt><dd>How the robot drives.</dd>
+      <dt>Time</dt><dd>Two prints under an hour each, then an afternoon at the bench.</dd>
+    </dl>
+  </article>
+
+  <!-- B -->
+  <article class="opt">
+    <div class="kicker"><span>Option B</span><span class="pill">needs the drive parts</span><span class="pill">a cheap meter</span></div>
+    <h2>Tune the sim to the real robot</h2>
+    <p class="like">Like <b>tuning a guitar by ear</b>: pluck the real robot, pluck the sim, turn the pegs until they match. MuJoCo already has the tuner.</p>
+
+    <h3>Test 1: how well do the tyres grip?</h3>
+    <figure>
+      <svg viewBox="0 0 680 170" role="img" aria-label="The robot is dragged across the floor by a luggage scale; the reading just before it slides gives the grip.">
+        <line class="ink" x1="10" y1="130" x2="670" y2="130"/>
+        <g class="ink" style="opacity:.4"><line x1="20" y1="136" x2="40" y2="146"/><line x1="80" y1="136" x2="100" y2="146"/><line x1="140" y1="136" x2="160" y2="146"/><line x1="200" y1="136" x2="220" y2="146"/><line x1="260" y1="136" x2="280" y2="146"/></g>
+        <rect class="part" x="120" y="70" width="230" height="40" rx="6"/>
+        <circle class="part" cx="155" cy="112" r="18"/><circle class="part" cx="235" cy="112" r="18"/><circle class="part" cx="315" cy="112" r="18"/>
+        <text class="t" x="150" y="94">robot, wheels locked</text>
+        <line class="ink" x1="350" y1="90" x2="440" y2="90"/>
+        <rect class="ink" x="440" y="72" width="44" height="36" rx="5"/><text class="ts" x="446" y="94">scale</text>
+        <line class="warmS" x1="484" y1="90" x2="600" y2="90"/><polygon class="warm" points="600,84 612,90 600,96"/>
+        <text class="ts" x="460" y="60">pull slowly; note the reading</text><text class="ts" x="460" y="46">just before it slides</text>
+        <text class="ts" x="20" y="164">grip = that pull ÷ the robot's weight. Same on carpet, wood, concrete: whatever it will drive on.</text>
+      </svg>
+    </figure>
+
+    <h3>Test 2: what can a motor do?</h3>
+    <figure>
+      <svg viewBox="0 0 680 170" role="img" aria-label="A drive motor on the bench with a battery and a meter; read its free speed and current, then hold it stalled and read the current.">
+        <rect class="wood" x="10" y="120" width="660" height="14"/>
+        <rect class="ink" x="30" y="70" width="90" height="50" rx="4"/><text class="ts" x="44" y="100">battery</text>
+        <rect class="ink" x="190" y="62" width="80" height="58" rx="4"/><text class="ts" x="204" y="88">meter</text><text class="ts" x="204" y="104">amps</text>
+        <rect class="metal" x="350" y="72" width="120" height="40" rx="18"/><rect class="metal" x="470" y="86" width="40" height="12"/>
+        <text class="t" x="352" y="64">JGB37-520 motor</text>
+        <line class="ink" x1="120" y1="95" x2="190" y2="95"/><line class="ink" x1="270" y1="95" x2="350" y2="95"/>
+        <g transform="translate(530,40)">
+          <text class="ts" x="0" y="0">1. spinning free:</text><text class="ts" x="0" y="16">   speed + current</text>
+          <text class="ts" x="0" y="40">2. held stopped:</text><text class="ts" x="0" y="56">   current</text>
+          <text class="ts" x="0" y="80">at two voltages</text>
+        </g>
+      </svg>
+      <figcaption>Those few numbers describe the motor to MuJoCo's built-in motor model. Then: does the tuned sim predict a run it wasn't tuned on?</figcaption>
+    </figure>
+
+    <dl class="row">
+      <dt>What it fixes</dt><dd>The sim running ahead of the tests. Climbing, pushing and turning rest on measured numbers, which is what the sim-vs-reality pitch needs.</dd>
+      <dt>What it doesn't</dt><dd>Printed parts breaking.</dd>
+      <dt>Needs</dt><dd>The drive motors and wheels on the bench, a luggage scale, and a meter that reads current.</dd>
+    </dl>
+  </article>
+
+  <section class="cmp" aria-label="Side by side">
+    <table>
+      <thead><tr><th></th><th>A: bars + screws</th><th>B: motor + grip</th></tr></thead>
+      <tbody>
+        <tr><td>Swaps this guess</td><td>25 MPa crack stress; screw hole life</td><td>tyre grip; motor torque</td></tr>
+        <tr><td>Problem it answers</td><td>parts snapping, threads loosening</td><td>sim ahead of reality</td></tr>
+        <tr><td>Ready today?</td><td>yes, printer + your screws</td><td>only if the drive parts are out</td></tr>
+        <tr><td>Result by</td><td>tomorrow</td><td>once the parts are on the bench</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="fine">My pick is A: it needs nothing new and answers failures you've already had. B is the bigger step for the pitch. Nothing is drawn, printed or committed yet.</p>
+</div>

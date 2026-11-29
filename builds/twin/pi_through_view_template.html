@@ -1,0 +1,121 @@
+<title>Pi Box Draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the 3D model in its assembly, assembly order, the numbers, his four questions. Same look as "Bars and Threads". */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --tag: #e3eaee; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); } h2 { font-size: 1.35rem; }
+p { margin: 0; }
+.lede { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; }
+#tog { display: flex; flex-wrap: wrap; gap: 8px; }
+#tog button { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+#tog button.on { border-color: var(--ink); }
+#tog button:focus-visible { outline: 2px solid var(--warm); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+dl { margin: 0; display: grid; grid-template-columns: 12rem 1fr; gap: 6px 14px; }
+dt { font-family: var(--display); font-weight: 700; } dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.fine { font-size: .85rem; color: var(--soft); }
+.ask { border-color: var(--warm); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="kicker">Scorpion · brain box · Raspberry Pi 5 · hold-down added 2026-11-27 · a new top and four TPU tips</div>
+    <h1>Pi box, on the base that fit</h1>
+    <p class="lede">The box is your bored rpi5 base, exactly as it was, and its bottom 9 mm is the ring test you printed on 11-08: the floor, the SD notch, the nubs that locate the board, the bored rings, and the walls' own port windows and vent slots. Today's standards are added round it, not cut into it. The box printed today and fit everywhere, but the stack moved up and down under the top. New: four fingers under the top, one over each of the HAT's corner screws, each with a soft TPU tip (red) whose blade presses the screw head. The heads sit over the Pi's own holes, so the press goes straight down the standoffs onto the rings. Only the top and the tips are new; the box you printed stays. Cut in half so the Pi and rings show; the first button below puts the halves back. Drag to turn, pinch to zoom.</p>
+  </header>
+
+  <div id="stage"></div>
+  <div id="tog"></div>
+  <p class="fine" id="sz"></p>
+
+  <section class="card">
+    <h2>What's added to your base</h2>
+    <div class="tw"><table>
+      <tr><th>What</th><th>Number</th><th>Why</th></tr>
+      <tr><td>A plate under it</td><td class="num">0.7</td><td>Your base's floor is 3.0; every box today has 3.7, so a screw head can sink with 1.8 of plastic under it.</td></tr>
+      <tr><td>Floor screws</td><td class="num">4 × M3 × 8 + nut</td><td>Dropped in from inside through pockets in the floor, on floor-grid spots 9 to 11 mm clear of the rings and away from the SD notch.</td></tr>
+      <tr><td>No pegs</td><td class="num">flat bottom</td><td>It prints floor down, the way the ring test did; a peg under it would hang. The four screws locate it, as the IMU cradle.</td></tr>
+      <tr><td>Top posts</td><td class="num">4, on the long walls</td><td>Half in the wall, 4.25 out from it, so the top's sunk M3 × 10 heads keep 1 mm of wall.</td></tr>
+      <tr><td>Top</td><td class="num">3.0 on the rim</td><td>Sunk heads, a slot over the GPIO header so the Dupont plugs stand up through it, the floor's holes elsewhere.</td></tr>
+      <tr><td>Camera slot</td><td class="num">15.7 wide, open to the edge</td><td>Over both camera sockets (read off your Pi model), 3 mm of room each side and 2 past their inner end, so it fits either socket and any cable under 16.7 wide. You found it too wide (11-29); an 11.7 slot was drawn and parked, since the box works. Open to the HDMI-side edge, so the top drops on round a cable already plugged in: the camera end can't go through a slot.</td></tr>
+      <tr><td>Power</td><td class="num">GPIO pins 2/4 and 6</td><td>Your word: the Mini560 Pro feeds the header, on Dupont plugs that leave through the header slot with the rest. USB-C stays empty, so no opening for it.</td></tr>
+      <tr><td>Room to the HAT's screws</td><td class="num">10.0</td><td>Your caliper, all four corners: the rim down to the top of each corner screw head. The model had 6 to the HAT: your 25 runs to the Hailo card's top, and the HAT board sits about 6 lower.</td></tr>
+      <tr><td>Fingers (new)</td><td class="num">4, 7.0 long, 7.9 across</td><td>Under the top, each standing 2.5 to 3 off its screw toward solid top: two heads are 2 mm from the header slot's ends and one 1.6 from the camera slot's, and a finger can't stand over a slot (it prints standing on the top). Each has a 5.1 hole for its tip.</td></tr>
+      <tr><td>TPU tips (new)</td><td class="num">4, one blade each</td><td>The clip that holds the ESC: a 3.0 × 4.6 prong pushed up into the finger's 5.1 hole, and one 1.2 blade at 45° that leans back over the screw head. 1.5 mm of travel, pressed 0.75 when the top is screwed down, so your 10 can be 0.75 off either way. Squeezed flat, the blade folds into its notch and the tip's body stops it: the stack can't lift more than that. About 2 N a tip (a rough guess at the TPU's stiffness).</td></tr>
+      <tr><td>Vents</td><td class="num">the base's own slots</td><td>Nothing is cut into the tested walls.</td></tr>
+    </table></div>
+    <p class="fine">Not changed: anything inside the base. Guesses still standing: the HAT's outline (from the spec; its notch over the camera sockets from your photo, shown only). Box 98.5 long, about 74 wide at its posts, about 40 tall with its top.</p>
+  </section>
+
+  <section class="card ask">
+    <h2>Before it prints: what's measured and what isn't</h2>
+    <p>Measured: the 10.0 to the screw heads and the heads' 4.1-4.25 (your caliper); the prong in a 5.1 hole and the blade (the ESC clip's, tested). Guessed, and none of them sets the fit: the screw heads' own height (1.75, it only places the HAT board in the model), the Hailo card's outline (from your photo; the fingers stand 9 mm or more off it), and the tip's force (about 2 N). New and untested: one blade on its own, leaning back over its prong.</p>
+    <p class="fine">Prints: the top in PLA with your PCA case base on the same plate; the four tips in TPU on the side spool. The box you printed today is unchanged. The heat test (10 minutes under load, top on) goes with this top.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <dl>
+      <dt>How does it get in?</dt><dd>Box screwed down first; the Pi and HAT drop in from the top onto the rings, as in your old case; plug the camera cable in through the HAT's notch. Push a TPU tip's prong up into each finger, blade toward its screw. The top comes down with the cable sliding into its slot from the edge and the plugs through the header slot; the blades meet the heads in the last 0.75; four screws.</dd>
+      <dt>What holds it?</dt><dd>The heads in the ring bores and the walls' nubs locate it sideways; the four TPU blades press the HAT's corner screws down, about 2 N each, through the standoffs onto the rings.</dd>
+      <dt>Why this way?</dt><dd>It's the box that fit and the box your last robot used. Only the hold-down and the top are new.</dd>
+      <dt>Upside down?</dt><dd>The stack can rise only until the blades fold flat, 0.75 more, and then the tips' bodies stop it. A drop would push the stack's weight into the four blades and fingers; that load is a prediction until the bench.</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const M=window.META||{};const sz=document.getElementById('sz');if(sz&&M.long)sz.textContent='Box '+M.long.toFixed(1)+' × '+M.wide.toFixed(1)+' × '+M.tall.toFixed(1)+' mm with its top'+(M.info&&M.info.time?' · two boxes and two tops print in '+M.info.time+', '+M.info.g+' g':'')+'.';
+const stage=document.getElementById('stage');
+if(!window.PARTS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,3000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const groups={};const box=new THREE.Box3();
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05}));m.userData.cut=p.cut;S.add(m);box.expandByObject(m);(groups[p.k]=groups[p.k]||{name:p.name,ms:[],on:true}).ms.push(m);}
+const bed=new THREE.Mesh(new THREE.PlaneGeometry(260,180),new THREE.MeshStandardMaterial({color:0x888c90,roughness:1,transparent:true,opacity:0.25}));
+const c=box.getCenter(new THREE.Vector3());bed.position.set(c.x,c.y,-0.05);S.add(bed);
+const tog=document.getElementById('tog');
+let cutOn=true;const apply=()=>{for(const k in groups){const g=groups[k];g.ms.forEach(m=>m.visible=g.on&&(m.userData.cut==null||m.userData.cut===cutOn))}};{const b=document.createElement('button');b.textContent='Cut in half';b.classList.add('on');b.onclick=()=>{cutOn=!cutOn;b.classList.toggle('on',cutOn);apply()};tog.appendChild(b);}for(const k in groups){const b=document.createElement('button');b.textContent=groups[k].name;b.classList.add('on');b.onclick=()=>{groups[k].on=!groups[k].on;b.classList.toggle('on',groups[k].on);apply()};tog.appendChild(b);}apply();
+// z is up: set it BEFORE the controls are made, which read camera.up once (set after, a sideways drag tumbled the plate)
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.copy(c);C.position.set(c.x+60,c.y-190,c.z+120);
+ctl.enableDamping=true;ctl.dampingFactor=0.12;ctl.rotateSpeed=0.6;ctl.zoomSpeed=0.8;ctl.screenSpacePanning=true;ctl.maxPolarAngle=Math.PI*0.95;ctl.update();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

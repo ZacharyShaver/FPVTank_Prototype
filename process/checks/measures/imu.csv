@@ -1,0 +1,13 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+board across the rows,imu,outline,22.86 (his caliper 23),his word,yes,"Zach 2026-11-20: ""use the numbers from that model i remeasured it makes sense to me""; Adafruit_CAD_Parts 4754 STEP (reference/downloads/bno085_4754)",
+board along the rows,imu,outline,25.4 (his caliper 25.7-25.9 before remeasuring),his word,yes,"Zach 2026-11-20: ""use the numbers from that model i remeasured it makes sense to me""; Adafruit_CAD_Parts 4754 STEP (reference/downloads/bno085_4754)",
+board thickness,imu,outline,1.57 (his first reading 2.0),his word,yes,"Zach 2026-11-20: ""use the numbers from that model i remeasured it makes sense to me""; Adafruit_CAD_Parts 4754 STEP (reference/downloads/bno085_4754)",
+pins up,imu,proud,header pins 9 over the top face (D),caliper,yes,"Zach 2026-11-20, sheet D; straight headers, pins up (photos)",
+solder stubs,imu,proud,1.25 under the bottom face (E),caliper,yes,"Zach 2026-11-20, sheet E",
+QT plugs,imu,proud,"4.53 over the board's underside, one on each side edge",his word,yes,"Zach 2026-11-20: ""use the numbers from that model i remeasured it makes sense to me""; Adafruit_CAD_Parts 4754 STEP (reference/downloads/bno085_4754)",
+hole spacing along the rows,imu,joint,20.32 (Adafruit's model; his G about 20),his word,yes,"Zach 2026-11-20: find a 3D model, ""if it matches our other measurements that i have given, it will probably match the actual part""; reference/downloads/bno085_4754 (Adafruit_CAD_Parts 4754)",
+hole spacing across the rows,imu,joint,17.78 (Adafruit's model; his H 16ish),his word,yes,as above,
+hole diameter,imu,joint,2.5 (his first reading 3),his word,yes,"Zach 2026-11-20: ""use the numbers from that model i remeasured it makes sense to me""; Adafruit_CAD_Parts 4754 STEP (reference/downloads/bno085_4754)",
+board photo,imu,photo,both faces and edge-on,photo,no,2026-11-20 photos: Adafruit BNO085 STEMMA QT; PS0/PS1 pads open (I2C),
+leads,imu,exits,"jumpers on the header pins, straight up off both rows",his word,yes,"Zach 2026-11-20: ""wiring it by jumper pins""",
+which way up,imu,orientation,chip side up (pins up); the board's own X/Y/Z arrows on the chip side,photo,no,photos,

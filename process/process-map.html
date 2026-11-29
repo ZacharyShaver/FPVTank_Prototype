@@ -1,0 +1,244 @@
+<title>Scorpion Print Loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: the loop as a ring up top, then one card per stage in order, then the gate's letters and where things live. */
+:root{
+  --bg:#f4f2ee;--fg:#22262b;--mute:#62676f;--card:#fffdf9;--line:#dcd6cc;--chip:#ece6dc;
+  --zach:#2f6fb0;--claude:#c4602f;--agent:#7a4fb5;--printer:#8a5e0c;--stop:#b3362f;--ok:#2f7d55;
+  --body:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#363a41;--chip:#2a2e35;
+  --zach:#6aa6e6;--claude:#ec8d5c;--agent:#b08ce6;--printer:#e0b35c;--stop:#ef6b5f;--ok:#5cbf8a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#363a41;--chip:#2a2e35;
+  --zach:#6aa6e6;--claude:#ec8d5c;--agent:#b08ce6;--printer:#e0b35c;--stop:#ef6b5f;--ok:#5cbf8a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+.wrap{max-width:880px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0;font-weight:650}
+p{margin:0}.mute{color:var(--mute)}
+code,.path{font-family:var(--mono);font-size:12.5px}
+.lede{display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute)}
+.who{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;letter-spacing:.02em;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.who.z{color:var(--zach)}.who.c{color:var(--claude)}.who.a{color:var(--agent)}.who.p{color:var(--printer)}
+.ringbox{overflow-x:auto}
+svg.ring{display:block;width:100%;max-width:620px;margin:0 auto;height:auto}
+svg text{font-family:var(--body)}
+.ring a:focus-visible rect,.ring a:hover rect{stroke-width:3}
+.stages{display:flex;flex-direction:column;gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--claude);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:12px}
+.st.z{border-left-color:var(--zach)}.st.g{border-left-color:var(--stop)}
+.st header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.st .n{font:700 13px var(--mono);color:var(--mute)}
+.st h3{font-size:18px;margin:0}
+.st .whos{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.st ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.st li{min-width:0;overflow-wrap:anywhere}
+.why{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.stop{font-size:14px;color:var(--stop);font-weight:600}
+.where{display:flex;flex-wrap:wrap;gap:6px}
+.where .path{background:var(--chip);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.ask{font-style:italic}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.st .whos{margin-left:0}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gates{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;align-items:baseline}
+.gates b{font:700 14px var(--mono);color:var(--stop);text-align:center;min-width:1.6em}
+.src{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.src span{padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.src .t{border-color:var(--ok);color:var(--ok);font-weight:600}.src .u{border-color:var(--stop);color:var(--stop);font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;width:100%}
+td{border-top:1px solid var(--line);padding:5px 8px 5px 0;vertical-align:top}
+td:first-child{white-space:nowrap}
+.foot{font-size:13px;color:var(--mute)}
+a{color:var(--zach)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+<header class="lede">
+  <h1>The print loop</h1>
+  <p>How a part goes from an idea to the printer and back, as the repo runs it on 2026-11-15. Every print is an
+  experiment: the checks predict before it, and the bench scores it after. Tap a stage to jump to it.</p>
+  <div class="key"><span class="who z">Zach</span><span class="who c">Claude</span><span class="who a">agent</span><span class="who p">K2 printer</span><span style="color:var(--stop);font-weight:650">red = stops the loop</span></div>
+</header>
+
+<div class="ringbox">
+<svg class="ring" viewBox="0 0 600 580" role="img" aria-label="The print loop: seven stages in a ring, clockwise from the bench report at the top">
+  <circle cx="300" cy="300" r="210" fill="none" stroke="var(--line)" stroke-width="2.5"/>
+  <g fill="var(--mute)">
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(391.1 110.8) rotate(25.7)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(504.7 253.3) rotate(77.1)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(464.2 430.9) rotate(128.6)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(300 510) rotate(180)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(135.8 430.9) rotate(231.4)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(95.3 253.3) rotate(282.9)"/>
+    <polygon points="-6,-6 7,0 -6,6" transform="translate(208.9 110.8) rotate(334.3)"/>
+  </g>
+  <text x="300" y="282" text-anchor="middle" font-size="19" font-weight="700" fill="var(--fg)">one print =</text>
+  <text x="300" y="306" text-anchor="middle" font-size="19" font-weight="700" fill="var(--fg)">one experiment</text>
+  <text x="300" y="332" text-anchor="middle" font-size="13" fill="var(--mute)">predict before, score after</text>
+
+  <a href="#s1"><rect x="225" y="62" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--zach)" stroke-width="2"/>
+    <text x="300" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">1  Bench report</text>
+    <text x="300" y="105" text-anchor="middle" font-size="12" fill="var(--zach)">Zach, bench-intake</text></a>
+  <a href="#s2"><rect x="389" y="141" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--claude)" stroke-width="2"/>
+    <text x="464" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">2  Requirement</text>
+    <text x="464" y="184" text-anchor="middle" font-size="12" fill="var(--claude)">the goal, the bench test</text></a>
+  <a href="#s3"><rect x="430" y="319" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--zach)" stroke-width="2"/>
+    <text x="505" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">3  Measure</text>
+    <text x="505" y="362" text-anchor="middle" font-size="12" fill="var(--zach)">his caliper, his model</text></a>
+  <a href="#s4"><rect x="316" y="461" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--claude)" stroke-width="2"/>
+    <text x="391" y="485" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">4  Draw</text>
+    <text x="391" y="504" text-anchor="middle" font-size="12" fill="var(--claude)">his four questions</text></a>
+  <a href="#s5"><rect x="134" y="461" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--claude)" stroke-width="2"/>
+    <text x="209" y="485" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">5  Check</text>
+    <text x="209" y="504" text-anchor="middle" font-size="12" fill="var(--agent)">controls, agents</text></a>
+  <a href="#s6"><rect x="20" y="319" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--zach)" stroke-width="2"/>
+    <text x="95" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">6  Show</text>
+    <text x="95" y="362" text-anchor="middle" font-size="12" fill="var(--zach)">3D view, guess list</text></a>
+  <a href="#s7"><rect x="61" y="141" width="150" height="56" rx="10" fill="var(--card)" stroke="var(--stop)" stroke-width="2.5"/>
+    <text x="136" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="var(--fg)">7  Gate, print</text>
+    <text x="136" y="184" text-anchor="middle" font-size="12" fill="var(--stop)">blocks until measured</text></a>
+</svg>
+</div>
+
+<section class="stages" aria-label="The stages">
+<h2>The stages, in order</h2>
+
+<article class="st z" id="s1">
+  <header><span class="n">1</span><h3>Bench report</h3><span class="whos"><span class="who z">Zach</span><span class="who c">Claude</span><span class="who a">bench-intake</span></span></header>
+  <ul>
+    <li>Every session opens with <span class="ask">"what did the last print show?"</span> before anything it covers is touched.</li>
+    <li>His verdict goes down in his own words. An obvious bench verdict stands; no formal run needed.</li>
+    <li>Each prediction of that print is scored: held, failed, or why it wasn't tested.</li>
+    <li>A fault no check caught is an escape: it gets a ledger row, and a planted fault plus a check so it's caught next time.</li>
+    <li>A tested fit (a hole size, a peg) goes into the print lessons with what it was tested on.</li>
+  </ul>
+  <p class="stop">Stops the loop: no new print while any old prediction has no answer (gate letter I).</p>
+  <div class="where"><span class="path">process/checks/predictions/</span><span class="path">research/data/iterations_live.csv</span><span class="path">process/lessons/</span></div>
+  <p class="why">Why: predictions were being written and never scored, so the checks couldn't learn from the bench (11-15: "before we move on we answer questions about the print").</p>
+</article>
+
+<article class="st" id="s2">
+  <header><span class="n">2</span><h3>Requirement</h3><span class="whos"><span class="who z">Zach</span><span class="who c">Claude</span></span></header>
+  <ul>
+    <li>Ask for the goal first. Bring at most three calls at once.</li>
+    <li>Write what the robot needs from the part, why, and what would kill it, and name the bench test that will judge it.</li>
+    <li>Count the sets: three on one subsystem means stop patching and redraw from the requirement.</li>
+    <li>A sim number is only worth chasing if a real test you can run will check it.</li>
+  </ul>
+  <div class="where"><span class="path">CLAUDE.md, working rules</span><span class="path">.claude/skills/design-part</span></div>
+  <p class="why">Why: the head ran 11 print sets before the roll question was asked; of 11 picks approved at once, 8 changed within a day.</p>
+</article>
+
+<article class="st z" id="s3">
+  <header><span class="n">3</span><h3>Measure the real thing</h3><span class="whos"><span class="who z">Zach</span><span class="who c">Claude</span></span></header>
+  <ul>
+    <li>Every number the fit hangs on comes from his part: his model, his caliper, a tested fit, or his word. Never a datasheet or a photo.</li>
+    <li>For each real part the print touches, four questions get answers: its outline, where its leads leave, what stands proud, which way round. Plus a photo, looked at.</li>
+    <li>What's missing goes to him as a <b>measurement sheet</b>: a lettered drawing he answers by letter ("A 8, B 5").</li>
+    <li>Ask which screws and bearings he has now, and size to those.</li>
+    <li>"About" or "maybe" is an estimate: measure it, or show the design doesn't hang on it.</li>
+  </ul>
+  <div class="src"><span class="t">caliper</span><span class="t">his model</span><span class="t">tested fit</span><span class="t">his word</span><span class="u">photo</span><span class="u">listing</span><span class="u">estimate</span><span class="u">guess</span></div>
+  <div class="where"><span class="path">process/checks/measures/&lt;part&gt;.csv</span><span class="path">process/measure-sheets/</span></div>
+  <p class="why">Why: six parts were drawn from a datasheet, a photo or a guess, and each cost a print (process audit, 11-14).</p>
+</article>
+
+<article class="st" id="s4">
+  <header><span class="n">4</span><h3>Draw</h3><span class="whos"><span class="who c">Claude</span></span></header>
+  <ul>
+    <li>Answer his four plain questions while drawing: <b>how does it get in, what holds it, why this way, what happens upside down.</b></li>
+    <li>Wires are parts: model the leads, plugs and bend room. Hardware is geometry: real screw heads, servo and camera solids.</li>
+    <li>Printed joints locate on two pegs, clear everywhere else, and hold with a spring that travels further than the print's error.</li>
+    <li>Use hole sizes and fits that have been on the bench; past what they were tested on, they're guesses again.</li>
+    <li>Mark every picked number with <code>*</code> and what it was picked from.</li>
+  </ul>
+  <div class="where"><span class="path">builds/&lt;design&gt;/</span><span class="path">print-on-k2, section 5</span></div>
+  <p class="why">Why: set 1 printed with every check green and couldn't be put together; the small gear had no way into its hole.</p>
+</article>
+
+<article class="st" id="s5">
+  <header><span class="n">5</span><h3>Check</h3><span class="whos"><span class="who c">Claude</span><span class="who a">adversary</span><span class="who a">gatekeeper</span></span></header>
+  <ul>
+    <li>Every zero needs a negative control: the same check must read nonzero on a broken version.</li>
+    <li>Zero overlap isn't a fit. Seated isn't assembled: slide each part in along its real path.</li>
+    <li>Every hole keeps its wall. The part drops onto the real floor. Read it as it sits on the bed for overhangs.</li>
+    <li><b>Name the load:</b> for each joint, the force it takes (a drop, a kick, screw torque, reuse, a clip's squeeze) and which part takes it. No shape check passes it; it goes into the predictions.</li>
+    <li>Each check is a registry row with its runner and control. For a joint new to the robot, the adversary plants faults and the gatekeeper runs every check that covers the change.</li>
+  </ul>
+  <div class="where"><span class="path">process/checks/registry.csv</span><span class="path">tools/overhangs.py</span><span class="path">builds/twin/hole_walls.py</span></div>
+  <p class="why">Why: a check that can't fail proves nothing. A cut that silently did nothing was caught only by its control.</p>
+</article>
+
+<article class="st z" id="s6">
+  <header><span class="n">6</span><h3>Show it to Zach</h3><span class="whos"><span class="who c">Claude</span><span class="who z">Zach</span></span></header>
+  <ul>
+    <li>An interactive 3D view with his real part meshes, published so it opens on his phone; a change gets a before and after.</li>
+    <li>Beside it: every guessed number for him to OK or measure, and his four questions, a line each.</li>
+    <li>His eye is a check: "flimsy" and "weak in key areas" were right, and each got a redraw before anything printed.</li>
+    <li>Every published page goes on the timeline.</li>
+  </ul>
+  <div class="where"><span class="path">process/timeline/graphics.csv</span></div>
+  <p class="why">Why: he couldn't tell from a plate picture how the hoop went on. It had no pegs, by design.</p>
+</article>
+
+<article class="st g" id="s7">
+  <header><span class="n">7</span><h3>Gate, slice, print</h3><span class="whos"><span class="who c">Claude</span><span class="who z">Zach</span><span class="who p">K2</span></span></header>
+  <ul>
+    <li><b>Predictions first:</b> what the bench and the first layers should show, written and committed before the start.</li>
+    <li><b>The print gate</b> reads the part's manifest and blocks for any reason below. Only Zach waives a row, in his own words.</li>
+    <li>Slice with his settings. Supports off refuses a part with an overhang.</li>
+    <li>One question before every start: <span class="ask">"Is the bed empty, which filament is loaded, and is the plate washed?"</span></li>
+    <li><code>k2.py start</code> runs the gate again, then starts. Nobody watches the print: the K2 catches failures itself.</li>
+  </ul>
+  <p class="stop">Stops the loop: a BLOCKED gate. <code>k2.py start</code> refuses it.</p>
+  <div class="where"><span class="path">process/checks/print_gate.py</span><span class="path">tools/orca.py</span><span class="path">tools/k2.py</span><span class="path">process/checks/gate_log.csv</span></div>
+  <p class="why">Why: "I am not giving you enough information to make prints that fit reality ... gate prints on real measurements" (11-14).</p>
+</article>
+</section>
+
+<div class="two">
+<section class="panel" aria-labelledby="gt">
+  <h2 id="gt">What blocks the gate</h2>
+  <div class="gates">
+    <b>A</b><span>the part has no manifest, or its generator is missing</span>
+    <b>B</b><span>a typo in a source or aspect word</span>
+    <b>C</b><span>a fit number rests on a photo, listing, estimate or guess, or a reading with a "?"</span>
+    <b>D</b><span>a real part's outline, lead exits, proud bits or orientation were never asked</span>
+    <b>E</b><span>nobody looked at a photo of the real part</span>
+    <b>F</b><span>"under test" on a real part's size, or with no prediction</span>
+    <b>G</b><span>this print has no predictions file yet</span>
+    <b>H</b><span>the part's check is missing from the registry, or broken</span>
+    <b>I</b><span>an earlier print's question is still unanswered</span>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="rh">
+  <h2 id="rh">Around the loop</h2>
+  <div class="tw"><table>
+    <tr><td>Each session</td><td>Start: ask what the last print showed. End: log his calls in <code>process/decisions.md</code>, mark what's superseded, ask whether to commit.</td></tr>
+    <tr><td>Each week</td><td>The <span class="who a">auditor</span> agent checks the check library for rot: controls that stopped failing, checks gone stale.</td></tr>
+    <tr><td>Always ask</td><td>What's printing now, before changing a part. Never calibrate the K2, never push without asking.</td></tr>
+    <tr><td>His Fusion parts</td><td>Go through the review-revision skill: he does the booleans, from named <code>ADD_</code> and <code>CUT_</code> tool bodies.</td></tr>
+  </table></div>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="wl">
+  <h2 id="wl">Where it all lives, since the 2026-11-15 move</h2>
+  <div class="tw"><table>
+    <tr><td><code>builds/</code></td><td>parts that get printed: <code>twin/</code> (the brain box and pack boxes), <code>chassis-v2/</code>, <code>head-v2/</code>, <code>chassis-v1/</code>, <code>archive/</code></td></tr>
+    <tr><td><code>process/</code></td><td>this loop's records: <code>checks/</code> (registry, gate, measures, predictions), <code>decisions.md</code>, <code>lessons/</code>, <code>audit/</code>, <code>measure-sheets/</code>, <code>timeline/</code></td></tr>
+    <tr><td><code>sim/</code></td><td>the robot in simulation: <code>gauges/</code>, <code>mujoco/</code>, <code>oneclick/</code></td></tr>
+    <tr><td><code>research/</code></td><td>the tumble study, the paper, the findings ledger</td></tr>
+    <tr><td><code>tools/</code>, <code>reference/</code></td><td>shared code, the slicer and printer drivers; third-party models</td></tr>
+  </table></div>
+</section>
+
+<p class="foot">Drawn from <code>.claude/skills/design-part</code>, <code>.claude/skills/print-on-k2</code>, the four agents in <code>.claude/agents/</code>, <code>process/checks/print_gate.py</code> and <code>CLAUDE.md</code>. Source: <code>process/process-map.html</code>.</p>
+</div>

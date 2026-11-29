@@ -27,7 +27,8 @@ A part's manifest is `process/checks/measures/PART.csv`, one row per number or f
 Blocked when (the letter is the reason's code):
   A  the part isn't in process/checks/measures/index.csv, or its manifest or generator is missing
   B  a row's source or aspect isn't one of the words above (a typo must not pass)
-  C  a fit row rests on a photo, a listing, an estimate or a guess, with no waiver
+  C  a fit row rests on a photo, a listing, an estimate or a guess, with no waiver; or a trusted row is hedged: a number
+     followed by "?" in its value or evidence (2026-11-15: the 140 pack box passed on his "139 (140?)" logged as caliper)
   D  a real part has no answer for where its leads and plugs leave, what stands proud of it, which way round it goes, or its
      outline: nobody asked. (The pack box, 11-11: the model had no leads, so no number was wrong; the question was missing.)
   E  a real part has no photo row: nobody has looked at the real thing in this design
@@ -77,6 +78,7 @@ def predictions(root, slug):
 
 UNANSWERED = re.compile(r'not (yet )?reported|\*\*open\*\*|^\s*open|unknown|pending|tbd', re.I)
 BARE = re.compile(r'^\W*not (tested|printed|assembled|reached)\W*$', re.I)   # a reason needs its why
+HEDGED = re.compile(r'\d\s*\?')                                               # "139 (140?)": a reading he wasn't sure of
 
 
 def _nums(cell):
@@ -154,6 +156,11 @@ def gate(part, root=ROOT):
                 bad.append('F  %s: a number about the real %s can be measured, not tested by a print' % (k, real))
             elif not (cited and cited <= pnums) and not waived:
                 bad.append('F  %s: "under test" needs a prediction (#n) in this print\'s predictions file' % k)
+        elif fit and src in TRUSTED and HEDGED.search(r['value'] + ' ' + r['evidence']):
+            if waived:
+                notes.append('waived by Zach: %s (%s, hedged): %s' % (k, r['value'], r['waiver']))
+            else:
+                bad.append('C  %s = %s is logged as %s but hedged (a number with "?"), so it is an estimate: %s' % (k, r['value'], src, r['evidence'] or 'no evidence given'))
         elif fit and src in UNTRUSTED:
             if waived:
                 notes.append('waived by Zach: %s (%s, %s): %s' % (k, r['value'], src, r['waiver']))
@@ -250,6 +257,7 @@ def control():
               ('C', 'a fit fact read off a photo (which way round)', dict(manifest=clean.replace('label up,his word', 'label up,photo'))),
               ('C', 'a fit number from a listing', dict(manifest=clean.replace('40 x 20 x 10,caliper', '40 x 20 x 10,listing'))),
               ('C', 'his "maybe" on a number the fit hangs on', dict(manifest=clean.replace('10,estimate,no', '10,estimate,yes'))),
+              ('C', 'a caliper reading with a "?" (his 139 (140?), 11-14)', dict(manifest=clean.replace('40 x 20 x 10,caliper,yes,Zach 2026-01-01,', '40 x 20 x 10,caliper,yes,Zach 2026-01-01: 40 (41?),'))),
               ('D', 'nobody asked where the leads leave (the 11-11 pack box)', dict(manifest=clean.replace('leads,widget,exits,none,his word,yes,Zach 2026-01-01,\n', ''))),
               ('D', 'nobody asked which way round it goes', dict(manifest=clean.replace('way,widget,orientation,label up,his word,yes,Zach 2026-01-01,\n', ''))),
               ('E', 'no photo of the real part', dict(manifest=clean.replace('seen,widget,photo,top face,photo,no,2026-01-01: the top,\n', ''))),

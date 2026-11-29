@@ -1,0 +1,110 @@
+<title>Printed Part Profiles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; the pyramid figure in the middle carries the idea; a comparison table and the one test close it. Same voice as "Two Bench Tests". */
+:root {
+  --bg: #f1f3ef; --card: #ffffff; --ink: #1c2420; --soft: #5a6660; --line: #d5dbd5;
+  --coupon: #c8532a; --element: #b8862b; --component: #2b7a8c; --system: #5b5fa8; --tint: #e7ece6;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --card: #1a221e; --ink: #e5ebe6; --soft: #9fb0a7; --line: #2c3833;
+  --coupon: #f08a5d; --element: #e0b45c; --component: #5fc0d3; --system: #9ea2ee; --tint: #1f2924; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121815; --card: #1a221e; --ink: #e5ebe6; --soft: #9fb0a7; --line: #2c3833;
+  --coupon: #f08a5d; --element: #e0b45c; --component: #5fc0d3; --system: #9ea2ee; --tint: #1f2924; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 36px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 24px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); } h2 { font-size: 1.3rem; }
+p { margin: 0; } .lede { color: var(--soft); font-size: 1.05rem; }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+section { display: flex; flex-direction: column; gap: 10px; }
+figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+figcaption { font-size: .88rem; color: var(--soft); }
+svg { width: 100%; height: auto; display: block; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); font-size: .85rem; }
+.test { background: var(--tint); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.test b { font-family: var(--display); }
+.src { font-size: .82rem; color: var(--soft); } .src a { color: inherit; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="kicker">Scorpion · research · the stress sim</div>
+    <h1>Printed part profiles</h1>
+    <p class="lede">What the person you talked to described has a name, and it's how aircraft and race parts get signed off: break a few cheap, simple pieces for real, teach the computer how your material breaks, and then let it break the expensive part as many times as you like. The "almost reality" is only as good as the little pieces you broke first.</p>
+  </header>
+
+  <section>
+    <h2>Think of a flight simulator</h2>
+    <p>A pilot can crash a simulator a hundred times and learn something every time, because somebody first flew the real plane and wrote down exactly how it handles. The simulator is that data, played back. Printed plastic is the same: the "profile" is a short list of numbers measured on your printer, with your filament and your settings, and the sim plays them back on any shape you draw.</p>
+    <p>Engineers call the whole ladder the <b>building block approach</b>, or the testing pyramid. Lots of cheap tests at the bottom set the numbers; a few real tests higher up check that the sim still agrees.</p>
+  </section>
+
+  <figure>
+    <svg viewBox="0 0 700 360" role="img" aria-label="A four-level testing pyramid. Bottom, coupons: the six bars on Zach's desk and the screw plate. Second, elements: the insert plate and the peg test. Third, components: each box dropped and kicked on the bench. Top, system: the robot driving. Arrows show numbers going up into the sim and checks coming back down.">
+      <g font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-size="14">
+        <polygon points="350,20 430,100 270,100" fill="var(--system)" opacity=".9"/>
+        <polygon points="270,100 430,100 500,170 200,170" fill="var(--component)" opacity=".9"/>
+        <polygon points="200,170 500,170 570,240 130,240" fill="var(--element)" opacity=".9"/>
+        <polygon points="130,240 570,240 640,310 60,310" fill="var(--coupon)" opacity=".9"/>
+        <g fill="#fff" font-weight="700" text-anchor="middle">
+          <text x="350" y="78">System</text><text x="350" y="142">Component</text><text x="350" y="212">Element</text><text x="350" y="282">Coupon</text>
+        </g>
+        <g fill="currentColor" style="color:var(--ink)" font-size="12.5">
+          <text x="440" y="62">the robot driving</text>
+          <text x="512" y="132">each box dropped and kicked</text>
+          <text x="582" y="202">insert plate, peg test</text>
+          <text x="652" y="272" text-anchor="end" dy="52">six bars on your desk, screw plate</text>
+        </g>
+        <g stroke="currentColor" style="color:var(--soft)" stroke-width="1.4" fill="none">
+          <path d="M40,300 C20,220 20,120 250,60" marker-end="url(#ar)"/>
+          <path d="M660,60 C690,140 690,230 600,300" marker-end="url(#ar)"/>
+        </g>
+        <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+        <g fill="currentColor" style="color:var(--soft)" font-size="12">
+          <text x="8" y="190" transform="rotate(-72 8 190)">numbers go up into the sim</text>
+          <text x="694" y="120" transform="rotate(72 694 120)">checks come back down</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Coupons are the cheap pieces that set the profile; every level above checks the sim against something real. We have pieces at every level already. The bottom one is the gap: the six bars printed on 11-21 were never broken.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Do ready-made profiles exist?</h2>
+    <p>Not for your printer. Everyone who does this well measures their own, because the numbers move with the nozzle temperature, the cooling, the layer height and the filament. What exists is the recipe, and a few tools that run it:</p>
+    <div class="tw"><table>
+      <tr><th>Who</th><th>What they do</th><th>For us</th></tr>
+      <tr><td>Markforged (Eiger Simulation)</td><td>Prints dog-bone coupons at different angles and orientations for each material, tests them, and feeds the results to its FEA, so its users get a profile per material.</td><td>The same recipe, on their printers and filaments only.</td></tr>
+      <tr><td>Digimat-AM (Hexagon)</td><td>Simulates the print itself from the toolpaths, then hands the part, with its walls, infill and direction mapped, to Abaqus or Ansys.</td><td>Commercial; the most complete version of the idea.</td></tr>
+      <tr><td>pla-fea-autoresearch (open source)</td><td>CalculiX, calibrated against measured tensile and bending curves, comparing a same-everywhere model with direction-aware ones.</td><td>A free template. Its own author says the breaking numbers are assumed, not measured.</td></tr>
+      <tr><td>Research papers</td><td>Treat printed PLA as stronger along the printed lines than across the layers ("transversely isotropic"), with a crack rule (Tsai-Hill) that uses both strengths. Reported: up to 60 % weaker across the layers.</td><td>The model we'd adopt. Two numbers set it.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Where our sim stands</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>Our sim today</th><th>A calibrated profile</th></tr>
+      <tr><td>Walls and infill</td><td>Yes: solid walls, the inside at a fraction of PLA's stiffness. Rerunning now with your real slicer settings (2 walls, 10 % infill).</td><td>The same, from the slice.</td></tr>
+      <tr><td>Layer direction</td><td>No. One strength in every direction.</td><td>Weaker across the layers. We always know which way a part prints, so this costs nothing to add.</td></tr>
+      <tr><td>Breaking strength</td><td class="num">25 MPa, a guess</td><td>Two measured numbers: along the lines, and across the layers.</td></tr>
+      <tr><td>Checked against reality</td><td>Not yet: no box has been broken where the sim said.</td><td>Each level of the pyramid.</td></tr>
+    </table></div>
+  </section>
+
+  <div class="test">
+    <b>The test that turns ours into a profile</b>
+    <p>Break the six bars you printed on 11-21 (three lying, three standing): clamp the block bed side down, hang the luggage scale in the groove 30 mm out, pull until it snaps, write down the peak. About ten minutes. The lying ones give the strength along the lines, the standing ones across the layers. Those two numbers replace the 25 MPa guess and switch on the direction-aware crack rule. Then the next box you drop and kick checks the profile one level up.</p>
+  </div>
+
+  <p class="src">Sources: <a href="https://www.digitalengineering247.com/article/multimaterial-printing-gaining-ground/Additive-Manufacturing">Digital Engineering 24/7 on Markforged's coupon testing</a> · <a href="https://markforged.com/simulation">Markforged Simulation</a> · <a href="https://www.researchgate.net/publication/324797751_Digimat_Holistic_Simulation_Solution_for_Additive_Manufacturing">Digimat for additive manufacturing</a> · <a href="https://github.com/DJLougen/pla-fea-autoresearch">pla-fea-autoresearch (CalculiX)</a> · <a href="https://www.researchgate.net/publication/378922354_Orthotropic_mechanical_properties_of_PLA_materials_fabricated_by_fused_deposition_modelling">Orthotropic properties of FDM PLA</a> · <a href="https://d-nb.info/1371395985/34">Intra-layer failure, quadratic criterion</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7284503">Print temperature and interlayer strength</a> · <a href="https://www.bristol.ac.uk/research/groups/ndt/projects/certest_certification_for_design_reshaping_the/">The testing pyramid (Bristol)</a> · <a href="https://www.compositesworld.com:443/articles/composites-testing-as-part-of-a-building-block-approach-part-2-upper-building-block-levels">Building block approach (CompositesWorld)</a></p>
+</div>

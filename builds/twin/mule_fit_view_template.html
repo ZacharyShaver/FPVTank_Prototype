@@ -1,0 +1,257 @@
+<title>Mule Fit</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* The brain box planner's workbench, with the mule's drive in it: a switch between B (motors inside) and C (pods outside), the drive sim's readings under it. */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --bad: #c8372b; --good: #2f7d4f; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --bad: #e5584b; --good: #5cc28a; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --bad: #e5584b; --good: #5cc28a; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 16px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); } h2 { font-size: 1.15rem; }
+p { margin: 0; } .soft { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; height: min(64vh, 600px); background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; position: relative; }
+#hint { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: .72rem; color: var(--soft); pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+button.on { border-color: var(--ink); background: var(--stage); } button.primary { border-color: var(--warm); color: var(--warm); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 2px solid var(--warm); outline-offset: 1px; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; } @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.stat b { display: block; font-family: var(--mono); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .78rem; color: var(--soft); }
+.bad { color: var(--bad); } .good { color: var(--good); }
+ul.units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+ul.units li { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+ul.units li.sel { background: var(--stage); }
+ul.units li .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+ul.units li .dim { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--soft); white-space: nowrap; }
+ul.units li.over .dim { color: var(--bad); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+td.num { font-family: var(--mono); } td .w { display: block; font-size: .75rem; color: var(--soft); }
+td.win { color: var(--good); font-weight: 600; }
+.fine { font-size: .82rem; color: var(--soft); }
+.guess { display: grid; grid-template-columns: minmax(110px, .7fr) 1fr 1.6fr; gap: 6px 12px; font-size: .88rem; }
+.guess b { font-family: var(--mono); font-weight: 600; font-size: .82rem; }
+@media (max-width: 640px) { .guess { grid-template-columns: 1fr; } .guess span:nth-child(3n) { margin-bottom: 8px; } }
+[hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <div class="kicker">Scorpion · mule · fit, then drive · 2026-11-27</div>
+    <h1>Mule fit: motors inside or outside</h1>
+    <p class="soft">Every box as drawn today, packed onto the mule's 250 × 139.5 floor, with the four JGB37 motors and the 65 mm wheels in place. <b>B</b> puts each motor on its L bracket on the floor, inside the box. <b>C</b> puts it in a printed pod outside the side wall, the way every sim body carried its motors. Each layout was then built as a sim robot and read on the gauges. The motor, bracket and wheel are the listing's sizes until they arrive tomorrow: every guessed number is at the bottom.</p>
+  </header>
+
+  <div class="bar" role="group" aria-label="Motor layout">
+    <button id="optB" data-opt="B">B: motors inside</button>
+    <button id="optC" data-opt="C">C: pods outside</button>
+    <span class="soft" style="font-size:.85rem" id="optnote"></span>
+  </div>
+
+  <div id="stage"><div id="hint">drag a box to move it · drag empty floor to turn the view · pinch or scroll to zoom</div></div>
+
+  <div class="bar" id="tools">
+    <button id="rot" disabled>Turn selected ⟳</button>
+    <button id="tops" class="on">Tops</button>
+    <button id="parts" class="on">Parts</button>
+    <button id="drv" class="on">Motors and wheels</button>
+    <span class="soft" style="font-size:.85rem">Start from:</span>
+    <button data-preset="balanced" class="primary">Balanced</button>
+    <button data-preset="packed">Packed</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>This layout</h2>
+      <div class="stats" id="stats"></div>
+      <p class="fine" id="shelfnote"></p>
+      <p class="fine">Red: a box overlaps another, sits past the floor's edge, or sits in a motor's space. The orange ball is the balance point of the boxes, motors, brackets or pods, floor and wheels; the teal cross is the middle between the axles. Heights are over the ground.</p>
+    </section>
+    <section class="card">
+      <h2>Boxes</h2>
+      <ul class="units" id="units"></ul>
+      <p class="fine">Tap a box to select it; untick to leave it out. Drop a box on another's top to stack it, when its screw spots land on that top's free holes.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>On the gauges</h2>
+    <div id="drive"></div>
+  </section>
+
+  <section class="card">
+    <h2>Guessed numbers</h2>
+    <div class="guess" id="guesses"></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// the guesses and the drive table don't need 3D
+const G=document.getElementById('guesses');(window.META&&META.guesses||[]).forEach(g=>{G.insertAdjacentHTML('beforeend','<span>'+esc(g[0])+'</span><b>'+esc(g[1])+'</b><span class="soft">'+esc(g[2])+'</span>')});
+function driveTable(){
+  const D=META.drive,el=document.getElementById('drive');
+  if(!D||!D.designs||!Object.keys(D.designs).length){el.innerHTML='<p class="soft">The drive sim is still running. This page is republished when it finishes.</p>';return}
+  const rows=[['up','Upright after a fall','share of 200 falls',1,v=>v.toFixed(2)],['climb','Step up','mm',1,v=>v.toFixed(0)],['turn','Room to turn around','mm across, lower is better',-1,v=>v.toFixed(0)],
+    ['h_up','Hill, driving up','degrees',1,v=>v.toFixed(0)],['h_down','Hill, driving down','degrees',1,v=>v.toFixed(0)],['crest','Over a ridge','degrees',1,v=>v.toFixed(0)],
+    ['push','Push','kg',1,v=>v.toFixed(1)],['tow','Tow','kg',1,v=>v.toFixed(1)]];
+  const names=['B','C','C low'].filter(n=>D.designs[n]);
+  let h=(META.reading||[]).map(r=>'<p><b>'+esc(r[0])+':</b> '+esc(r[1])+'</p>').join('')+'<div class="tablewrap"><table><thead><tr><th>Gauge</th>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody>';
+  const val=(r,g)=>r&&r[g];
+  rows.forEach(([g,lab,unit,sg,f])=>{
+    const w=names.map(n=>{const d=D.designs[n];return d.worst?d.worst[g]:(d.drawn?d.drawn[g]:null)});
+    const ok=w.filter(v=>v!=null);const best=ok.length?(sg>0?Math.max(...ok):Math.min(...ok)):null;
+    h+='<tr><td>'+esc(lab)+'<span class="fine" style="display:block">'+esc(unit)+'</span></td>'+names.map((n,i)=>{const d=D.designs[n];const dr=val(d.drawn,g);
+      const txt=v=>v==null?(g==='turn'?'can\'t spin':'-'):f(v);const win=w[i]!=null&&best!=null&&w[i]===best&&ok.length>1&&new Set(ok).size>1;
+      return '<td class="num'+(win?' win':'')+'">'+txt(w[i])+'<span class="w">as drawn '+txt(dr)+'</span></td>'}).join('')+'</tr>'});
+  h+='</tbody></table></div>';
+  h+='<p class="fine">The big number is the worst of three slightly wrong builds (balance 5 mm off front or back and 2 across, 5 % heavier, motors 15 % weaker, tyres 1.5 mm smaller), as the noisy-copies run reads every finalist; "as drawn" is the robot as modelled. The same robot on other seeds moves the upright share by about 0.03-0.07 and the step by a few mm: smaller differences than that are noise. C low is C with its floor at the height of B, to tell the width from the belly. The plain box the sim read before, on 110 mm wheels, for scale: upright 0.64, step 31, crest 15, push 2.</p>';
+  const dims=D.dims||{};h+='<p class="fine">'+names.map(n=>{const d=dims[n];return d?'<b>'+esc(n)+'</b>: '+d.mass.toFixed(0)+' g, '+d.length.toFixed(0)+' long, '+d.width.toFixed(0)+' across, '+d.height.toFixed(0)+' tall, belly '+d.belly.toFixed(1)+', balance '+d.com[2].toFixed(0)+' up':''}).join(' · ')+'</p>';
+  if(D.controls&&D.controls.length)h+='<p class="fine">Controls: '+D.controls.map(c=>'<span class="'+(c.ok?'good':'bad')+'">'+(c.ok?'pass':'FAIL')+'</span> '+esc(c.claim)).join('; ')+'.</p>';
+  el.innerHTML=h}
+if(window.META)driveTable();
+if(!window.UNITS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const U=UNITS, M=META, P=M.pitch, LX=M.lattice[0], LY=M.lattice[1], FL=M.floor, CAP=M.cap;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(120,-200,300);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const geoOf=p=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();return g};
+// the floor, its outline and holes
+const plate=new THREE.Mesh(new THREE.BoxGeometry(CAP[0],CAP[1],FL),new THREE.MeshStandardMaterial({color:0x9aa7b4,roughness:1,transparent:true,opacity:.7}));plate.position.set(CAP[0]/2,0,FL/2);S.add(plate);
+S.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[0,-CAP[1]/2],[CAP[0],-CAP[1]/2],[CAP[0],CAP[1]/2],[0,CAP[1]/2]].map(p=>new THREE.Vector3(p[0],p[1],FL+0.05))),new THREE.LineBasicMaterial({color:0x17232e})));
+const dots=[];for(let x=LX;x<=CAP[0];x+=P)for(let y=LY-Math.floor((CAP[1]/2+LY)/P)*P;y<=CAP[1]/2;y+=P)if(y>=-CAP[1]/2)dots.push(x,y,FL+0.06);
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dots,3));S.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0x334455,size:2.2,sizeAttenuation:true})));
+const big=new THREE.Mesh(new THREE.PlaneGeometry(2000,1200),new THREE.MeshBasicMaterial({visible:false}));big.position.set(CAP[0]/2,0,FL);S.add(big);
+// the ground, under each option's floor
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(520,460),new THREE.MeshStandardMaterial({color:0xb8c2ca,roughness:1,transparent:true,opacity:.45,side:THREE.DoubleSide}));ground.position.set(CAP[0]/2,0,0);S.add(ground);
+const gridH=new THREE.GridHelper(500,20,0x8896a2,0xa6b2bc);gridH.rotation.x=Math.PI/2;gridH.position.set(CAP[0]/2,0,0);S.add(gridH);
+// each option's motors, wheels, brackets or pods, keep-out boxes and shelf
+const OPT={};
+Object.entries(M.opts).forEach(([k,o])=>{const g=new THREE.Group();o.fixed.forEach(p=>g.add(new THREE.Mesh(geoOf(p),new THREE.MeshStandardMaterial({color:p.color,roughness:.55,metalness:p.name.startsWith('Brackets')||p.name.startsWith('Shafts')?.5:.05}))));
+  (o.shelves||[]).forEach(s=>{const b=s.box;const sh=new THREE.Mesh(new THREE.BoxGeometry(b[1]-b[0],CAP[1],2.6),new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.5}));sh.position.set((b[0]+b[1])/2,0,s.shelf_z+1.3);g.add(sh);
+    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(b[1]-b[0],CAP[1],2.6)),new THREE.LineBasicMaterial({color:0xc8372b}));ed.position.copy(sh.position);g.add(ed)});
+  g.visible=false;S.add(g);OPT[k]={o,g}});
+let cur=null;
+// boxes
+const geos=U.map(u=>u.parts.map(geoOf));
+const inst=[];
+U.forEach((u,ui)=>{for(let i=0;i<u.count;i++){const g=new THREE.Group();const meshes=u.parts.map((p,pi)=>{const m=new THREE.Mesh(geos[ui][pi],new THREE.MeshStandardMaterial({color:p.color,roughness:.6,metalness:.05}));m.userData={role:p.role,inst:inst.length};g.add(m);return m});
+  S.add(g);inst.push({u,ui,i,id:u.key+'-'+i,g,meshes,x:0,y:0,r:0,z:0,sup:null,on:true})}});
+const massOf=t=>t.u.mass.print+t.u.mass.part;
+let showTops=true,showParts=true,showDrive=true,sel=null;
+const rotFp=(f,r)=>{let[x0,x1,y0,y1]=f;for(let k=0;k<((r%4)+4)%4;k++){[x0,x1,y0,y1]=[-y1,-y0,x0,x1]}return[x0,x1,y0,y1]};
+const rotPt=(p,r)=>{let[x,y]=p;for(let k=0;k<((r%4)+4)%4;k++){[x,y]=[-y,x]}return[x,y]};
+function snap(t){const s=rotPt(t.u.sites[0],t.r);t.x=LX+P*Math.round((t.x+s[0]-LX)/P)-s[0];t.y=LY+P*Math.round((t.y+s[1]-LY)/P)-s[1];place(t)}
+function place(t){t.g.position.set(t.x,t.y,t.z);t.g.rotation.z=t.r*Math.PI/2;t.g.visible=t.on}
+const sitesW=t=>t.u.sites.map(s=>{const q=rotPt(s,t.r);return[t.x+q[0],t.y+q[1]]});
+const riders=t=>inst.filter(o=>o.on&&o.sup===t);
+function freeHoles(s,except){const used=[];riders(s).forEach(o=>{if(o!==except)used.push(...sitesW(o))});
+  return s.u.holes.map(h=>{const q=rotPt(h,s.r);return[s.x+q[0],s.y+q[1]]}).filter(h=>!used.some(q=>Math.abs(q[0]-h[0])<.5&&Math.abs(q[1]-h[1])<.5))}
+const above=(a,t)=>{for(let s=a;s;s=s.sup)if(s===t)return true;return false};
+function settle(t){let best=null;const W=sitesW(t);
+  inst.forEach(s=>{if(!s.on||s===t||!s.u.holes.length||above(s,t))return;const F=freeHoles(s,t);
+    if(W.every(w=>F.some(f=>Math.abs(f[0]-w[0])<.5&&Math.abs(f[1]-w[1])<.5))&&(!best||s.z+s.u.top_z>best.z+best.u.top_z))best=s});
+  t.sup=best;t.z=best?best.z+best.u.top_z-FL:0;place(t);riders(t).forEach(settle)}
+const ball=new THREE.Mesh(new THREE.SphereGeometry(5,24,16),new THREE.MeshBasicMaterial({color:0xff5a1f,depthTest:false,transparent:true,opacity:.95}));ball.renderOrder=10;S.add(ball);
+const CX=(M.axles[0]+M.axles[1])/2, CY=0;
+const ring=new THREE.Mesh(new THREE.RingGeometry(6,8,40),new THREE.MeshBasicMaterial({color:0x2b7a8c,depthTest:false,transparent:true,side:THREE.DoubleSide}));ring.position.set(CX,CY,FL+0.2);ring.renderOrder=9;S.add(ring);
+const pole=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xff5a1f,depthTest:false,transparent:true}));pole.renderOrder=10;S.add(pole);
+function foot(t){const f=rotFp(t.u.foot,t.r);return[t.x+f[0],t.x+f[1],t.y+f[2],t.y+f[3],t.z+FL,t.z+t.u.h]}
+const hit3=(A,B)=>A[0]<B[1]-0.01&&B[0]<A[1]-0.01&&A[2]<B[3]-0.01&&B[2]<A[3]-0.01&&A[4]<B[5]-0.01&&B[4]<A[5]-0.01;
+function evaluate(){
+  const o=OPT[cur].o,belly=o.belly,on=inst.filter(t=>t.on),bad=new Set();
+  for(let a=0;a<on.length;a++){const A=foot(on[a]);if(A[0]<-0.01||A[1]>CAP[0]+0.01||A[2]<-CAP[1]/2-0.01||A[3]>CAP[1]/2+0.01)bad.add(on[a]);
+    if(o.keep.some(k=>hit3(A,k)))bad.add(on[a]);
+    for(let b=a+1;b<on.length;b++){const B=foot(on[b]);const resting=on[a].sup===on[b]||on[b].sup===on[a];if(!resting&&hit3(A,B)){bad.add(on[a]);bad.add(on[b])}}}
+  inst.forEach(t=>t.meshes.forEach(m=>{const isBox=m.userData.role==='box';m.material.emissive.setHex(bad.has(t)&&isBox?0x7a0f08:(t===sel&&isBox?0x3a2a00:0));
+    m.visible=t.on&&(m.userData.role==='box'||(m.userData.role==='top'?showTops:showParts))}));
+  OPT[cur].g.children.forEach(c=>c.visible=showDrive);
+  let mass=0,cm=[0,0,0];
+  on.forEach(t=>{const f=foot(t);const m=massOf(t);mass+=m;cm[0]+=m*(f[0]+f[1])/2;cm[1]+=m*(f[2]+f[3])/2;cm[2]+=m*(t.z+t.u.h*0.4)});
+  const ex=o.extra;if(ex){mass+=ex.mass;cm[0]+=ex.mass*ex.x;cm[1]+=ex.mass*ex.y;cm[2]+=ex.mass*ex.z}
+  const H=on.reduce((h,t)=>Math.max(h,t.z+t.u.h),0),stacked=on.filter(t=>t.sup).length,shelved=on.filter(t=>t.shelf);
+  if(mass>0){cm=cm.map(v=>v/mass);ball.position.set(cm[0],cm[1],cm[2]);pole.geometry.setFromPoints([new THREE.Vector3(cm[0],cm[1],FL+0.2),new THREE.Vector3(cm[0],cm[1],cm[2])])}
+  const dX=cm[0]-CX,dY=cm[1]-CY,dR=Math.hypot(dX,dY),near=dR<5?'good':(dR<15?'':'bad');
+  const fits=bad.size===0&&on.length===inst.length&&!shelved.length;
+  const st=[['Every box fits',fits?'<b class="good">yes</b>':'<b class="bad">no: '+[bad.size?bad.size+' red':'',on.length<inst.length?(inst.length-on.length)+' left out':'',shelved.length?shelved.map(t=>t.u.name).join(', ')+' needs a shelf':''].filter(Boolean).join(', ')+'</b>','on the floor or stacked'],
+    ['Across the tyres',o.tyres.toFixed(0)+' mm','track '+o.track.toFixed(0)+', wheelbase '+(M.axles[1]-M.axles[0]).toFixed(0)],
+    ['Belly',belly.toFixed(1)+' mm',cur==='C'?'the floor; the pods\' bottoms 17.5':'the floor\'s underside over the ground'],
+    ['Tallest box',(H+belly).toFixed(0)+' mm',stacked+' stacked; over the ground'],
+    ['Weight',mass.toFixed(0)+' g','boxes, floor, motors, '+(cur==='B'?'brackets':'pods')+', wheels: rough'],
+    ['Balance',mass?'<b class="'+near+'">'+dR.toFixed(1)+' mm</b>':'-','off the middle between the axles; '+(cm[2]+belly).toFixed(0)+' up']];
+  document.getElementById('stats').innerHTML=st.map(s=>'<div class="stat"><span>'+s[0]+'</span>'+s[1]+'<span>'+s[2]+'</span></div>').join('');
+  const ul=document.getElementById('units');ul.innerHTML='';
+  inst.forEach(t=>{const li=document.createElement('li');if(t===sel)li.classList.add('sel');if(bad.has(t))li.classList.add('over');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.on;cb.setAttribute('aria-label','include '+t.u.name);cb.onclick=e=>{e.stopPropagation();t.on=cb.checked;place(t);riders(t).forEach(settle);if(t.on)settle(t);evaluate()};
+    const sw=document.createElement('span');sw.className='sw';sw.style.background='#'+t.u.parts[1%t.u.parts.length].color.toString(16).padStart(6,'0');
+    const nm=document.createElement('span');nm.textContent=t.u.name+(t.u.count>1?' '+(t.i+1):'')+(t.sup?' (on '+t.sup.u.name+(t.sup.u.count>1?' '+(t.sup.i+1):'')+')':'');nm.title=t.u.note;
+    const d=document.createElement('span');d.className='dim';const f=rotFp(t.u.foot,t.r);d.textContent=(f[1]-f[0]).toFixed(0)+'×'+(f[3]-f[2]).toFixed(0)+'×'+t.u.h.toFixed(0);
+    li.append(cb,sw,nm,d);li.onclick=()=>{select(t)};ul.appendChild(li)});
+}
+function select(t){sel=t;document.getElementById('rot').disabled=!t;evaluate()}
+function applyLayout(list){
+  let spare=0;inst.forEach(t=>{const p=(list||[]).find(q=>q.key===t.u.key&&q.i===t.i);
+    const sh=(OPT[cur].o.shelves||[]).find(s=>s.key===t.u.key);t.shelf=false;t.sup=null;t.z=0;
+    if(p&&p.x!=null){t.x=p.x;t.y=p.y;t.r=p.r||0;t.on=true}
+    else if(sh){t.on=true;t.r=1;const f=rotFp(t.u.foot,1);t.x=sh.box[0]-f[0];t.y=sh.box[2]-f[2];t.z=sh.box[4]-FL;t.shelf=true}
+    else{t.on=true;t.r=0;t.x=CAP[0]+40-t.u.foot[0]+spare;t.y=CAP[1]/2+60;spare+=t.u.foot[1]-t.u.foot[0]+10;snap(t)}place(t)});
+  for(let pass=0;pass<3;pass++)inst.forEach(t=>{if(t.on&&!t.shelf)settle(t)});evaluate()}
+function setOpt(k){cur=k;Object.entries(OPT).forEach(([q,v])=>v.g.visible=q===k);const o=OPT[k].o;
+  ground.position.z=gridH.position.z=-o.belly;
+  document.querySelectorAll('[data-opt]').forEach(b=>b.classList.toggle('on',b.dataset.opt===k));
+  document.getElementById('optnote').textContent=o.name;
+  document.getElementById('shelfnote').textContent=(o.left&&o.left.length)?('The '+o.left.map(k=>(U.find(u=>u.key===k)||{}).name||k).join(', ')+' has no place in '+k+': the motors take both ends of the floor, and no top takes its screws. Here and in the drive sim it rides on a shelf over one end (outlined in red; not drawn as a part), '+o.shelves.map(s=>(s.shelf_z+o.belly).toFixed(0)).join(', ')+' mm over the ground.'):'';
+  applyLayout(o.presets.balanced||o.presets.packed)}
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(CAP[0]/2,0,10);C.position.set(CAP[0]/2-170,-540,380);
+ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.rotateSpeed=.6;ctl.zoomSpeed=.8;ctl.screenSpacePanning=true;ctl.update();
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
+function hit(e){const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,C)}
+R.domElement.addEventListener('pointerdown',e=>{hit(e);const ms=[];inst.forEach(t=>{if(t.on)t.meshes.forEach(m=>{if(m.visible)ms.push(m)})});
+  const h=ray.intersectObjects(ms,false)[0];if(!h)return;const t=inst[h.object.userData.inst];const p=ray.intersectObject(big)[0];if(!p)return;
+  const ride=[];(function add(s){riders(s).forEach(o=>{ride.push({o,dx:o.x-t.x,dy:o.y-t.y});add(o)})})(t);
+  t.shelf=false;drag={t,ride,dx:t.x-p.point.x,dy:t.y-p.point.y};ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId);select(t)},true);
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;hit(e);const p=ray.intersectObject(big)[0];if(!p)return;drag.t.x=p.point.x+drag.dx;drag.t.y=p.point.y+drag.dy;
+  drag.ride.forEach(q=>{q.o.x=drag.t.x+q.dx;q.o.y=drag.t.y+q.dy});place(drag.t);drag.ride.forEach(q=>place(q.o))});
+const end=()=>{if(!drag)return;snap(drag.t);drag.ride.forEach(q=>{q.o.x=drag.t.x+q.dx;q.o.y=drag.t.y+q.dy});settle(drag.t);drag=null;ctl.enabled=true;evaluate()};
+R.domElement.addEventListener('pointerup',end);R.domElement.addEventListener('pointercancel',end);
+document.getElementById('rot').onclick=()=>{if(!sel)return;riders(sel).forEach(o=>{o.sup=null});sel.r=(sel.r+1)%4;snap(sel);settle(sel);inst.forEach(t=>{if(t.on&&!t.sup&&t.z>0)settle(t)});evaluate()};
+const tog=(id,f)=>{const b=document.getElementById(id);b.onclick=()=>{const v=f();b.classList.toggle('on',v);evaluate()}};
+tog('tops',()=>showTops=!showTops);tog('parts',()=>showParts=!showParts);tog('drv',()=>showDrive=!showDrive);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>applyLayout(OPT[cur].o.presets[b.dataset.preset]));
+document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>setOpt(b.dataset.opt));
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+setOpt('B');
+})();
+</script>

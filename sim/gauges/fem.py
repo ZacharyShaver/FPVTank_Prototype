@@ -57,7 +57,10 @@ class Mesh:
     """solid voxels (a bool grid, edge h mm, the first voxel's centre at origin) with each one's stiffness share"""
     def __init__(self, solid, share, h, origin, device=None):
         import torch
-        self.torch = torch; self.dev = device or ('cuda' if torch.cuda.is_available() else 'cpu')
+        # FPVTANK_FEM_DEVICE=cpu keeps the solve off the GPU: on 2026-11-20 a long float64 solve on the RTX 5070 hit a GPU fault
+        # (FECS UCODE fatal error), the driver reset it ~90 times, and Windows crashed (bugcheck 0x133)
+        import os
+        self.torch = torch; self.dev = device or os.environ.get('FPVTANK_FEM_DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
         self.h = float(h); self.origin = np.asarray(origin, float); self.shape = solid.shape
         self.ijk = np.argwhere(solid); self.share = np.asarray(share, float)[solid]
         ny, nz = solid.shape[1] + 1, solid.shape[2] + 1
@@ -100,14 +103,23 @@ class Mesh:
         self.resid = float((r.norm(dim=0) / bn).max())
         return x.reshape(self.nn, 3, nc).cpu().numpy(), it
 
-    def solve_mg(self, F, fixed, tol=1e-5, maxit=400, omega=0.6, nu=2, coarse=6000):
+    def solve_mg(self, F, fixed, tol=1e-5, maxit=400, omega=0.6, nu=2, coarse=6000, x0=None, reuse=False):
         # omega: the damping, of 2 / the largest eigenvalue of D^-1 A (so 1.2 / lam)
         """solve() preconditioned by geometric multigrid (2026-10-29: Jacobi alone took 4,000 iterations on a robot):
         each coarser level's nodes every other node, trilinear prolongation, Galerkin operators, damped Jacobi smoothing,
-        the coarsest solved exactly (Cholesky)"""
+        the coarsest solved exactly (Cholesky).
+        x0: a starting guess (a contact pass's last answer). reuse: keep the previous call's multigrid as the preconditioner
+        though the held set changed a little (a contact pass); its output is masked to the free dofs, so it stays symmetric
+        on them and CG still converges to this call's exact answer, just in more steps if the sets differ a lot (2026-11-20:
+        the vent box's contact passes rebuilt it ~125 times a box)"""
         import scipy.sparse as sps
         torch = self.torch; free = np.ones(3 * self.nn); free[np.asarray(fixed, int)] = 0.0; Dm = sps.diags(free)
         A = (Dm @ self.Ks @ Dm + sps.diags(1.0 - free)).tocsr()
+        G = lambda M: torch.sparse_csr_tensor(torch.as_tensor(M.indptr.astype(np.int64)), torch.as_tensor(M.indices.astype(np.int64)),
+                                              torch.as_tensor(M.data), size=M.shape).to(self.dev)
+        if reuse and getattr(self, '_mg', None) is not None:
+            lev, Lc = self._mg; A0 = G(A)
+            return self._pcg(F, free, lev, Lc, A0, nu, tol, maxit, x0)
         ny, nz = self.shape[1] + 1, self.shape[2] + 1; n = self.node_lin; ijk = np.c_[n // (nz * ny), (n // nz) % ny, n % nz]
         G = lambda M: torch.sparse_csr_tensor(torch.as_tensor(M.indptr.astype(np.int64)), torch.as_tensor(M.indices.astype(np.int64)),
                                               torch.as_tensor(M.data), size=M.shape).to(self.dev)
@@ -125,6 +137,11 @@ class Mesh:
                 A = (A + sps.diags(dz.astype(float))).tocsr()                  # low winner's every landing NaN); its column of P is zero,
                                                                                 # so the 1 here never reaches the fine solve
         Lc = torch.linalg.cholesky(self.T(A.toarray()))
+        A0 = lev[0][0] if lev else G(A); self._mg = (lev, Lc)
+        return self._pcg(F, free, lev, Lc, A0, nu, tol, maxit, x0)
+
+    def _pcg(self, F, free, lev, Lc, A0, nu, tol, maxit, x0):
+        torch = self.torch
         def V(l, r):
             if l == len(lev):
                 return torch.cholesky_solve(r, Lc)
@@ -135,16 +152,51 @@ class Mesh:
             for _ in range(nu):
                 x = x + Di * (r - Al @ x)
             return x
-        A0 = lev[0][0] if lev else G(A); nc = F.shape[2]; fr = self.T(free)[:, None]
+        nc = F.shape[2]; fr = self.T(free)[:, None]
         b = self.T(F.reshape(3 * self.nn, nc)).clone() * fr; bn = b.norm(dim=0).clamp_min(1e-30)
-        x = torch.zeros_like(b); r = b.clone(); z = V(0, r); p = z.clone(); rz = (r * z).sum(0)
+        if x0 is None:
+            x = torch.zeros_like(b); r = b.clone()
+        else:
+            x = self.T(np.asarray(x0).reshape(3 * self.nn, nc)).clone() * fr; r = b - A0 @ x
+        z = V(0, r) * fr; p = z.clone(); rz = (r * z).sum(0); it = 0
         for it in range(maxit):
+            if (r.norm(dim=0) / bn).max() < tol:
+                break
             Ap = A0 @ p; a = rz / (p * Ap).sum(0).clamp_min(1e-300); x += a * p; r -= a * Ap
             if (r.norm(dim=0) / bn).max() < tol:
                 break
-            z = V(0, r); rz2 = (r * z).sum(0); p = z + (rz2 / rz) * p; rz = rz2
+            z = V(0, r) * fr; rz2 = (r * z).sum(0); p = z + (rz2 / rz) * p; rz = rz2
         self.resid = float((r.norm(dim=0) / bn).max()); self.levels = len(lev) + 1
         return x.reshape(self.nn, 3, nc).cpu().numpy(), it
+
+    def solve_amg(self, F, fixed, tol=1e-5, maxit=400, x0=None, reuse=False):
+        """solve() with pyamg's smoothed aggregation as the CG preconditioner, on the CPU (2026-11-20: the GPU multigrid
+        crashed the PC; Zach: "try pyamg"). The near-nullspace is the six rigid-body modes, zeroed on the held dofs.
+        reuse: keep the last call's hierarchy though the held set changed a little (contact passes); its output is masked
+        to the free dofs, so CG still converges to this call's exact answer."""
+        import scipy.sparse as sps, scipy.sparse.linalg as spl, pyamg
+        free = np.ones(3 * self.nn); free[np.asarray(fixed, int)] = 0.0; Dm = sps.diags(free)
+        A = (Dm @ self.Ks @ Dm + sps.diags(1.0 - free)).tocsr()
+        if not (reuse and getattr(self, '_amg', None) is not None):
+            X = self.X - self.X.mean(0); B = np.zeros((3 * self.nn, 6))
+            for c in range(3):
+                B[c::3, c] = 1.0
+            B[0::3, 3], B[1::3, 3] = -X[:, 1], X[:, 0]
+            B[1::3, 4], B[2::3, 4] = -X[:, 2], X[:, 1]
+            B[0::3, 5], B[2::3, 5] = X[:, 2], -X[:, 0]
+            B *= free[:, None]
+            self._amg = pyamg.smoothed_aggregation_solver(A, B=B, BH=B.copy(), symmetry='symmetric', strength='symmetric',
+                                                          max_coarse=3000)
+        Mp = self._amg.aspreconditioner(cycle='V')
+        M = spl.LinearOperator(A.shape, matvec=lambda r: Mp @ (r * free) * free, dtype=float)
+        nc = F.shape[2]; b = F.reshape(3 * self.nn, nc) * free[:, None]; out = np.zeros_like(b); its = []
+        for c in range(nc):
+            n = [0]
+            x0c = None if x0 is None else np.asarray(x0).reshape(3 * self.nn, nc)[:, c] * free
+            x, info = spl.cg(A, b[:, c], x0=x0c, rtol=tol, maxiter=maxit, M=M, callback=lambda xk: n.__setitem__(0, n[0] + 1))
+            out[:, c] = x; its.append(n[0])
+        self.resid = float(max(np.linalg.norm(A @ out[:, c] - b[:, c]) / max(np.linalg.norm(b[:, c]), 1e-30) for c in range(nc)))
+        return out.reshape(self.nn, 3, nc), max(its)
 
     def stress(self, u):
         """each voxel's von Mises (MPa) of its strain at PLA's full modulus, per load case: (ne, nc)"""

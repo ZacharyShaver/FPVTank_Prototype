@@ -144,6 +144,29 @@ each row; buying there brings "now" to about **$90-150**. The calls in it:
 - **IMU:** stays Adafruit. The cheap AliExpress "BNO085" listings were a GY-85 board or a BNO080.
 - **MDD3A:** not sold on AliExpress.
 
+**Arrived 2026-11-21** (Zach's photos of the AliExpress and Adafruit packages; "wheels didnt come yet"). Read off the bags:
+- **BNO085 IMU**, Adafruit 4754 (bag dated 2026-08-27).
+- **Mini560 regulator: the wrong one.** The bag reads "MINI560 12V", "1PCS"; Zach checked his order: "i picked the wrong one".
+  Not usable here: a step-down can't make 12 V from a 2S pack, and it would pass about the pack's voltage onto the Pi's 5 V
+  pins. Keep it off the robot. **Reordered 2026-11-21: Mini560 Pro, 5V option** (Zach). Its bench test stands: 5.0-5.25 V
+  with no load, then 7.0 V in at 3 A, before the Pi rides on it.
+- **M3 heat-set inserts**, label "M3*4*5" (M3, 4 long, 5 across, by the usual naming), 300 pcs, dated 2026-11-06.
+- **BX100 LiPo checker** with buzzer.
+- **2 mm bullet connectors**, 10 pairs.
+- **INA219** board (MCU-219), with A0/A1 address pads.
+- **Latching stop button**, red mushroom, twist to release.
+- **MTS-102 mini toggles**, a bag of about ten.
+- **Screw boxes** (button head, black, 10.9; from his order screenshots):
+  - M3, 392 pcs: M3 x 4, 6, 8, 10, 12 (30 each), M3 x 16, 18, 20 (15 each), 195 M3 nuts. The kit he was looking at on 11-14.
+  - M2, 482 pcs: M2 x 4, 5, 6, 8, 10, 12, 16, 20 (30 each), 240 M2 nuts.
+  - More screws ordered 2026-11-21 (what: not asked).
+- A coil of thin black wire: **soft silicone wire** (AliExpress "Super Soft Silicone Wire", 30-8 AWG listing; his screenshot
+  2026-11-21). One size only, black only: **30 AWG** (Zach, 2026-11-21). Signal wire only, never power. **18 AWG, 25 ft
+  (~7.6 m), ordered 2026-11-21** (Zach). It covers both runs: the motors, and the Pi feed (spliced to a short Dupont tail
+  or a USB-C pigtail at the Pi; 18 AWG won't crimp into a Dupont pin). The 20 AWG row is dropped. The 18 AWG motor wire and the 20 AWG Pi feed both want red and black.
+- **Not in the photos:** the four 330 motors (and their brackets and wheels), the 18 and 20 AWG wire, the T-plug Y-harness, the
+  straps.
+
 **Totals, roughly (2026-11-08):**
 - **Buying now, $180-270:** the four more motors, the 18 AWG wire and bullets, the IMU, M3 inserts if needed,
   the regulator, the alarm, the INA219, the Y-harness, the 20 AWG wire and the stop button. The EN switch isn't priced.

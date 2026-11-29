@@ -35,3 +35,34 @@ fingers. No check reads it.
 | 15 | ESP32 box: Pulling the cable out | the board stays seated: the USB-end stops hold it | 75 % | 5.75 of stop on the board edge each side of the window (the load: a cable pull) |
 | 16 | ESP32 box: Floor down, no supports | prints clean, the floor slot clean-edged | 85 % | overhangs.py: none |
 | 17 | ESP32 box: The box on the floor piece | the two floor screws hold it as before | 85 % | unchanged |
+
+## Bench, 2026-11-27 evening: the ESP32 box (#12-17)
+
+His answers, before the tips print. They move into the Scored table with the top's and the case base's rows (a Scored heading now
+would mark this file scored and block the tips, which print from it).
+
+- #12 pass. "yes it does theres a good amount of space"
+- #13 pass. "the cable i used is actually very bulky and fit so its good": the cable in #12 was already a bulky one
+- #14 pass, better than the end-stop box. "still slight amount of slide back and forth, its better but the rubber top holds it in place
+  well enough to prevent that": the TPU clip in the top takes the end-to-end hold
+- #15 pass, with a shift. "moves the direction you are pulling very slightly": the board stays in, inside the stops' 0.25 a side of play
+- #16 pass. "yes"
+- #17 pass. "yes"
+
+## Scored 2026-11-29
+
+| # | Result |
+|---|---|
+| 1 | pass. "yes they do" |
+| 2 | pass, 3 of 4. "3/4 do one is slightly to small and fall out": three tips hold; the fourth's prong is slightly small (one tiny TPU part's print noise; they printed stringy, his photo `process/measure-sheets/2026-11-29-pi-hold-tips-side.jpg`) |
+| 3 | pass, 3 of 4: the same tip falls out of its finger |
+| 4 | pass. "yes to both": the blades meet the screws at the end; the top seats flat and screws down without force |
+| 5 | pass. "yes, also dumb question, of course if its larger than the pi hats hole": whatever clears the HAT's own notch clears the top |
+| 6 | pass. "not as far as i can tell": the stack no longer moves up and down with the top on (L37 fixed) |
+| 7 | pass, narrowly (2026-11-29, run from here over ssh at his ask): 10 minutes of all four cores busy, never throttled (0x0), the clock held at 3000 MHz (his overclock; stock is 2400). The chip peaked at 78.5 C, 1.5 under where it starts slowing (80), and was still creeping up; the fan reached its top, about 9200 rpm, at 4 minutes. The Hailo card was idle; the top was on (Zach). Data and chart: process/measure-sheets/2026-11-29-pi-heat.* |
+| 8-11 | pass, by his word: "PCA box printed clean thats good to go" (2026-11-29) |
+| 12-17 | pass: his answers in the bench notes above (2026-11-27 evening) |
+
+Zach 2026-11-29, before the test: the fingers keep their offsets ("Keep the offsets"), after asking why they sit 2.5-3.0 off the screws.
+
+The loose tip (#2, #3): Zach hot-glued the tips into their fingers, "they stay a lot better ... tighter parts would have caused issues getting it in if we overcorrected glues simpler". He leaves the Pi box as it is: "its working well". The 11.7 camera slot is parked. Open: will the Pi's heat soften the glue (#7, the heat test)?

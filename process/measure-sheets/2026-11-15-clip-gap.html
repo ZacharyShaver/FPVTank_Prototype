@@ -1,0 +1,42 @@
+<title>Clip Gap Sheet</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1f22;--mute:#6b6f76;--acc:#c2410c;--pack:#d9dde3;--tpu:#7aa6c2}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:19px;margin:0 0 4px} p{margin:4px 0 10px;max-width:62ch} .m{color:var(--mute)}
+svg{width:100%;max-width:760px;height:auto;display:block}
+table{border-collapse:collapse;margin-top:10px} td,th{padding:5px 10px;border-bottom:1px solid #ddd;text-align:left}
+</style>
+<h1>Pack box: why the top bows</h1>
+<p class="m">2026-11-15. A section at mid-length, with the pack in and the top off. Drawn numbers are in grey. Calliper A and B; C is optional.</p>
+<svg viewBox="0 0 760 330" role="img" aria-label="Section of the box wall, pack top, top plate and a TPU clip with lettered dimensions A, B and C">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+<!-- left: box wall + pack -->
+<rect x="40" y="70" width="24" height="240" fill="#2b2d31"/>
+<rect x="64" y="150" width="270" height="160" fill="#d9dde3" stroke="#1d1f22"/>
+<text x="200" y="240" text-anchor="middle" font-size="15">pack</text>
+<line x1="40" y1="70" x2="330" y2="70" stroke="#1d1f22" stroke-dasharray="4 4"/>
+<text x="120" y="62" font-size="13" fill="#1d1f22">rim of the box (the top sits here)</text>
+<line x1="300" y1="72" x2="300" y2="148" stroke="#c2410c" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="310" y="105" font-size="20" font-weight="700" fill="#c2410c">A</text>
+<text x="310" y="125" font-size="13" fill="#6b6f76">drawn 3.0</text>
+<text x="70" y="300" font-size="12" fill="#6b6f76">wall</text>
+<!-- right: clip, free, blades up -->
+<rect x="440" y="230" width="260" height="70" fill="#7aa6c2" stroke="#1d1f22"/>
+<path d="M520 230 L470 150 L494 150 L544 230 Z" fill="#7aa6c2" stroke="#1d1f22"/>
+<path d="M620 230 L670 150 L646 150 L596 230 Z" fill="#7aa6c2" stroke="#1d1f22"/>
+<text x="570" y="275" text-anchor="middle" font-size="14">TPU clip, solid body</text>
+<line x1="430" y1="150" x2="430" y2="300" stroke="#1d1f22" stroke-dasharray="3 3"/>
+<line x1="420" y1="152" x2="420" y2="298" stroke="#c2410c" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="378" y="220" font-size="20" font-weight="700" fill="#c2410c">B</text>
+<text x="352" y="240" font-size="13" fill="#6b6f76">drawn 3.75</text>
+<line x1="715" y1="232" x2="715" y2="298" stroke="#c2410c" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="724" y="262" font-size="20" font-weight="700" fill="#c2410c">C</text>
+<text x="745" y="320" font-size="13" fill="#6b6f76" text-anchor="end">drawn 2.25</text>
+<text x="470" y="140" font-size="12" fill="#6b6f76">blade tips (free)</text>
+<text x="440" y="320" font-size="12" fill="#6b6f76">measure without the prongs</text>
+</svg>
+<table><tr><th></th><th>What</th><th>Drawn</th></tr>
+<tr><td><b>A</b></td><td>Rim down to the pack's top, at mid-length, pack in (depth rod)</td><td>3.0</td></tr>
+<tr><td><b>B</b></td><td>A clip's height, free, blade tips to the body's underside</td><td>3.75</td></tr>
+<tr><td><b>C</b></td><td>Its solid body alone (the stop)</td><td>2.25</td></tr></table>
+<p class="m">If A is less than C, the solid body jams and the top bows. The blades alone push only about 4 N a clip, too little to bend the top.</p>

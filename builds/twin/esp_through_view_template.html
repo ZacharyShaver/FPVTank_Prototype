@@ -1,0 +1,167 @@
+<title>ESP32 Box</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the 3D model in its assembly, assembly order, the numbers, his four questions. Same look as "Bars and Threads". */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --tag: #e3eaee; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 36px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); } h2 { font-size: 1.35rem; }
+p { margin: 0; }
+.lede { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; }
+#tog { display: flex; flex-wrap: wrap; gap: 8px; }
+#tog button { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+#tog button.on { border-color: var(--ink); }
+#tog button:focus-visible { outline: 2px solid var(--warm); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--display); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+dl { margin: 0; display: grid; grid-template-columns: 12rem 1fr; gap: 6px 14px; }
+dt { font-family: var(--display); font-weight: 700; } dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.fine { font-size: .85rem; color: var(--soft); }
+.ask { border-color: var(--warm); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <div class="kicker">Scorpion · brain box · ESP32 · end stops and a bigger USB slot, 2026-11-27</div>
+    <h1>ESP32 box, with end stops</h1>
+    <p class="lede">You found the board about 2 mm loose end to end. Four new stops (orange) catch the board by its own edges at both ends, 0.25 mm off, the same fit as across the width you called fine. Then, after your bench: the micro-USB was hard to plug in, so the window is 15 wide (was 13) and the floor under it is slotted through, so a plug body up to 14 × 10 slides straight in. Only the box changes: your 11-22 top goes back on. Shown as it prints, floor down with no pegs. Cut in half; the first button puts the halves back. Drag to turn, pinch to zoom.</p>
+  </header>
+
+  <div id="stage"></div>
+  <div id="tog"></div>
+  <p class="fine" id="sz"></p>
+
+
+  <section class="card ask">
+    <h2>What changed, and why it was loose</h2>
+    <p>The USB socket sits inside the 13 mm cable window, so at that end nothing but the bare board edge could stop it, and the wall was 1.25 mm past the edge. The module end stopped on the module's tip. That's 1.5 mm of slide in the model; you read about 2.</p>
+    <svg viewBox="0 0 340 400" role="img" aria-label="Top view of the board in the box, before and after the end stops" style="width:100%;max-width:520px;align-self:center">
+      <style>.w{fill:#e0b35c}.o{fill:var(--card)}.b{fill:#2a4a9a}.m{fill:#c3c8cf}.st{fill:var(--warm)}.t{fill:var(--ink);font:600 13px var(--mono)}.s{fill:var(--soft);font:12px var(--mono)}.ln{stroke:var(--warm);stroke-width:1.5}</style>
+      <text class="t" x="10" y="18">Before (11-22 box)</text>
+      <rect class="w" x="18.75" y="28.75" width="302.5" height="152.5"/>
+      <rect class="o" x="28.75" y="38.75" width="282.5" height="132.5"/>
+      <rect class="o" x="308" y="72.5" width="14" height="65"/>
+      <rect class="m" x="30" y="60" width="10" height="90"/>
+      <rect class="m" x="300" y="85" width="10" height="40"/>
+      <rect class="b" x="35" y="40" width="270" height="130"/>
+      <line class="ln" x1="305" y1="50" x2="311.25" y2="50"/>
+      <text class="s" x="140" y="198">board edge to wall: 1.25</text>
+      <text class="t" x="214" y="110" style="fill:#fff">USB end →</text>
+      <text class="t" x="214" y="305" style="fill:#fff">USB end →</text>
+      <text class="t" x="10" y="218">After (end stops)</text>
+      <rect class="w" x="18.75" y="223.75" width="302.5" height="152.5"/>
+      <rect class="o" x="28.75" y="233.75" width="282.5" height="132.5"/>
+      <rect class="o" x="308" y="267.5" width="14" height="65"/>
+      <rect class="st" x="306.25" y="233.75" width="5" height="33.75"/>
+      <rect class="st" x="306.25" y="332.5" width="5" height="33.75"/>
+      <rect class="st" x="28.75" y="233.75" width="5" height="13.75"/>
+      <rect class="st" x="28.75" y="352.5" width="5" height="13.75"/>
+      <rect class="m" x="30" y="255" width="10" height="90"/>
+      <rect class="m" x="300" y="280" width="10" height="40"/>
+      <rect class="b" x="35" y="235" width="270" height="130"/>
+      <text class="s" x="18" y="394">stops 0.25 off the board's edge, both ends</text>
+    </svg>
+    <p class="fine">Top view, 5 px a mm. Grey: the module (left) and USB socket (right), under the board. Gold: the box walls; the gap at the right is the cable window. Orange: the stops.</p>
+  </section>
+
+  <section class="card">
+    <h2>Why pins up</h2>
+    <p>You had no preference, so I picked. Pins down would need the board held by its long edges, but the header strips run to within 0.3 mm of them, so there's nothing to hold, and the plugs and wires would need room underneath. Pins up, it rests on its module can and USB socket (both 3 tall), plugs go on from above, and the bare pin side takes a clip. The old box went this way too.</p>
+  </section>
+
+  <section class="card">
+    <h2>Numbers</h2>
+    <div class="tw"><table>
+      <tr><th>What</th><th>Number</th><th>From</th></tr>
+      <tr><td>Board</td><td class="num">54 × 26 × 1.6</td><td>Your E-A, E-B, E-C. Module 1 past one end, USB 1 past the other (E-D, E-E).</td></tr>
+      <tr><td>Opening</td><td class="num">56.5 × 26.5</td><td>The board and both overhangs, 0.25 a side (the ESC box's tested fit).</td></tr>
+      <tr><td>USB slot (new)</td><td class="num">15 wide, floor slotted</td><td>The socket sits on the floor and a plug's body is centred on it, so the floor was in the way. Now any body up to 14 wide and 10 tall passes (common ones are 10–12 × 6.5–8.5). 15 is the most the end blocks' screw holes allow.</td></tr>
+      <tr><td>End stops (new)</td><td class="num">54.5 apart, 1.0 over the board</td><td>Your 54 board length, 0.25 each end, as the width. Beside the USB window, and 1.5 clear of the module at the other end.</td></tr>
+      <tr><td>Pin rows</td><td class="num">22.86 apart, 19 a row</td><td>Your "yes" and E-K; the last pin 3 from the USB end (E-L).</td></tr>
+      <tr><td>Plug slots</td><td class="num">3.4 wide</td><td>A row of housings plus 0.45 a side. Your plugs stand 7.5 above the top (11 tall, E-V).</td></tr>
+      <tr><td>Module</td><td class="num">25.5 × 18 × 3</td><td>3 tall is your E-G; its outline is Espressif's listing.</td></tr>
+      <tr><td>USB socket</td><td class="num">6 × 8 × 3</td><td>8 across is your E-F; its height and depth are guesses. The window is 13 wide, open at the top, for your plug.</td></tr>
+      <tr><td>Hold-down</td><td class="num">a TPU clip, 3.0 room</td><td>As the ESC box: one of your clips, turned along the board, between the rows.</td></tr>
+      <tr><td>Floor screws</td><td class="num">2 × M3 × 8 + nut</td><td>On a diagonal: it's a 10 g board. Since 11-22 it prints floor down with no pegs; the screws locate it.</td></tr>
+      <tr><td>Top</td><td class="num">4 × M3 × 10, sunk</td><td>Into end blocks, as the ESC box.</td></tr>
+      <tr><td>Vents</td><td class="num">the plug slots and the USB window</td><td>The walls are too short for the diamonds (14 tall in all).</td></tr>
+    </table></div>
+    <p class="fine">Box 71 long, 30.5 wide, 14.3 tall with its top. Not checked: the USB socket's height under the board, and whether the EN and Boot buttons need reaching (they end up underneath; they sit about 2 mm inside the USB end, clear of the stops).</p>
+  </section>
+
+
+  <section class="card">
+    <h2>Numbers to OK or measure</h2>
+    <div class="tw"><table>
+      <tr><th>Number</th><th>Value</th><th>From</th></tr>
+      <tr><td>End fit</td><td class="num">0.25 each end</td><td>Your width verdict on this board, "fine" (tested, not a guess).</td></tr>
+      <tr><td>Stop height</td><td class="num">1.0 over the board</td><td>Picked. Tall enough to catch the board's edge, 2 mm under the top's ring.</td></tr>
+      <tr><td>Module width</td><td class="num">18</td><td>Espressif's listing; your photo reads about 18.6. The stops sit 1.5 off it, so the fit doesn't hang on it.</td></tr>
+      <tr><td>USB socket height</td><td class="num">3</td><td>A guess, unchanged since 11-22. If it's lower, the board rests on the module alone at that end.</td></tr>
+    </table></div>
+    <p class="fine">Supersedes the 11-22 ESP32 box. The top doesn't change. The print gate passes on these numbers; it is waiting only on four bench questions from the 11-22 prints.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <dl>
+      <dt>How does it go together?</dt><dd>Box screwed down; the board drops in pins up; plugs on; the clip into the top's two holes; top on through the plugs, four screws.</dd>
+      <dt>What holds it?</dt><dd>The walls across, the four end stops along (on the board's own edge), the clip on the bare board from above, the module and USB from below.</dd>
+      <dt>Why this way?</dt><dd>The corner holes are too close to the edges for screws, and pins up leaves the board's bare face for the clip.</dd>
+      <dt>Upside down?</dt><dd>The clip holds it to the module side; the plugs are held by their own grip on the pins, as on the IMU.</dd>
+    </dl>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const M=window.META||{};const sz=document.getElementById('sz');if(sz&&M.long)sz.textContent='Box '+M.long.toFixed(1)+' × '+M.wide.toFixed(1)+' × '+M.tall.toFixed(1)+' mm with its top'+(M.info&&M.info.time?' · the new box prints in '+M.info.time+', '+M.info.g+' g':'')+'.';
+const stage=document.getElementById('stage');
+if(!window.PARTS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,3000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const groups={};const box=new THREE.Box3();
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05}));m.userData.cut=p.cut;S.add(m);box.expandByObject(m);(groups[p.k]=groups[p.k]||{name:p.name,ms:[],on:true}).ms.push(m);}
+const bed=new THREE.Mesh(new THREE.PlaneGeometry(260,180),new THREE.MeshStandardMaterial({color:0x888c90,roughness:1,transparent:true,opacity:0.25}));
+const c=box.getCenter(new THREE.Vector3());bed.position.set(c.x,c.y,-0.05);S.add(bed);
+const tog=document.getElementById('tog');
+let cutOn=true;const apply=()=>{for(const k in groups){const g=groups[k];g.ms.forEach(m=>m.visible=g.on&&(m.userData.cut==null||m.userData.cut===cutOn))}};{const b=document.createElement('button');b.textContent='Cut in half';b.classList.add('on');b.onclick=()=>{cutOn=!cutOn;b.classList.toggle('on',cutOn);apply()};tog.appendChild(b);}for(const k in groups){const b=document.createElement('button');b.textContent=groups[k].name;b.classList.add('on');b.onclick=()=>{groups[k].on=!groups[k].on;b.classList.toggle('on',groups[k].on);apply()};tog.appendChild(b);}apply();
+// z is up: set it BEFORE the controls are made, which read camera.up once (set after, a sideways drag tumbled the plate)
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.copy(c);C.position.set(c.x+60,c.y-190,c.z+120);
+ctl.enableDamping=true;ctl.dampingFactor=0.12;ctl.rotateSpeed=0.6;ctl.zoomSpeed=0.8;ctl.screenSpacePanning=true;ctl.maxPolarAngle=Math.PI*0.95;ctl.update();
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

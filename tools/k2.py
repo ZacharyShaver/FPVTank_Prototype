@@ -70,7 +70,7 @@ def main():
                                     'cancel', 'watch'])
     ap.add_argument('arg', nargs='?')
     ap.add_argument('--bed-clear', action='store_true', help='Zach has said the plate is empty')
-    ap.add_argument('--part', help='the part in process/checks/measures/index.csv; start runs its print gate')
+    ap.add_argument('--part', help='the part in process/checks/measures/index.csv, or several comma-separated for a mixed plate; start runs the print gate for each')
     ap.add_argument('--no-gate', metavar='WHY', help="skip the gate, with Zach's own words for why; logged")
     a = ap.parse_args()
     if not config.PRINTER:
@@ -95,9 +95,10 @@ def main():
         bypass = False
         gate = os.path.join(config.CHECKS, 'print_gate.py')
         if a.part:
-            r = subprocess.run([sys.executable, gate, a.part, '--for', a.arg])
-            if r.returncode != 0:                                   # fails closed: a crash in the gate is a refusal too
-                sys.exit('the print gate blocks %s: measure what it lists (print_gate.py %s --sheet), or Zach waives a row' % (a.part, a.part))
+            for part in [q.strip() for q in a.part.split(',') if q.strip()]:   # a plate of several parts: every one passes its own gate (2026-11-22)
+                r = subprocess.run([sys.executable, gate, part, '--for', a.arg])
+                if r.returncode != 0:                               # fails closed: a crash in the gate is a refusal too
+                    sys.exit('the print gate blocks %s: measure what it lists (print_gate.py %s --sheet), or Zach waives a row' % (part, part))
         elif a.no_gate and len(a.no_gate.strip()) >= 8:
             bypass = True
         else:

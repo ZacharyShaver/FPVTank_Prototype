@@ -1,0 +1,78 @@
+<title>Pack Box Tall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f7f5f1;--fg:#1e2024;--mute:#676b72;--card:#fff;--line:#e2ded6;--acc:#c2410c;--stage:#eceae5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:21px;margin:0;text-wrap:balance} h2{font-size:16px;margin:0 0 8px}
+.mute{color:var(--mute)} .flag{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;margin:0;border-radius:6px}
+#stage{height:min(62vh,480px);background:var(--stage);border-radius:10px;overflow:hidden;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+dt{font-weight:600;margin-top:8px} dd{margin:2px 0 0}
+</style>
+<div class="wrap">
+<header><h1>Pack box, 1.3 taller</h1>
+<p class="mute" style="margin:4px 0 0">The 11-15 box held: 138 inside, four floor screws that won't budge, no rattle. Your pack stands 1.7 taller than its model, so the top bowed. This box keeps everything and raises the rim so today's TPU clips fit and a stacked part's nut fits under the top.</p></header>
+<p class="flag"><b>Box only, 1 h 53 min, 60 g, on tree supports.</b> Reuse your printed top, floor piece, screws, nuts and today's clips. About 9 g of the 60 is trees under the floor and the four screw pockets, pulled out through the open mouth.</p>
+<div id="stage"></div>
+<div class="bar" id="tog"></div>
+<p class="mute" style="font-size:13px;margin:0">Cut at mid-width. Drag to turn, pinch or scroll to zoom. Turn on the 11-15 box to compare.</p>
+<section class="card"><h2>What changed</h2><div class="tbl"><table id="which"></table></div></section>
+<section class="card"><h2>The screw for a part stacked on it</h2><p style="margin:0">Your M3 x 8. Give the stacked part 2.7 of floor under its heads (this box has 1.8). The screw then ends flush with a 2.3 nut under the top, 0.3 over the pack. Any of the top's 14 holes the clips don't use. The checks put it at every one: with a 1.8 floor, or 0.5 less than 2.7, the screw reaches the pack.</p></section>
+<section class="card"><h2>Your four questions</h2><dl id="qa"></dl></section>
+<section class="card"><h2>Guessed numbers, for you to OK or measure</h2><div class="tbl"><table id="guess"></table></div></section>
+<section class="card"><h2>The test</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+<li>Pull the trees out. Do the four screw heads seat and sit below the pack?</li>
+<li>Box on the floor, four M3 x 8 and nuts. Still won't budge?</li>
+<li>Pack in, today's clips, your top, four corner screws. Is the top flat?</li>
+<li>Upside down and shaken: does the pack rattle?</li></ol>
+<p class="mute" style="font-size:13px;margin:8px 0 0">Supersedes the 11-15 box (pack_through) and the thin-clip strip (never printed).</p></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+if(!window.PARTS){stage.textContent='Template only. Run python builds/twin/pack_tall.py.';return;}
+const M=window.META,I=M.info||{};
+const W=[['Rim','52.4','53.7'],['Over the pack','1.3 (your calliper)','2.6'],['Today’s clip, solid part','jammed 0.8 in','0.5 clear'],['Today’s clip, blades','never flexed','press about 0.4'],['The top’s ring (1.5 deep)','pressed the pack’s edges 0.2','1.1 clear'],['Snap ridges','4, rubbing the pack’s sides','none'],['Screw pockets','two 0.2 skins each','tree supports']];
+document.getElementById('which').innerHTML='<tr><th></th><th>11-15 box</th><th>This box</th></tr>'+W.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+const QA=[['How does it get in?','As before: box on the floor piece, four M3 x 8 down through the end spots, a nut under each. Then the pack, today’s clips in the top, the top, four corner screws.'],
+['What holds it?','The box: the four screws and nuts, located by two pegs. The pack: the top pressing it through the clips, and the end walls at 138. Nothing holds it with the top off (your call, 11-09).'],
+['Why does it go this way?','Your pack is 47.4 tall as it sits, not 45.7. The extra 1.3 lets today’s clips work and leaves room under the top for a stacked part’s nut.'],
+['What happens upside down?','The pack rests on the clips’ blades. If a drop beats them, it moves at most 0.5 before the clips’ solid parts stop it.']];
+document.getElementById('qa').innerHTML=QA.map(q=>'<dt>'+q[0]+'</dt><dd>'+q[1]+'</dd>').join('');
+const G=[['Pack height','47.4','From your 1.3 at mid-length. If the ends read differently, tell me.'],
+['Clip free height','3.0','Your calliper; the jaws may have squashed the blades. More only means more press.'],
+['Margin under the clip','0.5','Picked: over 3x the 0.15 the clip printed off its drawing.'],
+['Nut','2.3','Your 2.1-2.3, drawn at the tall end.'],
+['Tree supports','about 9 g','The slicer’s own trees; not tried on this box yet.'],
+['Pack weight','300 g','Not weighed.']];
+document.getElementById('guess').innerHTML='<tr><th>What</th><th>Number</th><th>Why</th></tr>'+G.map(g=>'<tr><td>'+g[0]+'</td><td>'+g[1]+'</td><td>'+g[2]+'</td></tr>').join('');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim()||'#eceae5'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,0.5,2000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(80,-120,200);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const objs={};
+for(const p of PARTS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();
+const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p.color,roughness:0.6,metalness:0.05,side:THREE.DoubleSide,transparent:p.k==='box'||p.k==='top'||p.k==='old',opacity:(p.k==='box'||p.k==='top')?0.55:(p.k==='old'?0.3:1)}));
+S.add(m);objs[p.k]={m,p};}
+const shown={box:1,pack:1,top:1,tpu:1,stack:1,old:0};
+const tog=document.getElementById('tog');
+for(const k in objs){const b=document.createElement('button');b.textContent=objs[k].p.name;const set=()=>{objs[k].m.visible=!!shown[k];b.classList.toggle('on',!!shown[k])};set();
+b.onclick=()=>{shown[k]=shown[k]?0:1;set();};tog.appendChild(b);}
+const tz=M.top,ux=M.ux[1];
+C.up.set(0,0,1);/* before the controls: they read camera.up once */const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(ux,0,tz-2);C.position.set(ux+10,-38,tz+4);ctl.update();
+const vb=document.createElement('button');vb.textContent='Whole box';let near=true;vb.onclick=()=>{near=!near;vb.textContent=near?'Whole box':'Close to a clip';
+if(near){ctl.target.set(ux,0,tz-2);C.position.set(ux+10,-38,tz+4);}else{ctl.target.set(0,0,tz-20);C.position.set(60,-230,tz+60);}ctl.update();};tog.appendChild(vb);
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',size);size();(function loop(){R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script>

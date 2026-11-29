@@ -1,0 +1,171 @@
+<title>Pack Box Vent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f7f5f1;--fg:#1e2024;--mute:#676b72;--card:#fff;--line:#e2ded6;--acc:#c2410c;--stage:#eceae5;--plate:#b8b3aa;--box:#e9e4da;--held:#c2410c;--pack:#2f6f9f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;--plate:#55524c;--box:#2c3035;--held:#f08a4b;--pack:#6fb0e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--mute:#9a9ea6;--card:#1f2226;--line:#33373d;--acc:#f08a4b;--stage:#202328;--plate:#55524c;--box:#2c3035;--held:#f08a4b;--pack:#6fb0e0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:21px;margin:0;text-wrap:balance} h2{font-size:16px;margin:0 0 6px} p{margin:0;max-width:68ch}
+.mute{color:var(--mute)} .flag{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;margin:0;border-radius:6px}
+figure{margin:0} figcaption{font-size:13px;color:var(--mute);margin-top:4px;max-width:68ch}
+svg{width:100%;height:auto;display:block}
+#stage{height:min(62vh,460px);background:var(--stage);border-radius:10px;overflow:hidden;touch-action:none;position:relative}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar b{font-size:13px;margin-right:2px}
+button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.ramp{height:10px;width:200px;max-width:50vw;border-radius:3px;background:linear-gradient(90deg,#d7301f,#fc8d59,#fee08b,#91cf60,#3288bd)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;min-width:0}
+.case.on{border-color:var(--acc)} .case .n{font-size:12px;font-weight:600} .case .g{font-size:12px;color:var(--mute)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px} td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{font-weight:600}
+ul{margin:0;padding-left:20px} li{margin:2px 0;max-width:68ch}
+#tip{position:absolute;left:8px;bottom:8px;font-size:12px;background:var(--card);border-radius:6px;padding:4px 8px;color:var(--fg);opacity:.92}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<div class="wrap">
+<h1>Pack box with vents: how hard can the horse stop?</h1>
+<p class="flag" id="verdict"></p>
+
+<section>
+<h2>What the test does</h2>
+<figure>
+<svg viewBox="0 0 520 330" role="img" aria-label="Side view of the pack box screwed to the floor plate: screw heads held, pegs held sideways, box floor pushed but not pulled, pack thrown against the end wall when the horse stops">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg)"/></marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--acc)"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".35"/></pattern>
+</defs>
+<g style="color:var(--fg)">
+<rect x="20" y="254" width="480" height="8" fill="var(--plate)"/><rect x="20" y="254" width="480" height="8" fill="url(#hatch)"/>
+<text x="500" y="284" font-size="12" text-anchor="end" fill="currentColor">↑ the horse: the floor piece, taken as rigid</text>
+<path d="M47 93h426v161H47z M53 93v150h414V93z" fill="var(--box)" fill-rule="evenodd" stroke="currentColor" stroke-width="1"/>
+<rect x="44" y="85" width="432" height="8" fill="var(--box)" stroke="currentColor" stroke-width="1"/>
+<text x="260" y="80" font-size="12" text-anchor="middle" fill="currentColor">top, screwed into the four corner posts</text>
+<g stroke="currentColor" stroke-width="2"><line x1="56" y1="85" x2="56" y2="129"/><line x1="464" y1="85" x2="464" y2="129"/></g>
+<rect x="56" y="101" width="408" height="142" fill="none" stroke="var(--pack)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="260" y="168" font-size="13" text-anchor="middle" fill="var(--pack)">pack, 300 g</text>
+<g fill="currentColor"><rect x="71" y="243" width="18" height="6"/><rect x="431" y="243" width="18" height="6"/>
+<rect x="76" y="249" width="8" height="22"/><rect x="436" y="249" width="8" height="22"/>
+<rect x="72" y="262" width="16" height="6" opacity=".7"/><rect x="432" y="262" width="16" height="6" opacity=".7"/></g>
+<g fill="none" stroke="var(--held)" stroke-width="2.5"><rect x="68" y="240" width="24" height="12" rx="3"/><rect x="428" y="240" width="24" height="12" rx="3"/></g>
+<g fill="var(--fg)" opacity=".8"><rect x="163" y="254" width="14" height="8"/><rect x="343" y="254" width="14" height="8"/></g>
+<g stroke="var(--held)" stroke-width="2" marker-end="url(#arA)"><line x1="150" y1="258" x2="160" y2="258"/><line x1="190" y1="258" x2="180" y2="258"/></g>
+<g stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"><line x1="230" y1="268" x2="230" y2="256"/><line x1="260" y1="268" x2="260" y2="256"/><line x1="290" y1="268" x2="290" y2="256"/></g>
+<g font-size="12" fill="currentColor">
+<text x="80" y="302" text-anchor="middle" fill="var(--held)">screw heads: held</text><text x="80" y="316" text-anchor="middle" fill="var(--held)">every way</text>
+<text x="170" y="302" text-anchor="middle" fill="var(--held)">pegs: held</text><text x="170" y="316" text-anchor="middle" fill="var(--held)">sideways</text>
+<text x="260" y="302" text-anchor="middle">box floor: the plate</text><text x="260" y="316" text-anchor="middle">pushes, never pulls</text>
+<text x="440" y="302" text-anchor="middle">nut under the plate</text>
+</g>
+<g style="color:var(--acc)"><line x1="330" y1="130" x2="458" y2="130" stroke="var(--acc)" stroke-width="3" marker-end="url(#arA)"/>
+<text x="394" y="122" font-size="12" text-anchor="middle" fill="var(--acc)">horse stops: pack slams</text><text x="394" y="146" font-size="12" text-anchor="middle" fill="var(--acc)">the end wall</text></g>
+</g>
+</svg>
+<figcaption>Side view, to scale. The box is screwed to the floor piece; the floor piece is the horse. When the horse stops or turns hard, the box and the 300 g pack keep going, and the pack slams one face of the box. The sim finds where the box's plastic is most stressed, and how many g of stop it takes to reach 25 MPa there (the crack). The nut row says how many g it takes for the screw to pull its nut up into the plate.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>The six pushes</h2>
+<p class="mute" style="margin-bottom:8px">Each card is one way the horse can stop. The arrow is the pack's push. Numbers: g to crack, solid box → 75 % vented. Tap one to show it below.</p>
+<div class="grid6" id="cases"></div>
+</section>
+
+<section>
+<h2>Where it's stressed</h2>
+<div class="bar" id="desbar"><b>Box</b></div>
+<div class="bar" id="casebar" style="margin-top:6px"><b>Push</b></div>
+<div id="stage" style="margin-top:8px"><div id="tip"></div></div>
+<div class="legend" style="margin-top:6px"><span>cracks at</span><span>≤ 40 g</span><div class="ramp"></div><span>≥ 1000 g</span><button id="tg-pack">pack: hidden</button><button id="tg-cut">cut away front wall</button></div>
+<p class="mute" style="margin-top:6px;font-size:13px">Every dot is a 0.75 mm cube of the box's plastic, coloured by how hard a stop it takes to crack that spot. Red spots crack first. Drag to turn, pinch to zoom. The slit control is a solid box with a 1 mm cut along one long wall: the sim should find it.</p>
+</section>
+
+<section>
+<h2>Numbers</h2>
+<div class="tbl"><table id="res"></table></div>
+<p class="mute" id="spread" style="margin-top:8px"></p>
+<p class="mute" id="ctl" style="margin-top:4px"></p>
+</section>
+
+<section>
+<h2>What this test can't see</h2>
+<ul id="limits"></ul>
+</section>
+<section>
+<h2>Guessed numbers</h2>
+<div class="tbl"><table id="guess"></table></div>
+</section>
+<section>
+<h2>Bench test</h2>
+<p id="bench"></p>
+</section>
+</div>
+<script>
+/*DATA*/
+const M=window.META, DES=window.DES;
+document.getElementById('verdict').innerHTML=M.verdict;
+const CASES=M.cases;
+// six case cards
+const ico={
+ 'landing upright':'M30 20h60v40H30z|v|60 32 60 54|',
+ 'thrown up (upside down)':'M30 20h60v40H30z|v|60 48 60 26|',
+ 'kicked from -y':'M45 15h30v50H45z|h|20 40 43 40|',
+ 'kicked from +y':'M45 15h30v50H45z|h|100 40 77 40|',
+ 'stopped going +x':'M20 20h80v40H20z|h|80 40 98 40|',
+ 'stopped going -x':'M20 20h80v40H20z|h|40 40 22 40|'};
+const cg=document.getElementById('cases');
+let curCase=M.worst_case, curDes='75 %';
+function cardsOn(){for(const el of cg.children)el.classList.toggle('on',el.dataset.k===curCase);for(const b of document.querySelectorAll('#casebar button'))b.classList.toggle('on',b.dataset.k===curCase);for(const b of document.querySelectorAll('#desbar button'))b.classList.toggle('on',b.dataset.k===curDes)}
+CASES.forEach(k=>{const p=ico[k].split('|');const a=p[2].split(' ');const view=k.includes('y')&&k.includes('kick')?'end view':(k.includes('x')?'side view':'side view');
+ const d=document.createElement('div');d.className='case';d.dataset.k=k;
+ const s=M.table['solid'][k].g, v=M.table['75 %'][k].g;
+ d.innerHTML=`<svg viewBox="0 0 120 80" aria-hidden="true"><path d="${p[0]}" fill="var(--box)" stroke="currentColor"/><line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="var(--acc)" stroke-width="4"/><circle cx="${a[2]}" cy="${a[3]}" r="4" fill="var(--acc)"/><line x1="10" y1="${k.includes('kick')?66:61}" x2="110" y2="${k.includes('kick')?66:61}" stroke="var(--plate)" stroke-width="4"/></svg><div class="n">${M.names[k]}</div><div class="g">${fmt(s)} → ${fmt(v)} g · ${view}</div>`;
+ d.onclick=()=>{curCase=k;paint();cardsOn()};cg.appendChild(d);
+ const b=document.createElement('button');b.textContent=M.names[k];b.dataset.k=k;b.onclick=d.onclick;document.getElementById('casebar').appendChild(b)});
+function fmt(g){return g>=10000?'>10k':Math.round(g)}
+// table
+let t='<tr><th>Box</th><th class="n">Walls open</th><th class="n">Plastic</th>'+CASES.map(k=>`<th class="n">${M.names[k]}</th>`).join('')+'<th class="n">Weakest</th></tr>';
+for(const r of M.rows){t+=`<tr class="${r.name==='75 %'?'pick':''}"><td>${r.name}</td><td class="n">${r.open}</td><td class="n">${r.grams}</td>`+CASES.map(k=>`<td class="n">${fmt(M.table[r.name][k].g)}</td>`).join('')+`<td class="n">${fmt(Math.min(...CASES.map(k=>M.table[r.name][k].g)))} g</td></tr>`}
+document.getElementById('res').innerHTML=t;
+document.getElementById('spread').innerHTML=M.spread;document.getElementById('ctl').innerHTML=M.control;
+document.getElementById('limits').innerHTML=M.limits.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('guess').innerHTML='<tr><th>Number</th><th>Value</th><th>From</th><th>What it moves</th></tr>'+M.guesses.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td></tr>`).join('');
+document.getElementById('bench').innerHTML=M.bench;
+// 3D
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+for(const k of Object.keys(DES)){const D=DES[k];const u=b64(D.ijk);D.I=new Uint16Array(u.buffer);D.V={};for(const c in D.val)D.V[c]=b64(D.val[c]);
+ const b=document.createElement('button');b.textContent=k;b.dataset.k=k;b.onclick=()=>{curDes=k;build();cardsOn()};document.getElementById('desbar').appendChild(b)}
+const st=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));st.appendChild(R.domElement);
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(30,1,1,3000);C.up.set(0,0,1);
+S.add(new THREE.AmbientLight(0xffffff,.85));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(-60,-120,160);S.add(dl);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(0,0,28);C.position.set(-150,-190,120);ctl.update();
+const ramp=[[215,48,31],[252,141,89],[254,224,139],[145,207,96],[50,136,189]];
+function col(q){const x=q/255*4;const i=Math.min(3,Math.floor(x)),f=x-i;return ramp[i].map((v,j)=>(v+(ramp[i+1][j]-v)*f)/255)}
+let pts=null, packMesh=null, plate=null, arrow=null, showPack=false, cut=false;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+plate=new THREE.Mesh(new THREE.BoxGeometry(160,40,2.6),new THREE.MeshLambertMaterial({color:css('--plate')}));plate.position.set(0,0,1.3);S.add(plate);
+packMesh=new THREE.Mesh(new THREE.BoxGeometry(137.5,26,47.4),new THREE.MeshLambertMaterial({color:css('--pack'),transparent:true,opacity:.35}));packMesh.position.set(0,0,M.zf+23.7);packMesh.visible=false;S.add(packMesh);
+for(const [x,y] of M.screws){const s=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,10,16),new THREE.MeshLambertMaterial({color:0x777777}));s.rotation.x=Math.PI/2;s.position.set(x,y,0.5);S.add(s)}
+function build(){if(pts){S.remove(pts);pts.geometry.dispose()}const D=DES[curDes];const n=D.I.length/3;const P=[];const keep=[];
+ for(let e=0;e<n;e++){const x=D.o[0]+(D.I[3*e]+.5)*D.h,y=D.o[1]+(D.I[3*e+1]+.5)*D.h,z=D.o[2]+(D.I[3*e+2]+.5)*D.h;if(cut&&y<-M.B2)continue;P.push(x,y,z);keep.push(e)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(keep.length*3),3));g.userData.keep=keep;
+ pts=new THREE.Points(g,new THREE.PointsMaterial({size:D.h*1.25,vertexColors:true,sizeAttenuation:true}));S.add(pts);paint()}
+function paint(){if(!pts)return;const D=DES[curDes];const v=D.V[curCase];const a=pts.geometry.attributes.color.array;const keep=pts.geometry.userData.keep;
+ keep.forEach((e,i)=>{const c=col(v[e]);a[3*i]=c[0];a[3*i+1]=c[1];a[3*i+2]=c[2]});pts.geometry.attributes.color.needsUpdate=true;
+ if(arrow)S.remove(arrow);const dir=new THREE.Vector3(...M.dirs[curCase]);const o=new THREE.Vector3(0,0,M.zf+23.7).addScaledVector(dir,-30);
+ arrow=new THREE.ArrowHelper(dir,o,55,0xc2410c,14,8);S.add(arrow);
+ document.getElementById('tip').textContent=`${curDes}, ${M.names[curCase]}: cracks at ${fmt(M.table[curDes][curCase].g)} g, ${M.table[curDes][curCase].where}`}
+document.getElementById('tg-pack').onclick=e=>{showPack=!showPack;packMesh.visible=showPack;e.target.textContent='pack: '+(showPack?'shown':'hidden')};
+document.getElementById('tg-cut').onclick=e=>{cut=!cut;e.target.classList.toggle('on',cut);build()};
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(st);size();
+(function loop(){requestAnimationFrame(loop);R.render(S,C)})();
+build();cardsOn();
+</script>

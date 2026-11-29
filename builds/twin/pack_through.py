@@ -55,6 +55,7 @@ CB_D, CB_DEEP = 6.4, 1.9        # * the head's pocket: 0.35 a side, the head 0.2
 LIP = 1.8                       # * box floor under the head
 BOT = LIP + CB_DEEP             # 3.7
 SKIN = 0.2                      # one 0.2 layer over the 3.5 hole at the pocket's seat, poked out by the screw
+RIDGES = True                   # the snap ridges over the pack's top (pack_tall.py drops them: the top's ring would meet them)
 MOUTH_SKIN = 0.2                # and one over the pocket's mouth, so the box floor bridges whole mouth down (K51 found the open pockets
                                 # leave bridge lines ending in air: no direction misses all four). Cut out with a knife
 RIM = BOT + PACK[2] + SS.ROOM   # 52.4
@@ -148,7 +149,7 @@ def box(screws=SCREWS, skin=False):
     for s in (-1, 1):
         F = F.cut(rect(*sorted((s * (A_ / 2 - 0.5), s * (OX + 1))), *PS.slot_y(s), z0 + BOT + PS.SLOT_Z0, z1 + 1))
     top = z0 + BOT + PACK[2]
-    for s in (-1, 1):
+    for s in ((-1, 1) if RIDGES else ()):
         for c in (-35.0, 35.0):
             F = F.union(BX.ridge('y', s, B_ / 2, c, 20.0, top + 0.15))
     for x, y in corners():

@@ -1,0 +1,225 @@
+<title>Brain Box Planner</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a workbench. The 3D floor fills the top; under it the tools (presets, turn, show/hide), the numbers for the layout, the unit list, saved layouts. Same family as the box pages. */
+:root {
+  --bg: #eef2f4; --card: #ffffff; --ink: #17232e; --soft: #55636f; --line: #d3dbe1;
+  --warm: #c8532a; --cool: #2b7a8c; --bad: #c8372b; --good: #2f7d4f; --stage: #e6ebee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --bad: #e5584b; --good: #5cc28a; --stage: #1b2731; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --bad: #e5584b; --good: #5cc28a; --stage: #1b2731; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 16px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); } h2 { font-size: 1.15rem; }
+p { margin: 0; } .soft { color: var(--soft); }
+.kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+#stage { width: 100%; height: min(68vh, 640px); background: var(--stage); border-radius: 10px; overflow: hidden; touch-action: none; position: relative; }
+#hint { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: .72rem; color: var(--soft); pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, .pill { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+button.on { border-color: var(--ink); } button.primary { border-color: var(--warm); color: var(--warm); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--warm); outline-offset: 1px; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; } @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.stat b { display: block; font-family: var(--mono); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .78rem; color: var(--soft); }
+.bad { color: var(--bad); } .good { color: var(--good); }
+ul.units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+ul.units li { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+ul.units li.sel { background: var(--stage); }
+ul.units li .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+ul.units li .dim { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--soft); white-space: nowrap; }
+ul.units li.over .dim { color: var(--bad); }
+input[type=text] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 0; flex: 1; }
+.saved { display: flex; flex-direction: column; gap: 6px; }
+.saved div { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.saved div span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fine { font-size: .82rem; color: var(--soft); }
+[hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <div class="kicker">Scorpion · brain box · every box as drawn today</div>
+    <h1>Brain box planner</h1>
+    <p class="soft">Every box with your part in it, on the modular floor inside the 250 × 139.5 body cap (the dark outline). Drag a box to move it: it snaps so its screw and peg spots land on the floor's holes. Drop it on another box's top and it stacks there, if every one of its spots lands on a free hole in that top (the Pi and ESP32 tops carry nothing: their plugs stand up through them). A stacked box rides along when you move the one under it. Turn the selected one a quarter at a time. Red means two boxes overlap or one sits past the cap.</p>
+  </header>
+
+  <div id="stage"><div id="hint">drag a box to move · drag empty floor to turn the view · pinch or scroll to zoom</div></div>
+
+  <div class="bar" id="tools">
+    <button id="rot" disabled>Turn selected ⟳</button>
+    <button id="tops" class="on">Tops</button>
+    <button id="parts" class="on">Parts</button>
+    <span class="soft" style="font-size:.85rem">Start from:</span>
+    <button data-preset="packed">Auto-packed</button>
+    <button data-preset="line">Lined up</button>
+    <button data-preset="balanced" class="primary">Balanced</button>
+    <label id="coinctl" hidden style="font-family:var(--mono);font-size:.8rem;display:inline-flex;gap:6px;align-items:center">Quarters <input type="number" id="coinn" min="0" max="36" step="1" style="width:4.5em;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>This layout</h2>
+      <div class="stats" id="stats"></div>
+      <p class="fine">The orange ball is the balance point, drawn through the boxes so it's always in view, with a dot and dashed line on the floor under it. The teal cross is the true centre of the 250 × 139.5 cap. The balance is rough: printed parts at their slicer grams, the parts at guesses (the packs at 250 g from Zeee's listings, nothing weighed).</p>
+    </section>
+    <section class="card">
+      <h2>Boxes</h2>
+      <ul class="units" id="units"></ul>
+      <p class="fine">Tap a box to select it; untick to leave it out of the layout. Select the quarter box to set how many quarters are in it (5.67 g each, up to 36); "Balanced" places it and fills it for you.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Saved layouts</h2>
+    <div class="bar"><input type="text" id="lname" placeholder="Name this layout" maxlength="60"><button id="save" class="primary">Save</button></div>
+    <div class="saved" id="saved"><span class="fine" id="savednote">Loading saved layouts…</span></div>
+    <p class="fine">Saved layouts are kept with this page, so Claude can read them for the weight and sim work later.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+if(!window.UNITS||!window.THREE){stage.textContent='3D view unavailable.';return;}
+const U=UNITS, M=META, P=M.pitch, LX=M.lattice[0], LY=M.lattice[1], FL=M.floor, CAP=M.cap;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);R.setClearColor(new THREE.Color(css('--stage')||'#e6ebee'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(35,1,1,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(120,-200,300);S.add(dl);
+const dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+// the floor: a plate under the cap, the cap's outline, the floor's holes as dots
+const plate=new THREE.Mesh(new THREE.BoxGeometry(CAP[0],CAP[1],FL),new THREE.MeshStandardMaterial({color:0x9aa7b4,roughness:1,transparent:true,opacity:.55}));
+plate.position.set(CAP[0]/2,0,FL/2);S.add(plate);
+const capLine=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[0,-CAP[1]/2],[CAP[0],-CAP[1]/2],[CAP[0],CAP[1]/2],[0,CAP[1]/2]].map(p=>new THREE.Vector3(p[0],p[1],FL+0.05))),new THREE.LineBasicMaterial({color:0x17232e}));S.add(capLine);
+const dots=[];for(let x=LX;x<=CAP[0];x+=P)for(let y=LY-Math.floor((CAP[1]/2+LY)/P)*P;y<=CAP[1]/2;y+=P)if(y>=-CAP[1]/2)dots.push(x,y,FL+0.06);
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dots,3));S.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0x334455,size:2.2,sizeAttenuation:true})));
+const big=new THREE.Mesh(new THREE.PlaneGeometry(2000,1200),new THREE.MeshBasicMaterial({visible:false}));big.position.set(CAP[0]/2,0,FL);S.add(big);
+// units
+const geoOf=p=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dec(p.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(p.f)),1));g.computeVertexNormals();return g};
+const geos=U.map(u=>u.parts.map(geoOf));
+const inst=[];
+U.forEach((u,ui)=>{for(let i=0;i<u.count;i++){const g=new THREE.Group();const meshes=u.parts.map((p,pi)=>{const m=new THREE.Mesh(geos[ui][pi],new THREE.MeshStandardMaterial({color:p.color,roughness:.6,metalness:.05}));m.userData={role:p.role,inst:inst.length};g.add(m);return m});
+  S.add(g);inst.push({u,ui,i,id:u.key+'-'+i,g,meshes,x:0,y:0,r:0,z:0,sup:null,on:u.key!=='coins',coins:0})}});
+const massOf=t=>t.u.mass.print+t.u.mass.part+(t.coins||0)*(t.u.coin_g||0);
+function showCoins(t){if(!t.u.coin_max)return;const k=(t.coins||0)/t.u.coin_max,base=FL+3.7;t.meshes.forEach((m,pi)=>{if(t.u.parts[pi].name.startsWith('Quarters')){m.scale.z=Math.max(k,0.001);m.position.z=base*(1-Math.max(k,0.001));m.material.visible=k>0}})}
+let showTops=true,showParts=true,showCom=true,sel=null;
+const rotFp=(f,r)=>{let[x0,x1,y0,y1]=f;for(let k=0;k<((r%4)+4)%4;k++){[x0,x1,y0,y1]=[-y1,-y0,x0,x1]}return[x0,x1,y0,y1]};
+const rotPt=(p,r)=>{let[x,y]=p;for(let k=0;k<((r%4)+4)%4;k++){[x,y]=[-y,x]}return[x,y]};
+function snap(t){const s=rotPt(t.u.sites[0],t.r);t.x=LX+P*Math.round((t.x+s[0]-LX)/P)-s[0];t.y=LY+P*Math.round((t.y+s[1]-LY)/P)-s[1];place(t)}
+function place(t){t.g.position.set(t.x,t.y,t.z);t.g.rotation.z=t.r*Math.PI/2;t.g.visible=t.on}
+// stacking: a box rests on another box's top when every one of its screw and peg spots lands on a free hole in that top
+const sitesW=t=>t.u.sites.map(s=>{const q=rotPt(s,t.r);return[t.x+q[0],t.y+q[1]]});
+const riders=t=>inst.filter(o=>o.on&&o.sup===t);
+function freeHoles(s,except){const used=[];riders(s).forEach(o=>{if(o!==except)used.push(...sitesW(o))});
+  return s.u.holes.map(h=>{const q=rotPt(h,s.r);return[s.x+q[0],s.y+q[1]]}).filter(h=>!used.some(q=>Math.abs(q[0]-h[0])<.5&&Math.abs(q[1]-h[1])<.5))}
+const above=(a,t)=>{for(let s=a;s;s=s.sup)if(s===t)return true;return false};
+function settle(t){let best=null;const W=sitesW(t);
+  inst.forEach(s=>{if(!s.on||s===t||!s.u.holes.length||above(s,t))return;const F=freeHoles(s,t);
+    if(W.every(w=>F.some(f=>Math.abs(f[0]-w[0])<.5&&Math.abs(f[1]-w[1])<.5))&&(!best||s.z+s.u.top_z>best.z+best.u.top_z))best=s});
+  t.sup=best;t.z=best?best.z+best.u.top_z-FL:0;place(t);riders(t).forEach(settle)}
+const ball=new THREE.Mesh(new THREE.SphereGeometry(5,24,16),new THREE.MeshBasicMaterial({color:0xff5a1f,depthTest:false,transparent:true,opacity:.95}));ball.renderOrder=10;S.add(ball);
+// the true centre: the middle of the 250 x 139.5 cap, on the floor and as a pole up through the boxes
+const CX=CAP[0]/2, CY=0;
+const ring=new THREE.Mesh(new THREE.RingGeometry(6,8,40),new THREE.MeshBasicMaterial({color:0x2b7a8c,depthTest:false,transparent:true,side:THREE.DoubleSide}));ring.position.set(CX,CY,FL+0.2);ring.renderOrder=9;S.add(ring);
+const cross=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(CX-12,CY,FL+0.2),new THREE.Vector3(CX+12,CY,FL+0.2),new THREE.Vector3(CX,CY-12,FL+0.2),new THREE.Vector3(CX,CY+12,FL+0.2),new THREE.Vector3(CX,CY,FL),new THREE.Vector3(CX,CY,140)]),new THREE.LineBasicMaterial({color:0x2b7a8c,depthTest:false,transparent:true}));cross.renderOrder=9;S.add(cross);
+const pole=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xff5a1f,depthTest:false,transparent:true}));pole.renderOrder=10;S.add(pole);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(4,32),new THREE.MeshBasicMaterial({color:0xff5a1f,depthTest:false,transparent:true,opacity:.6}));shadow.renderOrder=9;S.add(shadow);
+const link=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineDashedMaterial({color:0xff5a1f,dashSize:4,gapSize:3,depthTest:false,transparent:true}));link.renderOrder=10;S.add(link);
+function foot(t){const f=rotFp(t.u.foot,t.r);return[t.x+f[0],t.x+f[1],t.y+f[2],t.y+f[3],t.z+FL,t.z+t.u.h]}
+function evaluate(){
+  const on=inst.filter(t=>t.on),bad=new Set();
+  for(let a=0;a<on.length;a++){const A=foot(on[a]);if(A[0]<-0.01||A[1]>CAP[0]+0.01||A[2]<-CAP[1]/2-0.01||A[3]>CAP[1]/2+0.01)bad.add(on[a]);
+    for(let b=a+1;b<on.length;b++){const B=foot(on[b]);const resting=on[a].sup===on[b]||on[b].sup===on[a];
+      if(!resting&&A[0]<B[1]-0.01&&B[0]<A[1]-0.01&&A[2]<B[3]-0.01&&B[2]<A[3]-0.01&&A[4]<B[5]-0.01&&B[4]<A[5]-0.01){bad.add(on[a]);bad.add(on[b])}}}
+  inst.forEach(t=>t.meshes.forEach(m=>{const isBox=m.userData.role==='box';m.material.emissive.setHex(bad.has(t)&&isBox?0x7a0f08:(t===sel&&isBox?0x3a2a00:0));
+    m.visible=t.on&&(m.userData.role==='box'||(m.userData.role==='top'?showTops:showParts))}));
+  let ex=[1e9,-1e9,1e9,-1e9],mass=0,cm=[0,0,0];
+  on.forEach(t=>{const f=foot(t);ex=[Math.min(ex[0],f[0]),Math.max(ex[1],f[1]),Math.min(ex[2],f[2]),Math.max(ex[3],f[3])];
+    const m=massOf(t);mass+=m;cm[0]+=m*(f[0]+f[1])/2;cm[1]+=m*(f[2]+f[3])/2;cm[2]+=m*(t.z+t.u.h*0.4)});
+  const H=on.reduce((h,t)=>Math.max(h,t.z+t.u.h),0),stacked=on.filter(t=>t.sup).length;
+  if(mass>0){cm=cm.map(v=>v/mass);ball.position.set(cm[0],cm[1],cm[2]);
+    pole.geometry.setFromPoints([new THREE.Vector3(cm[0],cm[1],FL+0.2),new THREE.Vector3(cm[0],cm[1],cm[2])]);shadow.position.set(cm[0],cm[1],FL+0.25);
+    link.geometry.setFromPoints([new THREE.Vector3(CX,CY,FL+0.3),new THREE.Vector3(cm[0],cm[1],FL+0.3)]);link.computeLineDistances()}
+  [ball,pole,shadow,link].forEach(o=>o.visible=mass>0);
+  const dX=cm[0]-CX, dY=cm[1]-CY, dR=Math.hypot(dX,dY), pct=100*Math.max(Math.abs(dX)/(CAP[0]/2),Math.abs(dY)/(CAP[1]/2)), near=dR<5?'good':(dR<15?'':'bad');
+  const fits=bad.size===0, L=ex[1]-ex[0], W=ex[3]-ex[2];
+  const st=[['Fits the cap',fits?'<b class="good">yes</b>':'<b class="bad">no: '+bad.size+' red</b>','250 × 139.5 inside'],
+    ['Floor used',on.length?L.toFixed(0)+' × '+W.toFixed(0):'-','mm, the boxes\' outline'],
+    ['Weight',mass.toFixed(0)+' g','rough, '+on.length+' boxes'],
+    ['Off the true centre',mass?'<b class="'+near+'">'+dR.toFixed(1)+' mm</b>':'-',mass?(Math.abs(dX)<0.05?'':(dX>0?'forward ':'back ')+Math.abs(dX).toFixed(1)+', ')+(Math.abs(dY)<0.05?'centred across':(dY>0?'left ':'right ')+Math.abs(dY).toFixed(1))+' ('+pct.toFixed(0)+' % of the way to an edge)':''],
+    ['Tallest point',H.toFixed(0)+' mm',stacked+' box'+(stacked===1?'':'es')+' stacked; over the floor\'s underside'],
+    ['Balance height',mass?cm[2].toFixed(0)+' mm':'-','over the floor\'s underside, rough']];
+  document.getElementById('stats').innerHTML=st.map(s=>'<div class="stat"><span>'+s[0]+'</span>'+s[1]+'<span>'+s[2]+'</span></div>').join('');
+  const ul=document.getElementById('units');ul.innerHTML='';
+  inst.forEach(t=>{const li=document.createElement('li');if(t===sel)li.classList.add('sel');if(bad.has(t))li.classList.add('over');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.on;cb.setAttribute('aria-label','include '+t.u.name);cb.onclick=e=>{e.stopPropagation();t.on=cb.checked;place(t);riders(t).forEach(settle);if(t.on)settle(t);evaluate()};
+    const sw=document.createElement('span');sw.className='sw';sw.style.background='#'+t.u.parts[1%t.u.parts.length].color.toString(16).padStart(6,'0');
+    const nm=document.createElement('span');nm.textContent=t.u.name+(t.u.count>1?' '+(t.i+1):'')+(t.sup?' (on '+t.sup.u.name+(t.sup.u.count>1?' '+(t.sup.i+1):'')+')':'');nm.title=t.u.note;
+    const d=document.createElement('span');d.className='dim';const f=rotFp(t.u.foot,t.r);d.textContent=(t.u.coin_max?(t.coins||0)+' quarters · ':'')+(f[1]-f[0]).toFixed(0)+'×'+(f[3]-f[2]).toFixed(0)+'×'+t.u.h.toFixed(0);
+    li.append(cb,sw,nm,d);li.onclick=()=>{select(t)};ul.appendChild(li)});
+}
+function select(t){sel=t;document.getElementById('rot').disabled=!t;const cc=document.getElementById('coinctl');cc.hidden=!(t&&t.u.coin_max);
+  if(t&&t.u.coin_max){const n=document.getElementById('coinn');n.max=t.u.coin_max;n.value=t.coins||0}evaluate()}
+document.getElementById('coinn').addEventListener('input',e=>{if(!sel||!sel.u.coin_max)return;sel.coins=Math.max(0,Math.min(sel.u.coin_max,Math.round(+e.target.value||0)));showCoins(sel);evaluate()});
+function applyLayout(list){
+  let spare=0;inst.forEach(t=>{const p=list.find(q=>q.key===t.u.key&&q.i===t.i);
+    t.coins=p&&p.coins?p.coins:0;showCoins(t);
+    if(p&&p.x!=null){t.x=p.x;t.y=p.y;t.r=p.r||0;t.on=p.on!==false}else{t.on=t.u.key!=='coins';t.r=0;t.x=CAP[0]+30-t.u.foot[0]+spare;t.y=0;spare+=t.u.foot[1]-t.u.foot[0]+10;snap(t)}t.sup=null;t.z=0;place(t)});
+  for(let pass=0;pass<3;pass++)inst.forEach(t=>{if(t.on)settle(t)});evaluate()}
+// camera
+C.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(CAP[0]/2,0,20);C.position.set(CAP[0]/2-60,-330,260);
+ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.rotateSpeed=.6;ctl.zoomSpeed=.8;ctl.screenSpacePanning=true;ctl.maxPolarAngle=Math.PI*.49;ctl.update();
+// drag
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
+function hit(e){const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,C)}
+R.domElement.addEventListener('pointerdown',e=>{hit(e);const ms=[];inst.forEach(t=>{if(t.on)t.meshes.forEach(m=>{if(m.visible)ms.push(m)})});
+  const h=ray.intersectObjects(ms,false)[0];if(!h)return;const t=inst[h.object.userData.inst];const p=ray.intersectObject(big)[0];if(!p)return;
+  const ride=[];(function add(s){riders(s).forEach(o=>{ride.push({o,dx:o.x-t.x,dy:o.y-t.y});add(o)})})(t);
+  drag={t,ride,dx:t.x-p.point.x,dy:t.y-p.point.y,id:e.pointerId};ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId);select(t)},true);
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;hit(e);const p=ray.intersectObject(big)[0];if(!p)return;drag.t.x=p.point.x+drag.dx;drag.t.y=p.point.y+drag.dy;
+  drag.ride.forEach(q=>{q.o.x=drag.t.x+q.dx;q.o.y=drag.t.y+q.dy});place(drag.t);drag.ride.forEach(q=>place(q.o))});
+const end=e=>{if(!drag)return;snap(drag.t);drag.ride.forEach(q=>{q.o.x=drag.t.x+q.dx;q.o.y=drag.t.y+q.dy});settle(drag.t);drag=null;ctl.enabled=true;evaluate()};
+R.domElement.addEventListener('pointerup',end);R.domElement.addEventListener('pointercancel',end);
+document.getElementById('rot').onclick=()=>{if(!sel)return;riders(sel).forEach(o=>{o.sup=null});sel.r=(sel.r+1)%4;snap(sel);settle(sel);inst.forEach(t=>{if(t.on&&!t.sup&&t.z>0)settle(t)});evaluate()};
+const tog=(id,f)=>{const b=document.getElementById(id);b.onclick=()=>{const v=f();b.classList.toggle('on',v);evaluate()}};
+tog('tops',()=>showTops=!showTops);tog('parts',()=>showParts=!showParts);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>applyLayout(M.presets[b.dataset.preset]));
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();(function loop(){ctl.update();R.render(S,C);requestAnimationFrame(loop)})();
+applyLayout(M.presets.balanced||M.presets.packed);
+// saved layouts, in the page's database
+const savedEl=document.getElementById('saved'),note=document.getElementById('savednote'),save=document.getElementById('save'),nameEl=document.getElementById('lname');
+const current=()=>inst.map(t=>({key:t.u.key,i:t.i,x:+t.x.toFixed(2),y:+t.y.toFixed(2),r:t.r,on:t.on,z:+t.z.toFixed(2),onTop:t.sup?t.sup.id:null,coins:t.coins||0}));
+let db=null;save.disabled=true;
+const wait=setTimeout(()=>{if(!db)note.textContent='Saving is unavailable here (the page could not reach its store).'},10000);
+const slug=s=>(s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'layout').slice(0,60);
+(window.claude?claude.use('db'):Promise.resolve(null)).then(d=>{clearTimeout(wait);if(!d){note.textContent='Sign in to claude.ai to save layouts.';return}db=d;save.disabled=false;
+  db.collection('layouts').onSnapshot(snap=>{savedEl.innerHTML='';if(!snap.docs.length){savedEl.innerHTML='<span class="fine">None saved yet.</span>';return}
+    snap.docs.forEach(doc=>{const v=doc.data()||{};const row=document.createElement('div');const n=document.createElement('span');n.textContent=(v.name||doc.id)+(v.at?' · '+String(v.at).slice(0,16).replace('T',' '):'');
+      const b=document.createElement('button');b.textContent='Load';b.onclick=()=>{if(Array.isArray(v.units))applyLayout(v.units)};row.append(n,b);savedEl.appendChild(row)})},
+    e=>{note.textContent='Saved layouts unavailable ('+(e&&e.code||'error')+').'})});
+save.onclick=()=>{if(!db)return;const name=nameEl.value.trim()||'Layout';save.disabled=true;
+  db.collection('layouts').doc(slug(name)).set({name,at:new Date().toISOString(),units:current()}).then(()=>{save.disabled=false;nameEl.value=''}).catch(e=>{save.disabled=false;note.textContent='Not saved ('+(e&&e.code||'error')+').'})};
+})();
+</script>

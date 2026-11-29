@@ -29,3 +29,5 @@ automated check had passed the defect.
 Prospective data, logged as findings happen from 2026-10-13, goes in `data/iterations_live.csv` and is kept separate. Its times are the times of the commits that recorded each finding (the hash is in `notes`); IDs follow the order things were logged, and are never renumbered, because commits and PROTOCOL.md cite them.
 
 **Hypothesis names.** `tumble/PROTOCOL.md` registered the 30 cm drops as its "H4"; in the paper they are H3b, and the paper's H4 is cycle time. The paper's H3c (15 cm) is PROTOCOL's H3c.
+
+**Other research.** `existing-tools/`: what already exists for what the repo built itself (survey, 2026-11-20).

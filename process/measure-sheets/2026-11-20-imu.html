@@ -1,0 +1,55 @@
+<title>IMU Measure Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1f22;--mute:#6b6f76;--acc:#c2410c;--pcb:#22252a;--line:#ddd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea6;--acc:#f08a4b;--pcb:#3a3f47;--line:#33373d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191c;--fg:#e8e6e1;--mute:#9a9ea6;--acc:#f08a4b;--pcb:#3a3f47;--line:#33373d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;margin:0;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:19px;margin:0 0 4px} p{margin:4px 0 10px;max-width:64ch} .m{color:var(--mute)}
+.views{display:flex;flex-wrap:wrap;gap:12px} figure{margin:0;flex:1 1 320px;min-width:0} svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mute)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;margin-top:10px;width:100%} td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+</style>
+<h1>BNO085 board: what to calliper</h1>
+<p class="m">2026-11-20, from your four photos. Adafruit's STEMMA QT board, headers soldered pins up. Positions are drawn from the photos only to show what to measure. Answer by letter ("A. 25.4 B. ...").</p>
+<div class="views">
+<figure><svg viewBox="0 0 360 300" role="img" aria-label="Top view of the board with lettered dimensions A, B, G, H, J">
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+<rect x="70" y="50" width="200" height="190" rx="10" fill="#22252a"/>
+<g fill="none" stroke="#c9a54a" stroke-width="3"><circle cx="88" cy="68" r="7"/><circle cx="252" cy="68" r="7"/><circle cx="88" cy="222" r="7"/><circle cx="252" cy="222" r="7"/></g>
+<g fill="#b9bcc2"><rect x="110" y="56" width="120" height="12" rx="2"/><rect x="110" y="222" width="120" height="12" rx="2"/></g>
+<text x="170" y="86" text-anchor="middle" font-size="11" fill="#e8e6e1">header row (RST, P0, P1, PS, DI, CS)</text>
+<text x="170" y="214" text-anchor="middle" font-size="11" fill="#e8e6e1">header row (VIN, 3Vo, GND, SCL, SDA, INT)</text>
+<rect x="72" y="125" width="26" height="36" fill="#e6d3b3"/><rect x="242" y="125" width="26" height="36" fill="#e6d3b3"/>
+<text x="110" y="148" font-size="11" fill="#e8e6e1">QT plug</text><text x="232" y="148" font-size="11" fill="#e8e6e1" text-anchor="end">QT plug</text>
+<rect x="152" y="122" width="34" height="34" fill="#3d4148"/><text x="169" y="170" text-anchor="middle" font-size="10" fill="#e8e6e1">chip</text>
+<line x1="70" y1="270" x2="270" y2="270" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="170" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#c2410c">A</text>
+<line x1="300" y1="50" x2="300" y2="240" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="312" y="150" font-size="16" font-weight="700" fill="#c2410c">B</text>
+<line x1="88" y1="30" x2="252" y2="30" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="170" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#c2410c">G</text>
+<line x1="40" y1="68" x2="40" y2="222" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/><text x="22" y="150" font-size="16" font-weight="700" fill="#c2410c">H</text>
+<text x="252" y="100" font-size="14" font-weight="700" fill="#c2410c">J</text><line x1="252" y1="88" x2="252" y2="77" stroke="#c2410c" stroke-width="1.5"/>
+</svg><figcaption>Top, chip side up. G and H centre to centre of the holes; J one hole's diameter.</figcaption></figure>
+<figure><svg viewBox="0 0 360 230" role="img" aria-label="Side view of the board with lettered heights C, D, E, F">
+<defs><marker id="b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+<rect x="70" y="140" width="220" height="10" fill="#22252a"/>
+<rect x="90" y="122" width="40" height="18" fill="#3a3a3a"/><g stroke="#b9bcc2" stroke-width="3"><line x1="100" y1="60" x2="100" y2="160"/><line x1="120" y1="60" x2="120" y2="160"/></g>
+<rect x="70" y="118" width="28" height="22" fill="#e6d3b3"/>
+<rect x="190" y="130" width="34" height="10" fill="#3d4148"/>
+<line x1="320" y1="140" x2="320" y2="150" stroke="#c2410c" stroke-width="2"/><text x="328" y="150" font-size="16" font-weight="700" fill="#c2410c">C</text>
+<line x1="150" y1="60" x2="150" y2="138" stroke="#c2410c" stroke-width="2" marker-start="url(#b)" marker-end="url(#b)"/><text x="158" y="100" font-size="16" font-weight="700" fill="#c2410c">D</text>
+<line x1="110" y1="152" x2="110" y2="170" stroke="#c2410c" stroke-width="2" marker-end="url(#b)"/><text x="88" y="190" font-size="16" font-weight="700" fill="#c2410c">E</text>
+<line x1="40" y1="118" x2="40" y2="138" stroke="#c2410c" stroke-width="2" marker-start="url(#b)" marker-end="url(#b)"/><text x="22" y="132" font-size="16" font-weight="700" fill="#c2410c">F</text>
+<text x="180" y="40" text-anchor="middle" font-size="12" fill="#6b6f76">pin tips</text><text x="200" y="215" text-anchor="middle" font-size="12" fill="#6b6f76">solder stubs underneath</text>
+</svg><figcaption>Side, looking at a header row. Heights from the board's top face (D, F) or bottom face (E).</figcaption></figure>
+</div>
+<div class="tbl"><table><tr><th></th><th>Measure</th><th>The photo reads</th><th>Why</th></tr>
+<tr><td><b>A</b></td><td>Board length, along the header rows</td><td>about 25</td><td>The pocket's length</td></tr>
+<tr><td><b>B</b></td><td>Board width, header row to header row edges</td><td>about 23</td><td>The pocket's width</td></tr>
+<tr><td><b>C</b></td><td>Board thickness</td><td>about 1.6</td><td>The ledge it sits on</td></tr>
+<tr><td><b>D</b></td><td>Pin tips above the board's top face</td><td>about 8</td><td>Room for the jumper plugs on top</td></tr>
+<tr><td><b>E</b></td><td>Solder stubs below the board's bottom face</td><td>about 1.5</td><td>The clearance under it</td></tr>
+<tr><td><b>F</b></td><td>QT plug height above the top face</td><td>about 3</td><td>Only if you'll use a QT cable</td></tr>
+<tr><td><b>G</b></td><td>Holes, centre to centre, along A</td><td>about 20</td><td>Screw or peg positions</td></tr>
+<tr><td><b>H</b></td><td>Holes, centre to centre, along B</td><td>about 18</td><td>Screw or peg positions</td></tr>
+<tr><td><b>J</b></td><td>One hole's diameter</td><td>about 2.5</td><td>M2 screws, or printed pegs</td></tr></table></div>
+<p style="margin-top:12px"><b>Not numbers:</b> how will you wire it: jumpers on the header pins (which ones), or a STEMMA QT cable? And is it held by screws through its holes (you have M2 × 4 and × 6), or pegs?</p>

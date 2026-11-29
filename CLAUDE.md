@@ -56,14 +56,26 @@ output (`**/out/`, `reference/downloads/`) stays untracked. Layout and commands:
 - Before judging a revision, place parts where *his* geometry puts them: slice or ray every new
   feature first. Rev 1's first review got three verdicts wrong by assuming the old model.
 - Check the hardware as well as the parts: screw heads, pins, the real servo and camera solids. The
-  seam screws jammed because the pocket rule ignored the ball's curve under the head.
+  seam screws jammed because the pocket rule ignored the ball's curve under the head. Hole sizes come from the
+  screw plate's tested fits (`print-on-k2` section 5): every M3 hole drawn at 2.5 before it was too tight. A real
+  part's model is checked only for what it carries: measure its leads, plugs and anything proud before checking
+  against it (the pack model had no leads, and the box covered them).
+- **Name the load.** For each joint, say what force it takes (a drop, a kick, screw torque, reuse, a clip's squeeze)
+  and which part takes it. A geometric pass says nothing about it; until the bench tests it, it's a prediction,
+  not a check. Most faults past a passing check since 10-24 were forces: the stack slid when kicked, a post
+  snapped in a drop, PLA threads loosened with reuse, the clips squeezed hard enough to warp the tops (first
+  audit, 2026-11-15).
+- Every hole keeps its wall: run `builds/twin/hole_walls.walls()` on every hole a part has, its own mouth chamfer
+  excepted. A chamfer, fillet, slot or edge that bites into the ring round a hole is a break (11-14: the rig
+  lid's corner holes broke out).
 - Zero overlap isn't a fit. Where parts join, also probe the bolt axes, bores and cable paths for open
   space, with the old version as the control (`process/lessons/2026-09-27-zero-overlap-is-not-a-fit.md`).
 - Seated isn't assembled. Slide each part in along its real path, in assembly order; measure gear
   play; check that each bearing's turning race touches only turning parts
   (`process/lessons/2026-09-27-seated-is-not-assembled.md`).
 - Place a part by the feature it actually has to pass through, measured directly (the pin in the wall
-  hole), not by a proxy fit.
+  hole), not by a proxy fit. For a fit under 0.5 mm a side, his caliper of the real part wins over any model, and
+  a reading he hedged ("139 (140?)") is an estimate: the pack box was sized from a model's 141, then from that.
 - Locate a small nonzero overlap before calling it anything. 3.8 mm³ dismissed as "skin" was the servo
   tabs hitting the seam posts.
 - Use exact OCC booleans on his STLs (`tools/kit.py`), not voxels, for anything you ship.

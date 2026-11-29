@@ -1,0 +1,349 @@
+<title>ESP32 and INA219 Sizes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: the pack-end sheet's cards; per board, drawings in a two-up grid, then its table. Colors after the pack-end sheet, plus board colors. */
+:root{--bg:#f4f2ee;--fg:#22262b;--mute:#666b73;--card:#fffdf9;--line:#dcd6cc;--accent:#c4602f;--pack:#3a3d43;--wall:#e0b35c;--red:#c8372b;--blue:#2f6fb0;
+--pcb:#d3e6d8;--pcbline:#2f6b45;--mod:#3c4550;--metal:#c3c8cf;--plastic:#2b2b2b;--gold:#c9a227;--pcb2:#ddd2ec;--pcb2line:#5b3f86;--term:#3f86c4;--chip:#34373c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--pack:#c9ccd2;--wall:#c99a45;--red:#e5584b;--blue:#6aa6e6;
+--pcb:#22392b;--pcbline:#7cc79a;--mod:#56606c;--metal:#6c727c;--plastic:#0e0f11;--gold:#d8b43c;--pcb2:#33284a;--pcb2line:#b59ae0;--term:#4f95d2;--chip:#0f1012;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--pack:#c9ccd2;--wall:#c99a45;--red:#e5584b;--blue:#6aa6e6;
+--pcb:#22392b;--pcbline:#7cc79a;--mod:#56606c;--metal:#6c727c;--plastic:#0e0f11;--gold:#d8b43c;--pcb2:#33284a;--pcb2line:#b59ae0;--term:#4f95d2;--chip:#0f1012;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance}h2{font-size:18px;margin:8px 0 0;text-wrap:balance}h3{font-size:16px;margin:0 0 8px}p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:680px){.figs{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}figcaption{font-size:13px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+td:nth-child(4){font-variant-numeric:tabular-nums}
+.tag{display:inline-block;min-width:30px;text-align:center;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:0 5px;font-size:13px;white-space:nowrap}
+.flag{border-left:3px solid var(--red);padding-left:10px}
+.answer{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;overflow-x:auto;white-space:nowrap}
+.in{width:7.5em;max-width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.in:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea.notes{width:100%;box-sizing:border-box;min-height:4.5em;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);margin-top:8px}
+#status{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+#status b{color:var(--accent)}
+.q{font-size:13px;margin-top:10px}.q li{margin:2px 0}.q ul{margin:4px 0 0;padding-left:18px}
+</style>
+<div class="wrap">
+<div id="status" role="status">Loading saved answers…</div>
+<header style="display:flex;flex-direction:column;gap:6px"><h1>ESP32 and INA219: what to measure</h1>
+<p class="mute">Each board gets a box on the ESC box's pattern: it slides into an opening sized to the board, the box screws to the floor, and a top screws on. The opening needs the outline plus anything that sticks out past it, the height needs everything above and below the board, and the windows need where the leads leave. Every lettered size is one to caliper on Zach's own boards.</p>
+<p class="mute">The drawings come from the Xem Studio listings (Espressif's ESP32-DevKitC, Adafruit's INA219), so every reading in the tables is the <b>listing, not his board</b>. Clones vary; his caliper wins. "Old guess" is what the earlier box code assumed.</p>
+<p><b>Type each reading in its box</b> (write "none" for anything his board doesn't have). Each box saves as it's typed, and Claude reads them straight from here. The line below is the same answers in one line, if they're ever needed elsewhere.</p>
+<div class="answer" id="oneline">nothing yet</div>
+</header>
+<p class="flag"><b>The old ESP32 box was drawn round a typical board, not his.</b> <code>part_boxes.py</code> used 55 x 28 x 1.6 with a 4.0 shelf under it, and guessed the pin rows at 48 long and 25.4 apart. His old <code>arduino_case</code> print is 29 x 56 inside. The listing reads 54.4 x 27.9 overall, which is close, but the overall length includes the module's antenna end hanging past the board, and that changes where the box can grip. The INA219 has only ever been a listing-sized block (25.6 x 20.4 x 4.7).</p>
+
+<h2>ESP32-WROOM-32 dev board</h2>
+<div class="figs">
+<figure class="card">
+<svg viewBox="0 0 410 272" role="img" aria-label="Top view of the ESP32 dev board, module and antenna at the left hanging past the board, USB at the right with EN and BOOT buttons, two pin rows along the long edges, the old 55 by 28 guess dashed, and sizes E-A, E-B, E-D, E-E, E-F, E-J, E-K and E-L">
+<defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- 5 px/mm. PCB x 80..321 (48.2), y 70..210 (27.9). Module overhang 6.2: tip at x 49. USB 296..326 -->
+<rect x="80" y="70" width="241" height="140" rx="3" fill="var(--pcb)" stroke="var(--pcbline)" stroke-width="2"/>
+<rect x="49" y="95" width="128" height="90" fill="var(--mod)" stroke="var(--pack)"/>
+<rect x="82" y="99" width="92" height="82" rx="2" fill="var(--metal)" stroke="var(--pack)"/>
+<polyline points="54,100 54,180 60,180 60,104 66,104 66,180 72,180 72,104 78,104 78,180" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="128" y="144" text-anchor="middle" fill="var(--pack)" font-size="11">module</text>
+<text x="64" y="198" text-anchor="middle" fill="var(--mute)" font-size="10">antenna</text>
+<!-- pin pads, 19 a row at 2.54 (12.7 px), rows 25.4 apart -->
+<line x1="86.35" y1="76.5" x2="315.5" y2="76.5" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 12.7"/>
+<line x1="86.35" y1="203.5" x2="315.5" y2="203.5" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 12.7"/>
+<!-- chips (placement illustrative) -->
+<rect x="236" y="126" width="24" height="24" fill="var(--chip)"/><rect x="204" y="146" width="18" height="30" fill="var(--chip)"/>
+<text x="232" y="122" text-anchor="middle" fill="var(--mute)" font-size="10">chips</text>
+<!-- buttons and USB -->
+<rect x="288" y="92" width="18" height="18" rx="2" fill="var(--metal)" stroke="var(--pack)"/><circle cx="297" cy="101" r="4.5" fill="var(--pack)"/>
+<rect x="288" y="170" width="18" height="18" rx="2" fill="var(--metal)" stroke="var(--pack)"/><circle cx="297" cy="179" r="4.5" fill="var(--pack)"/>
+<text x="284" y="105" text-anchor="end" fill="var(--mute)" font-size="10">EN</text><text x="284" y="183" text-anchor="end" fill="var(--mute)" font-size="10">BOOT</text>
+<rect x="296" y="121" width="30" height="38" rx="2" fill="var(--metal)" stroke="var(--pack)" stroke-width="1.5"/>
+<text x="314" y="140" text-anchor="middle" fill="var(--pack)" font-size="10" transform="rotate(-90 314 140)">USB</text>
+<!-- the old guess: 55 x 28 overall, from the module tip -->
+<rect x="49" y="70" width="275" height="140" fill="none" stroke="var(--wall)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="84" y="224" fill="var(--wall)" font-size="11" font-weight="600">old guess 55 x 28</text>
+<!-- extension lines -->
+<g stroke="var(--mute)" stroke-width=".8"><line x1="49" y1="95" x2="49" y2="42"/><line x1="80" y1="70" x2="80" y2="42"/><line x1="321" y1="70" x2="321" y2="42"/><line x1="326" y1="121" x2="326" y2="42"/>
+<line x1="326" y1="121" x2="352" y2="121"/><line x1="326" y1="159" x2="352" y2="159"/><line x1="321" y1="70" x2="374" y2="70"/><line x1="321" y1="210" x2="374" y2="210"/>
+<line x1="86" y1="76.5" x2="22" y2="76.5"/><line x1="86" y1="203.5" x2="22" y2="203.5"/><line x1="315" y1="207" x2="315" y2="232"/><line x1="321" y1="210" x2="321" y2="254"/><line x1="80" y1="210" x2="80" y2="254"/></g>
+<!-- E-D module overhang, E-E USB overhang -->
+<line x1="49" y1="48" x2="80" y2="48" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="64.5" y="38" text-anchor="middle" font-weight="700" fill="var(--accent)">E-D</text>
+<line x1="305" y1="48" x2="321" y2="48" stroke="currentColor" marker-end="url(#a1)"/><line x1="342" y1="48" x2="326" y2="48" stroke="currentColor" marker-end="url(#a1)"/><text x="346" y="52" font-weight="700" fill="var(--accent)">E-E</text>
+<!-- E-K count -->
+<line x1="170" y1="60" x2="170" y2="72" stroke="var(--mute)"/><text x="176" y="60" fill="var(--accent)" font-weight="700">E-K</text><text x="203" y="60" fill="var(--mute)" font-size="11">pins in a row</text>
+<!-- E-F USB width -->
+<line x1="346" y1="121" x2="346" y2="159" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="360" y="140" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 360 140)">E-F</text>
+<!-- E-B width -->
+<line x1="370" y1="70" x2="370" y2="210" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="386" y="140" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 386 140)">E-B</text>
+<!-- E-J row spacing -->
+<line x1="28" y1="76.5" x2="28" y2="203.5" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="16" y="140" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 16 140)">E-J</text>
+<!-- E-L last pin to the USB end -->
+<line x1="301" y1="228" x2="315" y2="228" stroke="currentColor" marker-end="url(#a1)"/><line x1="335" y1="228" x2="321" y2="228" stroke="currentColor" marker-end="url(#a1)"/><text x="339" y="232" font-weight="700" fill="var(--accent)">E-L</text>
+<!-- E-A PCB length -->
+<line x1="80" y1="250" x2="321" y2="250" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="200" y="266" text-anchor="middle" font-weight="700" fill="var(--accent)">E-A</text>
+</g></svg>
+<figcaption>Top face, the module side. The module's antenna end hangs past the board at the left, as on the listing; USB at the right. Dashed tan: the old 55 x 28 guess. Pads drawn at the listing's 19 a row; a 30-pin board has 15.</figcaption>
+</figure>
+<figure class="card">
+<svg viewBox="0 0 410 252" role="img" aria-label="Side view of the ESP32 board looking at a long edge, pins pointing down with Dupont plugs dashed on them, the USB plug dashed at the right end, and sizes E-C, E-G, E-M, E-N, E-P, E-V and E-W">
+<defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- same x as the top view; board top at y 100, 1.6 thick = 8 px -->
+<rect x="80" y="100" width="241" height="8" fill="var(--pcb)" stroke="var(--pcbline)" stroke-width="1.5"/>
+<rect x="49" y="95" width="128" height="5" fill="var(--mod)" stroke="var(--pack)"/>
+<rect x="82" y="84.5" width="92" height="10.5" fill="var(--metal)" stroke="var(--pack)"/>
+<rect x="296" y="87" width="30" height="13" rx="1.5" fill="var(--metal)" stroke="var(--pack)"/>
+<!-- pin stubs above, header plastic and pins below -->
+<line x1="85.35" y1="96.25" x2="316" y2="96.25" stroke="var(--gold)" stroke-width="7.5" stroke-dasharray="2 10.7"/>
+<rect x="80" y="108" width="241" height="12.5" fill="var(--plastic)" stroke="var(--pack)"/>
+<line x1="85.35" y1="135.5" x2="316" y2="135.5" stroke="var(--gold)" stroke-width="30" stroke-dasharray="2 10.7"/>
+<!-- Dupont plugs on the pins, dashed -->
+<rect x="80" y="121" width="241" height="70" fill="var(--mute)" fill-opacity=".08" stroke="var(--mute)" stroke-dasharray="5 4"/>
+<text x="200" y="172" text-anchor="middle" fill="var(--mute)" font-size="11">Dupont plugs</text>
+<g stroke="var(--red)" stroke-width="2.5"><line x1="150" y1="191" x2="150" y2="218"/><line x1="200" y1="191" x2="200" y2="218"/><line x1="250" y1="191" x2="250" y2="218"/></g>
+<line x1="200" y1="214" x2="200" y2="228" stroke="var(--red)" stroke-width="1.5" marker-end="url(#a2)" style="color:var(--red)"/>
+<text x="200" y="245" text-anchor="middle" fill="var(--mute)" font-size="11">jumper wires leave this way (pins down)</text>
+<!-- USB plug, dashed, and its cable -->
+<rect x="326" y="77" width="45" height="32" rx="3" fill="var(--mute)" fill-opacity=".08" stroke="var(--mute)" stroke-dasharray="5 4"/>
+<line x1="371" y1="93" x2="402" y2="93" stroke="var(--pack)" stroke-width="5" stroke-linecap="round"/>
+<text x="348.5" y="70" text-anchor="middle" font-weight="700" fill="var(--accent)">E-W</text>
+<!-- extension lines -->
+<g stroke="var(--mute)" stroke-width=".8"><line x1="80" y1="108" x2="14" y2="108"/><line x1="86" y1="150.5" x2="14" y2="150.5"/><line x1="80" y1="120.5" x2="34" y2="120.5"/><line x1="80" y1="100" x2="54" y2="100"/>
+<line x1="174" y1="84.5" x2="188" y2="84.5"/><line x1="321" y1="120.5" x2="341" y2="120.5"/><line x1="321" y1="191" x2="341" y2="191"/></g>
+<!-- E-N pin tips below the board -->
+<line x1="20" y1="108" x2="20" y2="150.5" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/><text x="9" y="129" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 9 129)">E-N</text>
+<!-- E-M header plastic -->
+<line x1="40" y1="94" x2="40" y2="108" stroke="currentColor" marker-end="url(#a2)"/><line x1="40" y1="135" x2="40" y2="120.5" stroke="currentColor" marker-end="url(#a2)"/><text x="44" y="140" font-weight="700" fill="var(--accent)">E-M</text>
+<!-- E-C board thickness -->
+<line x1="60" y1="86" x2="60" y2="100" stroke="currentColor" marker-end="url(#a2)"/><line x1="60" y1="122" x2="60" y2="108" stroke="currentColor" marker-end="url(#a2)"/><text x="54" y="82" text-anchor="end" font-weight="700" fill="var(--accent)">E-C</text>
+<!-- E-G tallest on top -->
+<line x1="182" y1="84.5" x2="182" y2="100" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/><text x="187" y="80" font-weight="700" fill="var(--accent)">E-G</text>
+<!-- E-P stubs above -->
+<line x1="266" y1="91" x2="274" y2="79" stroke="var(--mute)"/><text x="276" y="78" font-weight="700" fill="var(--accent)">E-P</text>
+<!-- E-V Dupont housing -->
+<line x1="335" y1="120.5" x2="335" y2="191" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/><text x="350" y="156" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 350 156)">E-V</text>
+</g></svg>
+<figcaption>Looking at a long edge, USB end on the right. Pins drawn pointing down, the way dev boards usually ship. Dashed: a Dupont plug on the pins, and the USB cable's plug. The old box hung the board upside down so the plugs went on from above. <b>E-H</b> isn't drawn: it's the tallest part on the pin side of the board besides the header itself (a chip or capacitor). Most boards are bare there: write 0.</figcaption>
+</figure>
+</div>
+<figure class="card">
+<svg viewBox="0 0 400 214" role="img" aria-label="Outline of the ESP32 board with four dashed mounting holes at the corners and sizes E-Q, E-R, E-S, E-T and E-U" style="max-width:520px">
+<defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- 4 px/mm: PCB x 100..293, y 50..162; holes drawn 3 dia, 3 from the edges -->
+<rect x="100" y="50" width="193" height="112" rx="3" fill="var(--pcb)" stroke="var(--pcbline)" stroke-width="2"/>
+<rect x="293" y="98" width="5" height="16" fill="var(--metal)" stroke="var(--pack)"/><text x="302" y="110" fill="var(--mute)" font-size="10">USB</text>
+<g fill="var(--card)" stroke="var(--pack)" stroke-width="1.5" stroke-dasharray="3 2"><circle cx="112" cy="62" r="6"/><circle cx="281" cy="62" r="6"/><circle cx="112" cy="150" r="6"/><circle cx="281" cy="150" r="6"/></g>
+<text x="196" y="100" text-anchor="middle" fill="var(--mute)" font-size="11">Only if his board has holes.</text>
+<text x="196" y="116" text-anchor="middle" fill="var(--mute)" font-size="11">The listing's DevKitC has none.</text>
+<g stroke="var(--mute)" stroke-width=".8"><line x1="112" y1="56" x2="112" y2="24"/><line x1="281" y1="56" x2="281" y2="24"/><line x1="287" y1="62" x2="326" y2="62"/><line x1="287" y1="150" x2="326" y2="150"/>
+<line x1="100" y1="162" x2="100" y2="188"/><line x1="112" y1="156" x2="112" y2="188"/><line x1="293" y1="162" x2="306" y2="162"/></g>
+<!-- E-Q diameter -->
+<line x1="70" y1="40" x2="107" y2="58" stroke="var(--mute)"/><text x="66" y="40" text-anchor="end" font-weight="700" fill="var(--accent)">E-Q</text>
+<!-- E-R along -->
+<line x1="112" y1="30" x2="281" y2="30" stroke="currentColor" marker-start="url(#a3)" marker-end="url(#a3)"/><text x="196" y="24" text-anchor="middle" font-weight="700" fill="var(--accent)">E-R</text>
+<!-- E-S across -->
+<line x1="320" y1="62" x2="320" y2="150" stroke="currentColor" marker-start="url(#a3)" marker-end="url(#a3)"/><text x="336" y="106" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 336 106)">E-S</text>
+<!-- E-T hole to the short edge -->
+<line x1="86" y1="184" x2="100" y2="184" stroke="currentColor" marker-end="url(#a3)"/><line x1="126" y1="184" x2="112" y2="184" stroke="currentColor" marker-end="url(#a3)"/><text x="82" y="188" text-anchor="end" font-weight="700" fill="var(--accent)">E-T</text>
+<!-- E-U hole to the long edge -->
+<line x1="300" y1="136" x2="300" y2="150" stroke="currentColor" marker-end="url(#a3)"/><line x1="300" y1="176" x2="300" y2="162" stroke="currentColor" marker-end="url(#a3)"/><text x="306" y="190" font-weight="700" fill="var(--accent)">E-U</text>
+</g></svg>
+<figcaption>Mounting holes, if any. Hole places are drawn where clones often put them; measure the real ones. A board with no holes gets held by its edges instead.</figcaption>
+</figure>
+<section class="card"><h3>ESP32: what to measure</h3><div class="tbl"><table>
+<tr><th></th><th>His reading</th><th>Measure</th><th>Listing, not his board</th><th>Why</th></tr>
+<tr><td><span class="tag">E-A</span></td><td><input class="in" data-k="E-A" inputmode="decimal" autocomplete="off" aria-label="E-A reading"></td><td>Board length, edge to edge of the green board only (not the module's overhang, not the USB)</td><td>48.2; old guess 55 overall</td><td>The opening's length, where the box can grip.</td></tr>
+<tr><td><span class="tag">E-B</span></td><td><input class="in" data-k="E-B" inputmode="decimal" autocomplete="off" aria-label="E-B reading"></td><td>Board width, long edge to long edge</td><td>27.9; old guess 28; old case 29 inside</td><td>The opening's width.</td></tr>
+<tr><td><span class="tag">E-C</span></td><td><input class="in" data-k="E-C" inputmode="decimal" autocomplete="off" aria-label="E-C reading"></td><td>Board thickness</td><td>not listed; old guess 1.6</td><td>The ledge or ridge that holds it.</td></tr>
+<tr><td><span class="tag">E-D</span></td><td><input class="in" data-k="E-D" inputmode="decimal" autocomplete="off" aria-label="E-D reading"></td><td>How far the module's antenna end hangs past the board's end (0 if flush)</td><td>about 6.2 (54.4 less 48.2)</td><td>The opening is longer there, but only above the board.</td></tr>
+<tr><td><span class="tag">E-E</span></td><td><input class="in" data-k="E-E" inputmode="decimal" autocomplete="off" aria-label="E-E reading"></td><td>How far the USB socket sticks out past the board's other end</td><td>not listed</td><td>Room past the end, and where the USB window starts.</td></tr>
+<tr><td><span class="tag">E-F</span></td><td><input class="in" data-k="E-F" inputmode="decimal" autocomplete="off" aria-label="E-F reading"></td><td>USB socket: width x height (and micro-USB or USB-C?)</td><td>micro-USB, size not listed</td><td>The USB window in the end wall.</td></tr>
+<tr><td><span class="tag">E-G</span></td><td><input class="in" data-k="E-G" inputmode="decimal" autocomplete="off" aria-label="E-G reading"></td><td>Tallest thing on the top face, measured up from the board's top (module can, USB, or a button)</td><td>module about 3.1 (Espressif's module sheet)</td><td>Room above the board.</td></tr>
+<tr><td><span class="tag">E-H</span></td><td><input class="in" data-k="E-H" inputmode="decimal" autocomplete="off" aria-label="E-H reading"></td><td>Tallest thing on the bottom face, not counting the pin header (a chip or capacitor; 0 if bare)</td><td>not listed</td><td>Whether a ledge under the board would hit something.</td></tr>
+<tr><td><span class="tag">E-J</span></td><td><input class="in" data-k="E-J" inputmode="decimal" autocomplete="off" aria-label="E-J reading"></td><td>Pin row spacing, centre of one row to centre of the other</td><td>not listed; old guess 25.4</td><td>Where the plug rows sit against the walls.</td></tr>
+<tr><td><span class="tag">E-K</span></td><td><input class="in" data-k="E-K" inputmode="decimal" autocomplete="off" aria-label="E-K reading"></td><td>Pins in one row (a count)</td><td>19 (38-pin board); 30-pin boards have 15</td><td>Tells which board it is, and how long the plug rows are.</td></tr>
+<tr><td><span class="tag">E-L</span></td><td><input class="in" data-k="E-L" inputmode="decimal" autocomplete="off" aria-label="E-L reading"></td><td>Centre of the last pin to the USB end of the board</td><td>not listed</td><td>Whether an end ridge can grip the board clear of the pins.</td></tr>
+<tr><td><span class="tag">E-M</span></td><td><input class="in" data-k="E-M" inputmode="decimal" autocomplete="off" aria-label="E-M reading"></td><td>Header's plastic strip: its height, from the board's face to the strip's far side</td><td>typical 2.5</td><td>Where a plug seats.</td></tr>
+<tr><td><span class="tag">E-N</span></td><td><input class="in" data-k="E-N" inputmode="decimal" autocomplete="off" aria-label="E-N reading"></td><td>Pin tips: board's face to the tips, on the side the long pins point</td><td>typical 8.5</td><td>Room for the pins and the plugs on them.</td></tr>
+<tr><td><span class="tag">E-P</span></td><td><input class="in" data-k="E-P" inputmode="decimal" autocomplete="off" aria-label="E-P reading"></td><td>Pin stubs on the other face: how far they stand up</td><td>typical 1 to 2</td><td>The face that lies on a ledge has to clear these.</td></tr>
+<tr><td><span class="tag">E-Q</span></td><td><input class="in" data-k="E-Q" inputmode="decimal" autocomplete="off" aria-label="E-Q reading"></td><td>Mounting hole diameter (or "none")</td><td>DevKitC: no holes</td><td>Screws or pins through the board, if it has holes.</td></tr>
+<tr><td><span class="tag">E-R</span></td><td><input class="in" data-k="E-R" inputmode="decimal" autocomplete="off" aria-label="E-R reading"></td><td>Hole spacing along the board, centre to centre</td><td>-</td><td>The post pattern.</td></tr>
+<tr><td><span class="tag">E-S</span></td><td><input class="in" data-k="E-S" inputmode="decimal" autocomplete="off" aria-label="E-S reading"></td><td>Hole spacing across the board, centre to centre</td><td>-</td><td>The post pattern.</td></tr>
+<tr><td><span class="tag">E-T</span></td><td><input class="in" data-k="E-T" inputmode="decimal" autocomplete="off" aria-label="E-T reading"></td><td>Hole centre to the nearest short edge</td><td>-</td><td>Places the pattern on the board, and the wall a post keeps.</td></tr>
+<tr><td><span class="tag">E-U</span></td><td><input class="in" data-k="E-U" inputmode="decimal" autocomplete="off" aria-label="E-U reading"></td><td>Hole centre to the nearest long edge</td><td>-</td><td>The same, across.</td></tr>
+<tr><td><span class="tag">E-V</span></td><td><input class="in" data-k="E-V" inputmode="decimal" autocomplete="off" aria-label="E-V reading"></td><td>One of his Dupont jumpers: length of its plastic housing</td><td>old guess 14</td><td>Room over the pins; the same plugs go on the INA219's header.</td></tr>
+<tr><td><span class="tag">E-W</span></td><td><input class="in" data-k="E-W" inputmode="decimal" autocomplete="off" aria-label="E-W reading"></td><td>The USB cable he'll use: plug body width x height, and its length from the socket to where the cable can bend</td><td>-</td><td>Only if the cable stays plugged in: the window and the room past the end.</td></tr>
+</table></div>
+<div class="q mute">Not numbers:<ul>
+<li>Which way up in the box: module up with the pins down, or upside down with the pins up (the old box's pick, so plugs go on from above)?</li>
+<li>Does the USB cable stay plugged in while driving, or only for flashing? Do EN and BOOT need reaching with the top on?</li>
+<li>Are the pins factory-soldered, and which way do they point? All pins plugged, or only a few (which)?</li>
+<li>A photo of each face, top and bottom.</li></ul><textarea class="notes" data-k="E-notes" placeholder="Answers to the questions above"></textarea></div></section>
+
+<h2>INA219 current sensor (MCU-219)</h2>
+<div class="figs">
+<figure class="card">
+<svg viewBox="0 0 370 324" role="img" aria-label="Top view of the INA219 board, screw terminal block at the top edge, six-pin header at the bottom edge, four corner holes, shunt resistor, chip and A0 A1 pads, and sizes I-A, I-B, I-D, I-F, I-G, I-K, I-L, I-M, I-N, I-P, I-Q and I-R">
+<defs><marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- 8 px/mm. Board x 90..293.2 (25.4), y 80..242.6 (20.32). Holes at +-10.16, +-7.62 from the centre (191.6, 161.3) -->
+<rect x="90" y="80" width="203.2" height="162.6" rx="20" fill="var(--pcb2)" stroke="var(--pcb2line)" stroke-width="2"/>
+<g fill="var(--card)" stroke="var(--pack)" stroke-width="1.5"><circle cx="110.3" cy="100.5" r="10"/><circle cx="272.9" cy="100.5" r="10"/><circle cx="110.3" cy="222.5" r="10"/><circle cx="272.9" cy="222.5" r="10"/></g>
+<!-- STEMMA QT side plugs, listing only -->
+<g fill="none" stroke="var(--mute)" stroke-dasharray="4 3"><rect x="90.5" y="137.5" width="39.5" height="48"/><rect x="253.2" y="137.5" width="39.5" height="48"/></g>
+<!-- terminal block, overhanging the top edge 1 mm -->
+<rect x="163.6" y="72" width="56" height="60" rx="2" fill="var(--term)" stroke="var(--pack)" stroke-width="1.5"/>
+<g fill="var(--metal)" stroke="var(--pack)"><circle cx="177.6" cy="104" r="9"/><circle cx="205.6" cy="104" r="9"/></g>
+<g stroke="var(--pack)" stroke-width="2"><line x1="171" y1="104" x2="184" y2="104"/><line x1="199" y1="104" x2="212" y2="104"/></g>
+<g fill="var(--chip)"><rect x="170" y="73" width="15" height="6"/><rect x="198" y="73" width="15" height="6"/></g>
+<!-- shunt, chip, address pads -->
+<rect x="170" y="146" width="44" height="20" fill="var(--chip)"/><text x="192" y="160" text-anchor="middle" fill="#e8e8e8" font-size="9">R100</text>
+<rect x="182" y="178" width="20" height="20" fill="var(--chip)"/>
+<g fill="var(--gold)"><rect x="222" y="198" width="5" height="9"/><rect x="229" y="198" width="5" height="9"/><rect x="240" y="198" width="5" height="9"/><rect x="247" y="198" width="5" height="9"/></g>
+<text x="237" y="194" text-anchor="middle" fill="var(--mute)" font-size="9">A0  A1</text>
+<!-- six-pin header pads -->
+<rect x="130.6" y="222.8" width="122" height="20" fill="none" stroke="var(--pack)" stroke-dasharray="3 2"/>
+<line x1="140.8" y1="233" x2="243" y2="233" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 20.32"/>
+<!-- extension lines -->
+<g stroke="var(--mute)" stroke-width=".8"><line x1="90" y1="100" x2="90" y2="50"/><line x1="163.6" y1="72" x2="163.6" y2="50"/><line x1="219.6" y1="72" x2="219.6" y2="50"/><line x1="219.6" y1="72" x2="238" y2="72"/>
+<line x1="293" y1="80" x2="324" y2="80"/><line x1="293" y1="242.6" x2="324" y2="242.6"/><line x1="283" y1="100.5" x2="351" y2="100.5"/><line x1="283" y1="222.5" x2="351" y2="222.5"/>
+<line x1="130" y1="233" x2="70" y2="233"/><line x1="100" y1="242.6" x2="70" y2="242.6"/>
+<line x1="90" y1="225" x2="90" y2="306"/><line x1="293.2" y1="225" x2="293.2" y2="306"/><line x1="140.8" y1="238" x2="140.8" y2="262"/><line x1="110.3" y1="232.5" x2="110.3" y2="286"/><line x1="272.9" y1="232.5" x2="272.9" y2="286"/></g>
+<!-- I-G terminal end to the short edge, I-D terminal length -->
+<line x1="90" y1="55" x2="163.6" y2="55" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="126.8" y="47" text-anchor="middle" font-weight="700" fill="var(--accent)">I-G</text>
+<line x1="163.6" y1="55" x2="219.6" y2="55" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="191.6" y="47" text-anchor="middle" font-weight="700" fill="var(--accent)">I-D</text>
+<!-- I-F overhang -->
+<line x1="232" y1="58" x2="232" y2="72" stroke="currentColor" marker-end="url(#a4)"/><line x1="232" y1="94" x2="232" y2="80" stroke="currentColor" marker-end="url(#a4)"/><text x="238" y="66" font-weight="700" fill="var(--accent)">I-F</text>
+<!-- I-B width, I-P hole spacing across -->
+<line x1="318" y1="80" x2="318" y2="242.6" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="331" y="161" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 331 161)">I-B</text>
+<line x1="345" y1="100.5" x2="345" y2="222.5" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="358" y="161" text-anchor="middle" font-weight="700" fill="var(--accent)" transform="rotate(-90 358 161)">I-P</text>
+<!-- I-Q hole to the short edge, I-R hole to the long edge, I-M diameter -->
+<line x1="90" y1="100.5" x2="110.3" y2="100.5" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="104" y="126" text-anchor="middle" font-weight="700" fill="var(--accent)">I-Q</text>
+<line x1="272.9" y1="222.5" x2="272.9" y2="242.6" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="279" y="216" font-weight="700" fill="var(--accent)">I-R</text>
+<line x1="62" y1="192" x2="103" y2="215" stroke="var(--mute)"/><text x="58" y="192" text-anchor="end" font-weight="700" fill="var(--accent)">I-M</text>
+<!-- I-L header row to its edge -->
+<line x1="75" y1="219" x2="75" y2="233" stroke="currentColor" marker-end="url(#a4)"/><line x1="75" y1="257" x2="75" y2="242.6" stroke="currentColor" marker-end="url(#a4)"/><text x="68" y="252" text-anchor="end" font-weight="700" fill="var(--accent)">I-L</text>
+<!-- I-K first header pin to the short edge, I-N hole spacing along, I-A length -->
+<line x1="90" y1="258" x2="140.8" y2="258" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="115.4" y="273" text-anchor="middle" font-weight="700" fill="var(--accent)">I-K</text>
+<line x1="110.3" y1="282" x2="272.9" y2="282" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="191.6" y="297" text-anchor="middle" font-weight="700" fill="var(--accent)">I-N</text>
+<line x1="90" y1="302" x2="293.2" y2="302" stroke="currentColor" marker-start="url(#a4)" marker-end="url(#a4)"/><text x="191.6" y="318" text-anchor="middle" font-weight="700" fill="var(--accent)">I-A</text>
+</g></svg>
+<figcaption>Top face. Screw terminal at the top edge (its wire holes face out), the six-pin header at the bottom edge. Drawn at the listing's 25.4 x 20.32 with its four holes. Dashed side plugs: the listing's STEMMA QT connectors, which a clone may not have.</figcaption>
+</figure>
+<figure class="card">
+<svg viewBox="0 0 370 222" role="img" aria-label="Side view of the INA219 looking at a short edge, terminal block at the left with a wire going in, header dashed at the right pointing up, and sizes I-C, I-E, I-H, I-J, I-S, I-T and I-U">
+<defs><marker id="a5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- 8 px/mm. Board across its width: x 90..252.6, top at y 140, 1.6 thick -->
+<rect x="90" y="140" width="162.6" height="12.8" fill="var(--pcb2)" stroke="var(--pcb2line)" stroke-width="1.5"/>
+<!-- terminal block, 8.5 tall drawn, 1 mm past the edge -->
+<rect x="82" y="72" width="60" height="68" rx="2" fill="var(--term)" stroke="var(--pack)" stroke-width="1.5"/>
+<rect x="82" y="108" width="7" height="24" fill="var(--chip)"/>
+<rect x="110" y="152.8" width="4" height="28" fill="var(--gold)"/>
+<!-- the wire into the terminal -->
+<line x1="16" y1="120" x2="82" y2="120" stroke="var(--red)" stroke-width="20" stroke-linecap="round"/>
+<!-- shunt and chip -->
+<rect x="160" y="135" width="20" height="5" fill="var(--chip)"/><rect x="186" y="131" width="16" height="9" fill="var(--chip)"/>
+<!-- header, pins up, dashed: one possibility -->
+<g opacity=".75"><rect x="232.2" y="120" width="20.3" height="20" fill="var(--plastic)" fill-opacity=".5" stroke="var(--pack)" stroke-dasharray="3 2"/>
+<rect x="241.4" y="72" width="2" height="68" fill="var(--gold)"/><rect x="241.4" y="152.8" width="2" height="10" fill="var(--gold)"/></g>
+<text x="242" y="62" text-anchor="middle" fill="var(--mute)" font-size="11">header: up, down, or none?</text>
+<text x="82" y="204" fill="var(--mute)" font-size="11">terminal edge</text><text x="253" y="204" text-anchor="end" fill="var(--mute)" font-size="11">header edge</text>
+<!-- extension lines -->
+<g stroke="var(--mute)" stroke-width=".8"><line x1="142" y1="72" x2="158" y2="72"/><line x1="243.4" y1="72" x2="274" y2="72"/><line x1="252.6" y1="140" x2="306" y2="140"/><line x1="252.6" y1="152.8" x2="306" y2="152.8"/>
+<line x1="232" y1="120" x2="216" y2="120"/><line x1="114" y1="180.8" x2="131" y2="180.8"/><line x1="30" y1="110" x2="48" y2="110"/><line x1="30" y1="130" x2="48" y2="130"/></g>
+<!-- I-T wire diameter -->
+<line x1="40" y1="96" x2="40" y2="110" stroke="currentColor" marker-end="url(#a5)"/><line x1="40" y1="144" x2="40" y2="130" stroke="currentColor" marker-end="url(#a5)"/><text x="46" y="94" font-weight="700" fill="var(--accent)">I-T</text>
+<!-- I-E terminal height -->
+<line x1="150" y1="72" x2="150" y2="140" stroke="currentColor" marker-start="url(#a5)" marker-end="url(#a5)"/><text x="155" y="100" font-weight="700" fill="var(--accent)">I-E</text>
+<!-- I-U tallest other part -->
+<line x1="184" y1="106" x2="193" y2="130" stroke="var(--mute)"/><text x="182" y="104" text-anchor="end" font-weight="700" fill="var(--accent)">I-U</text>
+<!-- I-J header plastic -->
+<line x1="222" y1="120" x2="222" y2="140" stroke="currentColor" marker-start="url(#a5)" marker-end="url(#a5)"/><text x="222" y="112" text-anchor="middle" font-weight="700" fill="var(--accent)">I-J</text>
+<!-- I-H pin tips -->
+<line x1="268" y1="72" x2="268" y2="140" stroke="currentColor" marker-start="url(#a5)" marker-end="url(#a5)"/><text x="273" y="104" font-weight="700" fill="var(--accent)">I-H</text>
+<!-- I-C thickness -->
+<line x1="300" y1="126" x2="300" y2="140" stroke="currentColor" marker-end="url(#a5)"/><line x1="300" y1="167" x2="300" y2="152.8" stroke="currentColor" marker-end="url(#a5)"/><text x="306" y="132" font-weight="700" fill="var(--accent)">I-C</text>
+<!-- I-S under the board -->
+<line x1="125" y1="152.8" x2="125" y2="180.8" stroke="currentColor" marker-start="url(#a5)" marker-end="url(#a5)"/><text x="131" y="172" font-weight="700" fill="var(--accent)">I-S</text>
+</g></svg>
+<figcaption>Looking at a short edge: terminal block at the left with a wire going in, the header at the right. The header is drawn dashed and pointing up, as one possibility: the listing's board ships with it loose.</figcaption>
+</figure>
+</div>
+<section class="card"><h3>INA219: what to measure</h3><div class="tbl"><table>
+<tr><th></th><th>His reading</th><th>Measure</th><th>Listing, not his board</th><th>Why</th></tr>
+<tr><td><span class="tag">I-A</span></td><td><input class="in" data-k="I-A" inputmode="decimal" autocomplete="off" aria-label="I-A reading"></td><td>Board length, along the header and terminal edges</td><td>25.4; old block 25.6</td><td>The opening's length.</td></tr>
+<tr><td><span class="tag">I-B</span></td><td><input class="in" data-k="I-B" inputmode="decimal" autocomplete="off" aria-label="I-B reading"></td><td>Board width, header edge to terminal edge (board only, not the terminal's overhang)</td><td>20.32; Adafruit's older board 22.24; old block 20.4</td><td>The opening's width.</td></tr>
+<tr><td><span class="tag">I-C</span></td><td><input class="in" data-k="I-C" inputmode="decimal" autocomplete="off" aria-label="I-C reading"></td><td>Board thickness</td><td>1.6</td><td>The ledge or ridge that holds it.</td></tr>
+<tr><td><span class="tag">I-D</span></td><td><input class="in" data-k="I-D" inputmode="decimal" autocomplete="off" aria-label="I-D reading"></td><td>Terminal block: length along the edge</td><td>not modelled (2-pin, 3.5 pitch)</td><td>The window for its wires.</td></tr>
+<tr><td><span class="tag">I-E</span></td><td><input class="in" data-k="I-E" inputmode="decimal" autocomplete="off" aria-label="I-E reading"></td><td>Terminal block: height above the board's top, screw heads included</td><td>not modelled</td><td>Usually the tallest thing: sets the room above.</td></tr>
+<tr><td><span class="tag">I-F</span></td><td><input class="in" data-k="I-F" inputmode="decimal" autocomplete="off" aria-label="I-F reading"></td><td>How far the terminal block sticks out past the board's edge (0 if flush)</td><td>not modelled</td><td>The opening is wider there.</td></tr>
+<tr><td><span class="tag">I-G</span></td><td><input class="in" data-k="I-G" inputmode="decimal" autocomplete="off" aria-label="I-G reading"></td><td>Terminal block's near end to the board's nearest short edge</td><td>not modelled</td><td>Where its window sits along the wall.</td></tr>
+<tr><td><span class="tag">I-H</span></td><td><input class="in" data-k="I-H" inputmode="decimal" autocomplete="off" aria-label="I-H reading"></td><td>Header pins: board's face to the tips, on the side the long pins point</td><td>ships loose</td><td>Room for the pins and the plugs on them.</td></tr>
+<tr><td><span class="tag">I-J</span></td><td><input class="in" data-k="I-J" inputmode="decimal" autocomplete="off" aria-label="I-J reading"></td><td>Header's plastic strip: its height off the board</td><td>typical 2.5</td><td>Where a plug seats (housing length: E-V).</td></tr>
+<tr><td><span class="tag">I-K</span></td><td><input class="in" data-k="I-K" inputmode="decimal" autocomplete="off" aria-label="I-K reading"></td><td>Centre of the first header pin to the nearest short edge</td><td>not modelled</td><td>Where the plug window sits along the wall.</td></tr>
+<tr><td><span class="tag">I-L</span></td><td><input class="in" data-k="I-L" inputmode="decimal" autocomplete="off" aria-label="I-L reading"></td><td>Header row's centre to the header edge</td><td>not modelled</td><td>How close the plugs come to the wall.</td></tr>
+<tr><td><span class="tag">I-M</span></td><td><input class="in" data-k="I-M" inputmode="decimal" autocomplete="off" aria-label="I-M reading"></td><td>Mounting hole diameter, and how many holes</td><td>2.5, four</td><td>An M2 or M2.5 screw or a printed pin, if they fit.</td></tr>
+<tr><td><span class="tag">I-N</span></td><td><input class="in" data-k="I-N" inputmode="decimal" autocomplete="off" aria-label="I-N reading"></td><td>Hole spacing along, centre to centre</td><td>20.32</td><td>The post pattern.</td></tr>
+<tr><td><span class="tag">I-P</span></td><td><input class="in" data-k="I-P" inputmode="decimal" autocomplete="off" aria-label="I-P reading"></td><td>Hole spacing across, centre to centre</td><td>15.24</td><td>The post pattern.</td></tr>
+<tr><td><span class="tag">I-Q</span></td><td><input class="in" data-k="I-Q" inputmode="decimal" autocomplete="off" aria-label="I-Q reading"></td><td>Hole centre to the nearest short edge</td><td>2.54</td><td>Places the pattern, and the wall a post keeps.</td></tr>
+<tr><td><span class="tag">I-R</span></td><td><input class="in" data-k="I-R" inputmode="decimal" autocomplete="off" aria-label="I-R reading"></td><td>Hole centre to the nearest long edge</td><td>2.54</td><td>The same, across.</td></tr>
+<tr><td><span class="tag">I-S</span></td><td><input class="in" data-k="I-S" inputmode="decimal" autocomplete="off" aria-label="I-S reading"></td><td>Tallest thing under the board (terminal pins, solder, header stubs)</td><td>not modelled</td><td>The face that lies on a ledge or posts has to clear these.</td></tr>
+<tr><td><span class="tag">I-T</span></td><td><input class="in" data-k="I-T" inputmode="decimal" autocomplete="off" aria-label="I-T reading"></td><td>The wire he'll put in the terminal: outside diameter with insulation (and which wire it is)</td><td>-</td><td>The wire window, and its bend room.</td></tr>
+<tr><td><span class="tag">I-U</span></td><td><input class="in" data-k="I-U" inputmode="decimal" autocomplete="off" aria-label="I-U reading"></td><td>Tallest other part on the top face (shunt resistor, chip, side plugs if any)</td><td>side plugs 2.96 (STEMMA QT)</td><td>Room above where the terminal isn't.</td></tr>
+</table></div>
+<div class="q mute">Not numbers:<ul>
+<li>Is the header soldered yet, and which way do the pins point? Is the terminal block soldered, wire holes facing out past the edge?</li>
+<li>Which way up in the box, and which way do the terminal's wires leave?</li>
+<li>Has A0 been bridged? The PCA9685 already sits at address 0x40, the INA219's default. Easier to solder before it's boxed.</li>
+<li>A photo of each face.</li></ul><textarea class="notes" data-k="I-notes" placeholder="Answers to the questions above"></textarea></div></section>
+<h2>BNO085 IMU (Adafruit 4754)</h2>
+<section class="card"><h3>IMU: one more number for its cradle</h3><div class="tbl"><table>
+<tr><th></th><th>His reading</th><th>Measure</th><th>Drawn</th><th>Why</th></tr>
+<tr><td><span class="tag">M-A</span></td><td><input class="in" data-k="M-A" inputmode="decimal" autocomplete="off" aria-label="M-A reading"></td><td>Widest solder stub under the board, measured across (a header pin's blob of solder, seen from below)</td><td>1.8 (a guess)</td><td>The cradle's four corner pads stand 0.41 off the nearest stub: a stub over about 2.6 across makes the board rock.</td></tr>
+</table></div>
+<div class="q mute">Anything else about it:<textarea class="notes" data-k="M-notes" placeholder="Optional"></textarea></div></section>
+</div>
+
+<script>
+(function(){
+const ins=[...document.querySelectorAll('[data-k]')], st=document.getElementById('status'), one=document.getElementById('oneline');
+const id=k=>k.replace(/[^A-Za-z0-9]/g,'_');
+const LS='esp32-ina219-sheet';
+let local={};try{local=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+for(const el of ins){if(local[el.dataset.k]!=null&&!el.value)el.value=local[el.dataset.k]}
+function line(){const parts=ins.filter(e=>e.tagName==='INPUT'&&e.value.trim()).map(e=>e.dataset.k+' '+e.value.trim());one.textContent=parts.length?parts.join(', '):'nothing yet'}
+line();
+function setStatus(html){st.innerHTML=html}
+let db=null,timers={},pending=0,filled=()=>ins.filter(e=>e.value.trim()).length;
+function counts(){return filled()+' of '+ins.length+' filled'}
+setStatus('Saving on this device only for now ('+counts()+')…');
+const wait=setTimeout(()=>{if(!db)setStatus('Saved on this device only: the page could not reach the shared store. Your entries are kept here; tell Claude, or copy the one-line answer. ('+counts()+')')},10000);
+claude.use('db').then(d=>{
+  if(!d){clearTimeout(wait);setStatus('Saved on this device only (sign in to claude.ai so Claude can read them). '+counts());return}
+  db=d;clearTimeout(wait);
+  db.collection('answers').onSnapshot(snap=>{
+    for(const doc of snap.docs){const v=(doc.data()||{}).value;const el=ins.find(e=>id(e.dataset.k)===doc.id);
+      if(el&&document.activeElement!==el&&typeof v==='string'&&!el.value)el.value=v}
+    line();if(!pending)setStatus('<b>Saved for Claude.</b> '+counts()+'. Keep typing; each box saves itself.')
+  },e=>setStatus('Saved on this device only: the shared store refused ('+(e&&e.code||'error')+'). '+counts()));
+  // anything typed before the store answered goes up now
+  for(const el of ins){if(el.value.trim())save(el)}
+});
+function save(el){
+  if(!db)return;
+  clearTimeout(timers[el.dataset.k]);pending++;setStatus('Saving…');
+  timers[el.dataset.k]=setTimeout(()=>{
+    db.collection('answers').doc(id(el.dataset.k)).set({key:el.dataset.k,value:el.value.trim(),at:new Date().toISOString()})
+      .then(()=>{pending--;if(!pending)setStatus('<b>Saved for Claude.</b> '+counts())})
+      .catch(e=>{pending--;setStatus('Not saved to the shared store ('+(e&&e.code||'error')+'); kept on this device. '+counts())});
+  },500);
+}
+for(const el of ins)el.addEventListener('input',()=>{local[el.dataset.k]=el.value;try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}line();save(el)});
+})();
+</script>

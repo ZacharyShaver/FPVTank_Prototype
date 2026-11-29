@@ -1,4 +1,23 @@
 date,title,url,area,kind,what
+2026-11-22,Printed Part Profiles,https://claude.ai/artifact/CfSaoaMBoVdo3cw1WLMWwX,Sim and gauges,Explainer,Calibrated stress profiles for printed parts (the testing pyramid); our sim against them; break the six bars to make ours
+2026-11-22,Brain Box Planner,https://claude.ai/artifact/LtS6YJYySbykZvEnuG927p,Brain box,3D tool,"Every current box with its part on the floor in the 250 cap: drag, turn, snap, overlaps, rough balance, saved layouts"
+2026-11-27,ESP32 Box (end stops),https://claude.ai/artifact/FT5yGKR62jgnaz8S5uTmbP,Brain box,3D model,Four end stops hold his ESP32 by its own edges after it was about 2 mm loose; then a 15 wide USB slot through the floor for any plug body up to 14 x 10
+2026-11-27,Pi Box (hold-down),https://claude.ai/artifact/DePxkTDpuxQvBnk1Q9kD4P,Brain box,3D model,"The Pi box on his tested base: camera slot, GPIO power, and four fingers under the top whose TPU tips press the HAT corner screws, from his caliper (10.0 to the heads)"
+2026-11-22,IMU Holder Draft,https://claude.ai/artifact/3TWyk4MAZhWhdaMCUqNMgc,Brain box,3D model,"The BNO085 on four M2 screws: a box with a slotted top, or an open cradle"
+2026-11-22,ESP32 and INA219 Sizes,https://claude.ai/artifact/9daYtbUuCbux2s4NvhTicX,Brain box,measure sheet,"Lettered sizes for his ESP32 and INA219 boards, for their boxes"
+2026-11-22,PCA Box Screwed,https://claude.ai/artifact/LKe4Sw73kTZ7eNyFML4h2s,Brain box,3D model,"The 11-10 PCA box on the pack box's hold, wire windows as vents, sunk-head top"
+2026-11-22,Pack Box Vented,https://claude.ai/artifact/2EZc7cMpVnH28WXeuqSrgD,Brain box,3D model,"The tall pack box with the vent sim's 75 % windows, 8.5 posts and a sunk-head top"
+2026-11-22,ESC Box Screwed,https://claude.ai/artifact/Wifbnn1qa3CZrWpekuG2pJ,Brain box,3D model,"The 11-10 ESC box on the pack box's hold: four M3 x 8 into nuts, top on end blocks; two boxes"
+2026-11-22,Insert Plate,https://claude.ai/artifact/PzE9V8Td6H9H4Q8gRFcJ8Z,Brain box,3D model,"Heat-set insert holes 4.0-5.1 and a nut tab: which hole holds, and insert vs nut pull"
+2026-11-21,Bars and Threads,https://claude.ai/artifact/8sNtq3MAUZXYmhVHidriET,Process,3D model,"Test coupons: 6 x 6 PLA bars printed lying and standing (and standing at 190 C as the control), snapped at 30 mm; an M3 hole ladder 2.9-3.3 upright and sideways, counted to stripping"
+2026-11-21,Two Bench Tests,https://claude.ai/artifact/K13gz5dGDchM9SUavu7E3Y,Process,Explainer,"The next bench test, drawn: snap bars printed standing vs lying and strip a screw-hole ladder, or measure tyre grip and motor numbers to tune the sim"
+2026-11-21,Already Built,https://claude.ai/artifact/5diRdW523ywZnHqbxUVUZS,Process,Explainer,"The reuse survey told plainly: printed plastic as crackers and peanut butter, threads as a key cutting soap, Golem's sim vs real, MuJoCo's tuning tools, gap vs overlap, scoring predictions"
+2026-11-20,Pack Box Vent,https://claude.ai/artifact/CgcUZrU5nc23WfBXffFow6,Brain box,Stress sim,"Vent windows against the solid tall box, screwed to the floor piece: 75 % vented 46 g vs solid 49 g, both at the end wall by the slot; slit control passes; 3D stress per crash case"
+2026-11-20,Pack Box Tall,https://claude.ai/artifact/SXtU7hfwEGbpJK4Lu1W9aD,Brain box,3D model,"The through-peg pack box 1.3 taller: today's clips fit, a stacked part's M3 x 8 and nut fit under the top; pockets on tree supports"
+2026-11-15,Thin Pack Clips,https://claude.ai/artifact/9PT54QqD6xzgXhxTY9q7n1,Brain box,3D model,Thin TPU clips for the through-peg pack box: 0.8 solid part under the calipered 1.3 gap; three free heights
+2026-11-15,Check Labels Review,https://claude.ai/artifact/MAKK2u3kET6TD9LaudA8zN,Process,Review doc,"The check library's first audit: 43 checks relabelled (superseded, retired, broken, watch, dormant), what it changes at the print gate, and the two calls still open"
+2026-11-15,Scorpion Print Loop,https://claude.ai/artifact/Xvsb5MYbbQQArLJXVNZq3N,Process,Diagram,"The whole process on one page: the seven stages from bench report to printer, who does each, what stops the loop, the print gate's letters, and where each record lives"
+2026-11-15,Pack Box Through,https://claude.ai/artifact/WoNa82v4ztGWpZtoRbH8B5,Brain box,3D model,"Four M3 screws through the end peg spots, nuts under the floor, the box 138 inside; printed 11-15"
 2026-11-15,Pack Box Corners,https://claude.ai/artifact/EVKS8mEAi8XVCvcF64vUH8,Brain box,3D model,Corner plates and nuts under the floor; prints mouth up with nothing hanging
 2026-11-14,Pack Box Screwed,https://claude.ai/artifact/37xyiXd3Hc6APpt6UtrDs4,Brain box,3D model,The 140 pack box with its top screwed on at four corner posts and the box screwed to a floor strip through two hollow pegs. No posts on the rig.
 2026-11-14,Screw Pad Test,https://claude.ai/artifact/TKWUUY4fPYPorcHk2o8HQP,Brain box,3D model,"Four ways an M3 holds a box to the floor by threading a pad: hollow 6 mm pegs with 3.4, 5.4, 7.4 of thread, and a plain hole with 6.0."
@@ -48,3 +67,4 @@ date,title,url,area,kind,what
 2026-09-20,Scorpion Tree Head,https://claude.ai/artifact/94q1eeyW7FKFkLAPTugMSt,Head,3D model,
 2026-09-17,Scorpion Ball Head,https://claude.ai/artifact/FsoKzonbvW3HrXWhw3G8iH,Head,3D model,
 2026-09-13,Scorpion Tilt Yoke,https://claude.ai/artifact/Y6Sa5zH3MobVs9AXxP8jeD,Head,3D model,
+2026-11-27,Mule Fit,https://claude.ai/artifact/K4tBTfsFPUC2UtaqoTuKhg,Brain box,3D model,"Every box packed onto the mule floor with the motors inside on brackets (B) or in pods outside (C), then each read on the gauges: C fits all nine and climbs better; B lands on its wheels more often"

@@ -1,5 +1,5 @@
 key,real_part,aspect,value,source,fit,evidence,waiver
-pack size,pack,outline,"inside 138 long; 26 x 45.7",his word,yes,"Zach 2026-11-15: ""138 should be the sizing for the pack to slide into on the inner part of the box. ive done this before and can somewhat eyeball these things"" (at 140.5 the pack slid and rattled). Width and height his model, fit on the 11-14 bench",
+pack size,pack,outline,"inside 138 long (26 x 45.7 from his model, LeftBattery.stl, not calipered)",his word,yes,"Zach 2026-11-15: ""138 should be the sizing for the pack to slide into on the inner part of the box. ive done this before and can somewhat eyeball these things"" (at 140.5 the pack slid and rattled). Width and height his model, fit on the 11-14 bench",
 lead notches,pack,exits,"corner notches, A-F of the 11-14 sheet",caliper,yes,"Zach 2026-11-14, process/measure-sheets/2026-11-14-pack-end.html",
 which corner,pack,orientation,"main lead up: +y at +x",tested fit,yes,"bench 11-14: leads out the corner slot (photo)",
 pack proud,pack,proud,"leads only",tested fit,no,"bench 11-14",
@@ -11,3 +11,5 @@ pegs locate,,joint,"4.6 in 5.1 (two), 4.0 (four)",tested fit,yes,"pack-140 #4: a
 floor screws clamp the box,,joint,"4 x M3 x 8 through the 1.8 lip and the 2.6 floor into nuts",under test,yes,"prediction #2, #4",
 pocket skins,,joint,"two 0.2 skins per head pocket, cut and poked out",under test,yes,"prediction #3",
 fit round the pack,,joint,"0.25 a side across; 138 inside along",under test,yes,"prediction #1",
+pack height,pack,outline,"about 47.4 on edge (45.7 model + 1.7): rim to pack top 1.3 in a box drawn 3.0",caliper,yes,"Zach 2026-11-15, process/measure-sheets/2026-11-15-clip-gap.html A",
+clip body,,joint,"TPU clip body 2.1, free 3.0",caliper,yes,"Zach 2026-11-15, clip-gap sheet B and C; the free height may read low under the jaws",

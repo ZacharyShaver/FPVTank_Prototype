@@ -45,6 +45,12 @@ def common(a, b):
 def overlap(a, b):
     return vol(common(a, b))
 
+def overlap_fast(a, b, move=None):
+    """manifold3d's overlap (tools/fast.py): within 0.04 mm³ of overlap() on check_snap's pairs, 100-500x faster once meshed.
+    For checks that repeat a boolean many times; overlap() stays the reference for anything shipped (2026-11-21)"""
+    import fast
+    return fast.overlap(a, b, move=move)
+
 def moved(s, dx=0, dy=0, dz=0):
     t = gp_Trsf(); t.SetTranslation(gp_Vec(float(dx), float(dy), float(dz)))
     return BRepBuilderAPI_Transform(s, t, True).Shape()

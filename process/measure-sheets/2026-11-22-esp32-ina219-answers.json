@@ -1,0 +1,35 @@
+{
+ "read": "2026-11-22 from the sheet artifact https://claude.ai/artifact/9daYtbUuCbux2s4NvhTicX (collection answers)",
+ "answers": {
+  "E-A": "54",
+  "E-B": "26",
+  "E-C": "1.6",
+  "E-D": "1",
+  "E-E": "1",
+  "E-F": "8",
+  "E-G": "3",
+  "E-H": "0",
+  "E-J": "22-23",
+  "E-K": "19",
+  "E-L": "3",
+  "E-M": "2.5",
+  "E-N": "8.5",
+  "E-P": "1-2 (hand soldered)",
+  "E-Q": "1.8 - 2 maybe",
+  "E-R": "50-50.15",
+  "E-S": "~22",
+  "E-T": "~1.25",
+  "E-U": "~1.25",
+  "E-V": "11",
+  "E-W": "~6x10 but larger is better to give space for it",
+  "I-notes": "I dont have this soldered togther yet will do this soon",
+  "M-A": "2.1",
+  "M-notes": "im not very good at soldering"
+ },
+ "followups": {
+  "E-J": "22.86 (Zach: \"yes\" to the standard 0.9 in)",
+  "orientation": "no preference (Zach); drawn module up, pins down",
+  "E-T/E-U": "his photo 2026-11-22-esp32-top.jpg reads B: hole centres about 1.5 from both edges, holes small; the box holds the board by its edges",
+  "USB": "micro-USB (photo), overhanging the end about 1; EN and Boot buttons beside it"
+ }
+}

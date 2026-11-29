@@ -1,7 +1,18 @@
 part,generator,registry,predictions,note
 pack_stack,builds/twin/pack_stack.py,K44,pack,"The first manifest, written 2026-11-14 while its box plate was printing"
-strap_patch,builds/twin/strap_patch.py,K47,strap,"2026-11-14: the strap test patch"
-screw_pad_test,builds/twin/screw_pad_test.py,K48,screw-pad,"2026-11-14: M3 thread in a pad under the floor"
-pack_screwed,builds/twin/pack_screwed.py,K50,pack-screwed,"2026-11-14: the pack box screwed down; no posts"
+strap_patch,builds/twin/strap_patch.py,K47,strap,2026-11-14: the strap test patch
+screw_pad_test,builds/twin/screw_pad_test.py,K48,screw-pad,2026-11-14: M3 thread in a pad under the floor
+pack_screwed,builds/twin/pack_screwed.py,K50,pack-screwed,2026-11-14: the pack box screwed down; no posts
 pack_corners,builds/twin/pack_corners.py,K53,pack-corners,"2026-11-15: corner plates, nuts under the floor; supersedes pack_screwed"
 pack_through,builds/twin/pack_through.py,K54,pack-through,"2026-11-15: screws through the end peg spots, nuts under the floor; 138 inside; replaces pack_corners"
+pack_clips,builds/twin/pack_clips.py,K55,pack-clips,"2026-11-15: thin TPU clips under the through-peg box top, body 0.8 for a calipered 1.3 gap; replace the spring stack clip there"
+pack_tall,builds/twin/pack_tall.py,K56,pack-tall,"2026-11-20: the through-peg box 1.3 taller: 2.6 over the pack for today's clips and a stacked part's nut; no skins, tree supports; supersedes the 11-15 box"
+bars_threads,builds/twin/bars_threads.py,K58,bars-threads,"2026-11-21: PLA strength across and along the layers, and M3 thread life, on his K2 (reuse survey option A)"
+insert_plate,builds/twin/insert_plate.py,K59,insert-plate,"2026-11-22: which hole holds his M3 heat-set inserts, and insert vs nut pull-out"
+esc_through,builds/twin/esc_through.py,K60,esc-through,"2026-11-22: the 11-10 ESC box screwed down as the pack box, top screwed to end blocks; two of them"
+pack_vent_box,builds/twin/pack_vent_box.py,K57,pack-vent-box,2026-11-22: the tall pack box with the vent sim's 75 % windows and a new top with sunk heads; supersedes pack_tall (not printed)
+pca_through,builds/twin/pca_through.py,K61,pca-through,"2026-11-22: the 11-10 PCA box screwed down as the pack box, sunk-head top on corner posts; his case drops in"
+imu_through,builds/twin/imu_through.py,K62,imu-through,"2026-11-22: the BNO085 on four M2 x 6 in an open cradle (Zach: ""cradles fine""), two M3 x 8 into nuts; prints mouth up"
+esp_through,builds/twin/esp_through.py,K63,esp-through,"2026-11-22: his ESP32 pins up on its module, plugs through two top slots, a TPU clip between the rows; two floor screws"
+pi_through,builds/twin/pi_through.py,K64,pi-through,"2026-11-22: his bored rpi5 base (the ring test that fit) with a plate, floor screws, posts and a sunk-head top; prints floor down"
+mule_floor,builds/twin/mule_fit.py,K65,mule-floor,"2026-11-29 (housekeeping): started for the mule floor from his 176 caliper, the listing and the two sheets; no floor drawn yet, B or C open"

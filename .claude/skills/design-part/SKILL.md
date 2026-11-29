@@ -154,6 +154,12 @@ CLAUDE.md's checking rules, with what each one caught.
 - **Exact OCC booleans** on anything shipped (`tools/kit.py`), every cut overrunning its face, the mesh report on every
   export.
 - **A new printed joint goes through `builds/twin/print_noise.py`** before it prints.
+- **Name the load** (first audit, 11-15). For each joint: the force it takes (a drop, a kick, screw torque, reuse, a
+  clip's squeeze) and the part that takes it. Write it into the predictions as an observable; no geometry check
+  passes it. Most faults past a passing check since 10-24 were forces: L20 slide, L27 snapped post, L29 threads
+  that loosen with reuse, L30 clips that warp the tops.
+- **Every hole keeps its wall:** call `hole_walls.walls()` in the part's own check, on every hole it has. Only 3 of
+  10 brain-box scripts with holes did (11-15).
 - The fuller gate, when he asks for it: the `adversary` and `gatekeeper` agents.
 
 ## 4. Showing it
