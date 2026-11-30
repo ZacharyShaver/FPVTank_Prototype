@@ -3,6 +3,123 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-11-29 (late night): The bracket on the caliper
+
+Zach filled the bracket sheet (its database, read with ArtifactData): A 47, B 40, C ~1.5, D ~14, E 13, F ~40, G 40, H 3.5, J 34, K 27.7,
+L 6.3, M 3.4, N 28; the motor bolts on with every screw by hand, the face flat, the shaft at either end of the slot; the bracket's own
+screws came ("extremely shitty and Chinese. the holes are m3"); an M3 goes "about 12 mm" into a gearbox face hole; the plug "points
+slightly to the side" (photo of a motor on a bracket, kept). The drawing's 43 deep base and 3.2 plate are superseded: 40 and about 1.5.
+A 47 and G 40 put the round end's centre, so the gearbox's, at 27 up: the shelf's 1.5 over the gearboxes stands on his caliper now.
+K, L and M equal the listing's to 0.1, and J and M disagree by 0.8 on the base holes' centres across: the floor's bracket holes take
+4.0, so either fits. The thinner plate moves the motors and wheels 1.7 out (218 across the tyres). The fit's lead-turn check is
+retired (the plug points sideways). Shelf checks all pass; the fit passes. Still open for the shelf's gate: the M3 x 12 for its feet,
+and the Pi box's and screws' bookkeeping rows.
+
+## 2026-11-29 (night, end): Keep it simple; the shelf loses its lips; the plug points sideways
+
+Zach: "you can keep the design we have now, we dont need to optimize before we made a working model. It can be crappy its the whole
+point right now we want a model that fails quick and is easy to measure. Simple is good with the shelf". So the brackets stay on the
+floor (the hung-under idea below is not pursued) and the propped shelf stays. One simplification that also fixed a clash: the lips are
+off (`pi_shelf.LIPS`): the face's top is round and two motor screws sit 30 degrees either side of it, where the lips hung (the
+check's control rebuilds them and reads the clash). The deck sits on the two round tops; the front legs locate it. The quarter box
+is optional, his call after the bench. His two photos of a motor's back: the white plug's wires leave along the encoder board, out of
+one edge, so nothing has to turn between the two motors across. That motor's label reads JGB37-520 DC12V 176RPM: asked whether it is
+one of the new four.
+
+## 2026-11-29 (night, last): The bracket has a slot; the brackets could hang under the floor (not pursued: "keep the design we have now")
+
+Zach sent two photos of a motor against a bracket, the shaft at each end: "it appears that you dont have to mount it that way btw".
+The face has a slot the shaft's boss sits in at either end (the motor turns half a turn), not the two holes I had drawn; its far end
+is round about the gearbox, and no screw hole sits at the very top. The bracket sheet is redrawn (slot ends D and F, slot width E).
+What it opens up: with the brackets standing on the floor only the slot's near end works (the far end puts the floor 3 mm below the
+ground with 67.5 wheels). Bolted upside down under the floor with the shaft at the far end, the motors and axles stay where they are
+and the floor goes over them: floor 68 off the ground, lowest point about 21 (the brackets' round ends), every box on the floor with
+no shelf, no quarters and the pack lids free, but everything on the floor rides about 57 higher (the balance point about 20 higher).
+Asked whether to try it in the fit. Also found: the shelf's deck rests on a round end, so on one point a side, and two screw heads at
+30 degrees from the top sit where its lips are; to fix if the brackets stay on the floor.
+
+## 2026-11-29 (night, later): Ballast up front; a bracket sheet
+
+Zach: "Yes, add ballast". The quarter box (coin_box.py) is placed and filled by search in B only (`mule_fit.ballast`), with the IMU and
+INA219 lifted off first and put back after: the first try left those two on the only front spots and parked the full box in the
+middle (6.1 -> 5.8 mm). Now: all 36 quarters (228 g) on the front ESC box, the balance 2.7 mm toward the rear, 0.6 across by hand
+(sim 3.1 / 0.7), the mule 2,639 g. Halving the tail-heaviness costs 228 g on motors whose table torque is already a fifth of the sim's
+(L39); fewer quarters trade the other way. Mid-turn: "give me a bracket sheet i can measure a lot of this": the sheet is
+`process/measure-sheets/2026-11-29-bracket-sheet.html` (.png), letters A-N and W, the shelf's four (A, D, E, F) starred, five
+questions with a motor bolted on.
+
+## 2026-11-29 (night): The shelf propped on the rear brackets; the packs one a side
+
+On the first look's layout Zach: "theres no fucking way that balance is right lmfao". The sums were right for that layout, and the
+layout was wrong: the auto-packer had stacked both 313 g pack boxes on one side (8.7 mm across, 6.7 back). Then: "that shelf looks
+unstable and irritating to print ... you probably could make it easier to print better design". Asked where the Pi box goes (a bridge
+across the packs, the rear shelf propped, or back to C), his pick: **"Rear shelf, propped"**.
+- **Packs:** a pack box stays on the floor, one each side (`mule_fit.FLOOR_ONLY`, checked with a control). Boxes may still ride on a
+  pack's top (the PCA and the ESP32 do).
+- **The shelf** (`pi_shelf.py`, K66): the deck now rests on the two rear steel brackets' top edges (the listing's 47 tall), 1.5 over
+  the gearboxes, with short lips hanging outside the brackets' faces (none within 9 of the axle, where a motor screw's head may sit). In
+  front, two leg boxes, one each side, screwed up from under the floor; the middle stays open for an ESC box and the rear motors' leads.
+  No cantilever. One part, deck down, no supports: 52.9 g, 1 h 28 m draft.
+- **Balance:** 5.3 mm toward the rear, 0.7 across on the page (sim 6.1 / 0.8); 125 tall. The tail-heaviness is the shelf's, as said
+  before his pick; ballast up front would trim it. C's layout now reads 10 mm back on its packer start (C is not the pick).
+- The first look's single leg box across the floor and its cantilevered deck are **superseded** (the control in the check builds it).
+
+## 2026-11-29 (late): The Pi box's shelf, a first look (superseded the same night: the propped shelf above)
+
+Zach: "Yes, draw it". B's floor has no place for the Pi box, so it rides on a shelf over the rear motors (`builds/twin/pi_shelf.py`):
+a 6.5 deck 2 mm over the rear gearboxes' tops (48.1, from the bracket drawing; the brackets' faces stand outside the deck's width), on a
+leg box (four walls and two ribs, a closed tube, after L27's post that snapped at the floor) in the strip between the packs' rear ends
+and the rear brackets. Four M3 x 12 come up from under the floor into tapped 3.1 columns (the tested tap, 9.4 deep); the Pi box screws
+onto the deck as it does onto the floor, its M3 x 8 into tapped holes (6.2 deep, shallower than tested). A 28 x 20 notch, open at the
+floor, lets the rear motors' leads through both walls. It prints deck down with no supports (no overhang), 48 g, 1 h 20 m draft.
+- **The floor's holes start 7.5 from its front edge** (were 0, 15, ...): on the old rows the packs could end no nearer than 191; now
+  183.5, which leaves the leg box its 24 mm. A pick for the mule floor, which isn't drawn yet.
+- **The Pi box hangs 9.6 past the floor's rear edge**, inside the wheels (13.6 past). A shelf over the packs' ends would cover their lids.
+- Every box now places in B; the mule is 127 tall (the 11-27 stand-in shelf over the INA219: 143). The auto-packer stacked the two
+  packs on one side, so the balance reads 11 mm off the middle on the page and the sim CoM 10 mm to one side: a layout to fix
+  by hand before the next drive run, not the shelf's.
+- Checks (K66): clear of the rear drive, deck 2.0 over the gearboxes, the Pi box's spots on the deck's holes, hole walls, the leads'
+  notch open, feet on the floor's rows, screw bites; each with a control. The print gate blocks it, as it should: the gearboxes'
+  height is the bracket drawing's, the screws on hand and the plugs' direction are unasked. Not for the printer before the coupon.
+
+## 2026-11-29 (late): The 330 motor on the caliper
+
+Zach's answers to the motor sheet: "A. 46mm B. 10.5mm C. about 150 mm D. the shaft has a small knob there, btw 20mm E. 5mm F. 33".
+- **Length:** 46 from the gearbox face to the encoder board's back, the plug 10.5 more: 56.5 in all. The drawing's 55.5 is superseded (1 short).
+- **Shaft:** 20 face to tip, with a small boss at its root (the drawing's 15.5 superseded). E, 5 from the rim, read as to the boss (12
+  across in the drawing): the shaft 7.5 off centre, so the drawing's 7 and his "use the drawing" stand. Read to the shaft itself it would
+  be 10.5, which the bracket's two shaft holes (14 apart) couldn't take.
+- **Face holes:** 33 outside edge to outside edge, so about 30 centre to centre; the drawings say 31, his 176 read 32. B doesn't hang on
+  it: the steel bracket's holes are made for the motor.
+- **Lead:** about 150, an estimate. Not answered: which way the plug points, the thread depth, the bracket bolted on, the wheel gap
+  checked, the photos (all on Monday's numbers task). Weight on Wednesday.
+The mule fit (`builds/twin/mule_fit.py`) now draws the wheel at 67.5, the motor to its plug, the bracket at the drawing's 43 x 47 and
+the wheel 14 off the gearbox face (was 3 off the bracket). The drive readings on its page are still the 11-27 run on the listing's sizes.
+
+## 2026-11-29 (night): The goal and this week's plan
+
+Zach: "Im kinda missing the mental model of where things are going somewhat", and asked for a week plan with graphics and a checklist
+of what each test needs. His answers that set it:
+- **The next demo:** "Mule drives + sim match": the plain mule driving under its own control, with the sim's push, step, hills and
+  turning checked against it. The shaped Scorpion body comes after.
+- **Motors:** "B: brackets inside" (the steel brackets through the floor). B left no room for the Pi box in the fit, so it gets a shelf.
+- **On hand:** a multimeter. No clamp or threadlocker; the scale comes Wednesday (its kind not yet said).
+- **Drive code:** "Partly, old tank code": it needs updating for four motors on two ESCs (the Control repo).
+The plan is the page "Mule Week Plan" (`process/plans/2026-11-30-mule-week.html`): the roadmap (brain box done, mule rolls this week,
+then drives, then the sim meets the bench, then the body, then learned behaviour), the process loop with its new steps, drawings of
+the spin check, stall pull and coupon test, and ten tasks with their needs. His ticks are kept in the page's database.
+
+## 2026-11-29 (evening): The mule's motor from its listing; the sim's motor may be 5 times too strong
+
+The 330 motors and the wheels came. Zach measured the wheel kit: 67-68 across, 27 wide, the coupling 18 long and 12 across, about 14 from
+the gearbox face to the wheel. He asked whether the AliExpress page had the rest; its description carries a motor drawing, a bracket
+drawing and a spec table. They match his 176 where he had measured it (37 face, 6 shaft, six M3, and a 24 gearbox for its ratio), so
+Zach: "Yes, use the drawing" for the shaft offset (7) and the motor length (55.5 behind the face). Still his to measure: the plug and
+lead, the face holes' thread depth, the weight, and the face-hole circle (31 in the drawings, his 32). The table's stall torque for the
+330 ratio is 0.22 N m at 12 V against the sim's 1.0 (L39): the mule's gauge readings wait on a stall pull with the luggage scale.
+The mule floor's interface table and pre-mortem are drafted (`process/checks/interfaces/2026-11-29-mule-floor.md`,
+`process/checks/premortem.py`): the first prototype's drivetrain faults (E01-E06) came back into view.
+
 ## 2026-11-29: The hold-down holds; the fingers keep their offsets
 
 The Pi top with fingers and TPU tips holds the stack: shaken with the top on, it doesn't move "as far as i can tell" (L37 fixed). The top seats

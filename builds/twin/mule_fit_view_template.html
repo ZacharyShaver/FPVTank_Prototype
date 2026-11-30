@@ -62,7 +62,7 @@ td.win { color: var(--good); font-weight: 600; }
   <header style="display:flex;flex-direction:column;gap:8px">
     <div class="kicker">Scorpion · mule · fit, then drive · 2026-11-27</div>
     <h1>Mule fit: motors inside or outside</h1>
-    <p class="soft">Every box as drawn today, packed onto the mule's 250 × 139.5 floor, with the four JGB37 motors and the 65 mm wheels in place. <b>B</b> puts each motor on its L bracket on the floor, inside the box. <b>C</b> puts it in a printed pod outside the side wall, the way every sim body carried its motors. Each layout was then built as a sim robot and read on the gauges. The motor, bracket and wheel are the listing's sizes until they arrive tomorrow: every guessed number is at the bottom.</p>
+    <p class="soft">Every box as drawn today, packed onto the mule's 250 × 139.5 floor, with the four JGB37 motors and the 67.5 mm wheels in place. <b>B</b> puts each motor on its L bracket on the floor, inside the box. <b>C</b> puts it in a printed pod outside the side wall, the way every sim body carried its motors. Each layout was then built as a sim robot and read on the gauges. Since 2026-11-29 the motor and wheel are his caliper numbers and the bracket the listing's drawing; the drive readings below are still the 11-27 run on the listing's sizes. Every guessed number is at the bottom.</p>
   </header>
 
   <div class="bar" role="group" aria-label="Motor layout">
@@ -158,7 +158,7 @@ const gridH=new THREE.GridHelper(500,20,0x8896a2,0xa6b2bc);gridH.rotation.x=Math
 // each option's motors, wheels, brackets or pods, keep-out boxes and shelf
 const OPT={};
 Object.entries(M.opts).forEach(([k,o])=>{const g=new THREE.Group();o.fixed.forEach(p=>g.add(new THREE.Mesh(geoOf(p),new THREE.MeshStandardMaterial({color:p.color,roughness:.55,metalness:p.name.startsWith('Brackets')||p.name.startsWith('Shafts')?.5:.05}))));
-  (o.shelves||[]).forEach(s=>{const b=s.box;const sh=new THREE.Mesh(new THREE.BoxGeometry(b[1]-b[0],CAP[1],2.6),new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.5}));sh.position.set((b[0]+b[1])/2,0,s.shelf_z+1.3);g.add(sh);
+  (o.shelves||[]).forEach(s=>{if(s.drawn)return;const b=s.box;const sh=new THREE.Mesh(new THREE.BoxGeometry(b[1]-b[0],CAP[1],2.6),new THREE.MeshStandardMaterial({color:0x9aa7b4,transparent:true,opacity:.5}));sh.position.set((b[0]+b[1])/2,0,s.shelf_z+1.3);g.add(sh);
     const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(b[1]-b[0],CAP[1],2.6)),new THREE.LineBasicMaterial({color:0xc8372b}));ed.position.copy(sh.position);g.add(ed)});
   g.visible=false;S.add(g);OPT[k]={o,g}});
 let cur=null;
@@ -167,7 +167,7 @@ const geos=U.map(u=>u.parts.map(geoOf));
 const inst=[];
 U.forEach((u,ui)=>{for(let i=0;i<u.count;i++){const g=new THREE.Group();const meshes=u.parts.map((p,pi)=>{const m=new THREE.Mesh(geos[ui][pi],new THREE.MeshStandardMaterial({color:p.color,roughness:.6,metalness:.05}));m.userData={role:p.role,inst:inst.length};g.add(m);return m});
   S.add(g);inst.push({u,ui,i,id:u.key+'-'+i,g,meshes,x:0,y:0,r:0,z:0,sup:null,on:true})}});
-const massOf=t=>t.u.mass.print+t.u.mass.part;
+const massOf=t=>t.u.mass.print+t.u.mass.part+(t.coins||0)*(t.u.coin_g||0);
 let showTops=true,showParts=true,showDrive=true,sel=null;
 const rotFp=(f,r)=>{let[x0,x1,y0,y1]=f;for(let k=0;k<((r%4)+4)%4;k++){[x0,x1,y0,y1]=[-y1,-y0,x0,x1]}return[x0,x1,y0,y1]};
 const rotPt=(p,r)=>{let[x,y]=p;for(let k=0;k<((r%4)+4)%4;k++){[x,y]=[-y,x]}return[x,y]};
@@ -190,8 +190,8 @@ function foot(t){const f=rotFp(t.u.foot,t.r);return[t.x+f[0],t.x+f[1],t.y+f[2],t
 const hit3=(A,B)=>A[0]<B[1]-0.01&&B[0]<A[1]-0.01&&A[2]<B[3]-0.01&&B[2]<A[3]-0.01&&A[4]<B[5]-0.01&&B[4]<A[5]-0.01;
 function evaluate(){
   const o=OPT[cur].o,belly=o.belly,on=inst.filter(t=>t.on),bad=new Set();
-  for(let a=0;a<on.length;a++){const A=foot(on[a]);if(A[0]<-0.01||A[1]>CAP[0]+0.01||A[2]<-CAP[1]/2-0.01||A[3]>CAP[1]/2+0.01)bad.add(on[a]);
-    if(o.keep.some(k=>hit3(A,k)))bad.add(on[a]);
+  for(let a=0;a<on.length;a++){const A=foot(on[a]);if(!on[a].shelf&&(A[0]<-0.01||A[1]>CAP[0]+0.01||A[2]<-CAP[1]/2-0.01||A[3]>CAP[1]/2+0.01))bad.add(on[a]);
+    if(!on[a].shelf&&o.keep.some(k=>hit3(A,k)))bad.add(on[a]);
     for(let b=a+1;b<on.length;b++){const B=foot(on[b]);const resting=on[a].sup===on[b]||on[b].sup===on[a];if(!resting&&hit3(A,B)){bad.add(on[a]);bad.add(on[b])}}}
   inst.forEach(t=>t.meshes.forEach(m=>{const isBox=m.userData.role==='box';m.material.emissive.setHex(bad.has(t)&&isBox?0x7a0f08:(t===sel&&isBox?0x3a2a00:0));
     m.visible=t.on&&(m.userData.role==='box'||(m.userData.role==='top'?showTops:showParts))}));
@@ -199,7 +199,7 @@ function evaluate(){
   let mass=0,cm=[0,0,0];
   on.forEach(t=>{const f=foot(t);const m=massOf(t);mass+=m;cm[0]+=m*(f[0]+f[1])/2;cm[1]+=m*(f[2]+f[3])/2;cm[2]+=m*(t.z+t.u.h*0.4)});
   const ex=o.extra;if(ex){mass+=ex.mass;cm[0]+=ex.mass*ex.x;cm[1]+=ex.mass*ex.y;cm[2]+=ex.mass*ex.z}
-  const H=on.reduce((h,t)=>Math.max(h,t.z+t.u.h),0),stacked=on.filter(t=>t.sup).length,shelved=on.filter(t=>t.shelf);
+  const H=on.reduce((h,t)=>Math.max(h,t.z+t.u.h),0),stacked=on.filter(t=>t.sup).length,shelved=on.filter(t=>t.shelf&&t.shelf!=='drawn');
   if(mass>0){cm=cm.map(v=>v/mass);ball.position.set(cm[0],cm[1],cm[2]);pole.geometry.setFromPoints([new THREE.Vector3(cm[0],cm[1],FL+0.2),new THREE.Vector3(cm[0],cm[1],cm[2])])}
   const dX=cm[0]-CX,dY=cm[1]-CY,dR=Math.hypot(dX,dY),near=dR<5?'good':(dR<15?'':'bad');
   const fits=bad.size===0&&on.length===inst.length&&!shelved.length;
@@ -208,13 +208,13 @@ function evaluate(){
     ['Belly',belly.toFixed(1)+' mm',cur==='C'?'the floor; the pods\' bottoms 17.5':'the floor\'s underside over the ground'],
     ['Tallest box',(H+belly).toFixed(0)+' mm',stacked+' stacked; over the ground'],
     ['Weight',mass.toFixed(0)+' g','boxes, floor, motors, '+(cur==='B'?'brackets':'pods')+', wheels: rough'],
-    ['Balance',mass?'<b class="'+near+'">'+dR.toFixed(1)+' mm</b>':'-','off the middle between the axles; '+(cm[2]+belly).toFixed(0)+' up']];
+    ['Balance',mass?'<b class="'+near+'">'+dR.toFixed(1)+' mm</b>':'-','off the middle between the axles: '+Math.abs(dX).toFixed(1)+(dX>=0?' toward the rear (the shelf end)':' toward the front')+', '+Math.abs(dY).toFixed(1)+' to the side; '+(cm[2]+belly).toFixed(0)+' up']];
   document.getElementById('stats').innerHTML=st.map(s=>'<div class="stat"><span>'+s[0]+'</span>'+s[1]+'<span>'+s[2]+'</span></div>').join('');
   const ul=document.getElementById('units');ul.innerHTML='';
   inst.forEach(t=>{const li=document.createElement('li');if(t===sel)li.classList.add('sel');if(bad.has(t))li.classList.add('over');
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.on;cb.setAttribute('aria-label','include '+t.u.name);cb.onclick=e=>{e.stopPropagation();t.on=cb.checked;place(t);riders(t).forEach(settle);if(t.on)settle(t);evaluate()};
     const sw=document.createElement('span');sw.className='sw';sw.style.background='#'+t.u.parts[1%t.u.parts.length].color.toString(16).padStart(6,'0');
-    const nm=document.createElement('span');nm.textContent=t.u.name+(t.u.count>1?' '+(t.i+1):'')+(t.sup?' (on '+t.sup.u.name+(t.sup.u.count>1?' '+(t.sup.i+1):'')+')':'');nm.title=t.u.note;
+    const nm=document.createElement('span');nm.textContent=t.u.name+(t.u.coin_g?' ('+(t.coins||0)+' quarters, '+massOf(t).toFixed(0)+' g)':'')+(t.u.count>1?' '+(t.i+1):'')+(t.sup?' (on '+t.sup.u.name+(t.sup.u.count>1?' '+(t.sup.i+1):'')+')':'');nm.title=t.u.note;
     const d=document.createElement('span');d.className='dim';const f=rotFp(t.u.foot,t.r);d.textContent=(f[1]-f[0]).toFixed(0)+'×'+(f[3]-f[2]).toFixed(0)+'×'+t.u.h.toFixed(0);
     li.append(cb,sw,nm,d);li.onclick=()=>{select(t)};ul.appendChild(li)});
 }
@@ -222,15 +222,15 @@ function select(t){sel=t;document.getElementById('rot').disabled=!t;evaluate()}
 function applyLayout(list){
   let spare=0;inst.forEach(t=>{const p=(list||[]).find(q=>q.key===t.u.key&&q.i===t.i);
     const sh=(OPT[cur].o.shelves||[]).find(s=>s.key===t.u.key);t.shelf=false;t.sup=null;t.z=0;
-    if(p&&p.x!=null){t.x=p.x;t.y=p.y;t.r=p.r||0;t.on=true}
-    else if(sh){t.on=true;t.r=1;const f=rotFp(t.u.foot,1);t.x=sh.box[0]-f[0];t.y=sh.box[2]-f[2];t.z=sh.box[4]-FL;t.shelf=true}
+    if(p&&p.x!=null){t.x=p.x;t.y=p.y;t.r=p.r||0;t.on=true;t.coins=p.coins||0}
+    else if(sh){t.on=true;t.r=sh.r!=null?sh.r:1;const f=rotFp(t.u.foot,t.r);t.x=sh.box[0]-f[0];t.y=sh.box[2]-f[2];t.z=sh.box[4]-FL;t.shelf=sh.drawn?'drawn':true}
     else{t.on=true;t.r=0;t.x=CAP[0]+40-t.u.foot[0]+spare;t.y=CAP[1]/2+60;spare+=t.u.foot[1]-t.u.foot[0]+10;snap(t)}place(t)});
   for(let pass=0;pass<3;pass++)inst.forEach(t=>{if(t.on&&!t.shelf)settle(t)});evaluate()}
 function setOpt(k){cur=k;Object.entries(OPT).forEach(([q,v])=>v.g.visible=q===k);const o=OPT[k].o;
   ground.position.z=gridH.position.z=-o.belly;
   document.querySelectorAll('[data-opt]').forEach(b=>b.classList.toggle('on',b.dataset.opt===k));
   document.getElementById('optnote').textContent=o.name;
-  document.getElementById('shelfnote').textContent=(o.left&&o.left.length)?('The '+o.left.map(k=>(U.find(u=>u.key===k)||{}).name||k).join(', ')+' has no place in '+k+': the motors take both ends of the floor, and no top takes its screws. Here and in the drive sim it rides on a shelf over one end (outlined in red; not drawn as a part), '+o.shelves.map(s=>(s.shelf_z+o.belly).toFixed(0)).join(', ')+' mm over the ground.'):'';
+  document.getElementById('shelfnote').textContent=o.note?o.note:(o.left&&o.left.length)?('The '+o.left.map(k=>(U.find(u=>u.key===k)||{}).name||k).join(', ')+' has no place in '+k+': the motors take both ends of the floor, and no top takes its screws. Here and in the drive sim it rides on a shelf over one end (outlined in red; not drawn as a part), '+o.shelves.map(s=>(s.shelf_z+o.belly).toFixed(0)).join(', ')+' mm over the ground.'):'';
   applyLayout(o.presets.balanced||o.presets.packed)}
 C.up.set(0,0,1);
 const ctl=new THREE.OrbitControls(C,R.domElement);ctl.target.set(CAP[0]/2,0,10);C.position.set(CAP[0]/2-170,-540,380);

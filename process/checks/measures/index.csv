@@ -16,3 +16,4 @@ imu_through,builds/twin/imu_through.py,K62,imu-through,"2026-11-22: the BNO085 o
 esp_through,builds/twin/esp_through.py,K63,esp-through,"2026-11-22: his ESP32 pins up on its module, plugs through two top slots, a TPU clip between the rows; two floor screws"
 pi_through,builds/twin/pi_through.py,K64,pi-through,"2026-11-22: his bored rpi5 base (the ring test that fit) with a plate, floor screws, posts and a sunk-head top; prints floor down"
 mule_floor,builds/twin/mule_fit.py,K65,mule-floor,"2026-11-29 (housekeeping): started for the mule floor from his 176 caliper, the listing and the two sheets; no floor drawn yet, B or C open"
+pi_shelf,builds/twin/pi_shelf.py,K66,pi-shelf,"2026-11-29: first look, drawn after the B fit with his motor numbers; not for the printer yet"

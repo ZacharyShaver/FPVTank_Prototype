@@ -25,22 +25,25 @@ from peg_test import FLOOR, PITCH
 
 CAP = BP.CAP                                   # 250 x 139.5: the floor the boxes go on (the planner's cap)
 HW = CAP[1] / 2                                # 69.75
-# the drive, from the listing (sim/gauges/SHOPPING.md) unless marked * (a guess)
-R_W, TW_W = 32.5, 27.0                         # wheel 65 across, 27 wide (listing)
-GB_D, GB_L = 37.0, 22.0                        # gearbox: 37 face (his caliper), 22 long for the ~320 rpm ratio (listing; his 176's is 24)
-CAN_D, CAN_L = 33.0, 22.8                      # motor can: 33 (his), 22.8 behind the gearbox (listing)
-ENC_D, ENC_L = 32.0, 10.0                      # * the encoder board and its plug behind the can: his A and B, to measure
-SHAFT_D, SHAFT_L, SHAFT_OFF = 6.0, 21.0, 7.0   # shaft 6 (his), 21 from the face to the tip, 7 off the gearbox's centre (listing)
+# the drive. 2026-11-29: his caliper on the 330 motor and wheel kit (process/checks/measures/mule_floor.csv) and the listing's
+# drawings (aliexpress.us/item/3256807403055518) replace the 11-27 listing numbers. Marked * where it is still a guess
+R_W, TW_W = 33.75, 27.0                        # wheel 67-68 across, 27 wide (his caliper; the listing's 65 superseded)
+GB_D, GB_L = 37.0, 22.0                        # gearbox: 37 face (his caliper), 22 long for the ~320 rpm ratio (drawing; his 176's is 24)
+ENC_D, ENC_L = 32.0, 1.6                       # * the encoder board's thickness (inside his A either way)
+CAN_D, CAN_L = 33.0, 46.0 - GB_L - ENC_L       # can 33 (his); his A: 46 from the gearbox face to the board's back
+PLUG_D, PLUG_L = 14.0, 10.5                    # the plug stands 10.5 past the board (his B); its width and place on the board *
+SHAFT_D, SHAFT_L, SHAFT_OFF = 6.0, 20.0, 7.0   # shaft 6 (his), 20 face to tip (his D), 7 off the centre (drawing; his E agrees, read to the boss)
 CENTRE_UP = 27.0                               # bracket: the gearbox centre over the base (its shaft holes at 20 and 34: the shaft 7 off)
-BR_T, BR_W = 3.2, 40.2                         # bracket plate and width (listing)
-BR_D, BR_H = 34.0, 52.0                        # * the bracket's base depth (holes 24.2 apart) and face height
-WHEEL_GAP = 3.0                                # * from the bracket's face (B) or the pod's lip (C) to the wheel's inner face
+BR_T, BR_W = 1.5, 40.0                         # bracket plate (his "~1.5", an estimate) and width (his 40); the drawing's 3.2, 40.2 superseded
+BR_D, BR_H = 40.0, 47.0                        # base depth (his 40; the drawing's 43) and face height to the round end's top (his 47)
+WHEEL_E = 14.0                                 # * gearbox face to the wheel's inner face: his "~14", an estimate (was 3 from the bracket)
 POD_R, POD_LIP, POD_GAP = 22.0, 2.5, 3.0       # C: the Trainer's pod tube (OD 44), its lip, the floor's edge to the encoder end*
 AX = (BR_W / 2, CAP[0] - BR_W / 2)             # * axles 20.1 and 229.9: the brackets flush with the floor's ends; C on the same axles
-M_MOTOR, M_BRACKET, M_POD, M_FLOOR = 205.0, 40.0, 20.0, 70.0   # * g: the sim's 37 mm gearmotor; steel L; a printed pod; the 2.6 plate
+M_MOTOR, M_BRACKET, M_POD, M_FLOOR = 140.0, 85.0, 20.0, 70.0   # * g: the motor's table; the steel L from the drawing's volume; a printed pod; the plate
 SHELF_T, M_SHELF = 2.6, 30.0                   # * a shelf for a box with no place (B's Pi box): drive sim only, not drawn
 V_2S = 7.4 / 12.0                              # * 2S on 12 V motors: stall torque and no-load speed both scale with the voltage
-MOTOR_L = GB_L + CAN_L + ENC_L                 # 54.8, the gearbox face to the encoder end
+MOTOR_L = GB_L + CAN_L + ENC_L + PLUG_L        # 56.5, the gearbox face to the plug's end (his A + B)
+LEAD_TURN = 6.0                                # * room a six-wire lead needs to turn behind a plug that points straight back
 OPTS = {
     'B': dict(name='B: motors on the floor, inside', belly=R_W - (CENTRE_UP - SHAFT_OFF) - FLOOR, axle=FLOOR + CENTRE_UP - SHAFT_OFF,
               centre=FLOOR + CENTRE_UP, inside=True),
@@ -52,6 +55,25 @@ DRIVE_ONLY = {'C low': dict(OPTS['C'], name='C low: pods outside, the floor at B
                             axle=R_W - OPTS['B']['belly'], centre=R_W - OPTS['B']['belly'] + SHAFT_OFF)}
 OUT = config.TWIN_OUT
 UNITS_PKL = os.path.join(OUT, 'mule_units.pkl')
+# 2026-11-29: the mule floor's holes start 7.5 from its front edge (they were at 0, 15, ...). On the old rows a pack box could
+# end no nearer the front than 191; on these it reaches 1.3 off the front brackets and ends at 183.5, which leaves the Pi shelf's
+# leg box its strip in front of the rear brackets (pi_shelf.py). The mule floor is a new part, so where its rows start is its own pick.
+LAT_X = 7.5                                    # *
+BP.lattice = lambda: (LAT_X, 7.5)
+SHELVED = {'B': ['pi']}                        # boxes that ride on a drawn shelf, not on the floor (pi_shelf.py)
+# 2026-11-29: the packer stacked both pack boxes (313 g each) on one side, 8.7 mm off the middle across; Zach: "theres no fucking way
+# that balance is right". A pack box stays on the floor: a box on top of it keeps its lid shut (a pack swaps by hand, 11-08), and two
+# packs on one side tip the robot. Boxes may still ride on a pack's top
+FLOOR_ONLY = ('pack',)
+BALLAST = ('B',)                               # 2026-11-29, Zach: "Yes, add ballast": the quarter box trims B's tail-heaviness
+
+
+def PS_top(o):
+    """the top of a box on o's drawn shelf, so the ballast doesn't make the robot taller"""
+    if not SHELVED.get(o):
+        return 0.0
+    import pi_shelf as PS
+    return PS.PI_BOX[5]
 
 
 def ycyl(x, z, r, y0, y1):
@@ -85,15 +107,14 @@ def drive(o):
                 c['bracket'] = [box3(ax - BR_W / 2, ax + BR_W / 2, s * (face - BR_D), s * face, FLOOR, FLOOR + BR_T),
                                 box3(ax - BR_W / 2, ax + BR_W / 2, s * (face - BR_T), s * face, FLOOR, FLOOR + BR_H)]
                 inward = -1
-                y_wheel0 = face + WHEEL_GAP
             else:
-                y_enc = HW + POD_GAP                                  # the encoder end, just outside the floor's edge
+                y_enc = HW + POD_GAP                                  # the plug's end, just outside the floor's edge
                 y_gb = y_enc + MOTOR_L
                 inward = -1
                 c['pod'] = [ycyl(ax, o['centre'], POD_R, s * HW, s * (y_gb + POD_LIP))]
-                y_wheel0 = y_gb + POD_LIP + WHEEL_GAP
+            y_wheel0 = y_gb + WHEEL_E                                 # his E: the coupling sets it, the same in B and C
             segs, y = [], y_gb
-            for d, L in ((GB_D, GB_L), (CAN_D, CAN_L), (ENC_D, ENC_L)):
+            for d, L in ((GB_D, GB_L), (CAN_D, CAN_L), (ENC_D, ENC_L), (PLUG_D, PLUG_L)):
                 segs.append(ycyl(ax, o['centre'], d / 2, s * y, s * (y + inward * L))); y += inward * L
             c['motor'] = segs
             c['y_gb'], c['y_end'] = y_gb, y                           # the gearbox face and the encoder end (unsigned)
@@ -104,8 +125,8 @@ def drive(o):
     return o, corners
 
 
-def keep_outs(o):
-    """B's motors and brackets inside the floor: (2D on the floor, 3D boxes). C has none inside"""
+def keep_outs(o, shelf=True):
+    """B's motors and brackets inside the floor, and the Pi shelf (shelf=False leaves it off): (2D on the floor, 3D boxes). C has none"""
     o, corners = drive(o)
     k2, k3 = [], []
     if not o['inside']:
@@ -115,12 +136,15 @@ def keep_outs(o):
         y0, y1 = sorted((s * c['y_end'], s * HW))
         k2.append((ax - BR_W / 2, ax + BR_W / 2, y0, y1))
         k3.append((ax - BR_W / 2, ax + BR_W / 2, y0, y1, FLOOR, max(FLOOR + BR_H, o['centre'] + GB_D / 2)))
+    if shelf:                                         # B only (C has nothing inside): the Pi shelf, its deck and the Pi box on it
+        import pi_shelf as PS
+        s2, s3 = PS.keep_outs(); k2 += s2; k3 += s3
     return k2, k3
 
 
 def units():
     if os.path.isfile(UNITS_PKL) and all(os.path.getmtime(UNITS_PKL) > os.path.getmtime(os.path.join(HERE, f))
-                                         for f in os.listdir(HERE) if f.endswith('.py') and f != 'mule_fit.py'):
+                                         for f in os.listdir(HERE) if f.endswith('.py') and f not in ('mule_fit.py', 'pi_shelf.py')):
         return pickle.load(open(UNITS_PKL, 'rb'))
     U = BP.units(); pickle.dump(U, open(UNITS_PKL, 'wb')); return U
 
@@ -149,18 +173,24 @@ def pack(U, k2, k3):
         BP.place_ok, BP.stack_on = place0, stack0
 
 
-def balance(U, start, k3, hmax=1e9, iters=4000, seed=1):
+def balance(U, start, k3, hmax=1e9, iters=4000, seed=1, fixed=()):
     """hill-climb the boxes' balance toward the middle between the axles, keeping a move only if everything still fits (the
-    planner's balance_search, without the quarter box)"""
+    planner's balance_search, without the quarter box). fixed: (g, x, y) that don't move (a box on a shelf), counted in the balance"""
     rng = random.Random(seed); by = {u['key']: u for u in U}; target = (sum(AX) / 2, 0.0)
-    cur = [dict(key=e['key'], i=e['i'], x=e['x'], y=e['y'], r=e['r'], on=e.get('on')) for e in start if e.get('x') is not None]
+    cur = [dict(key=e['key'], i=e['i'], x=e['x'], y=e['y'], r=e['r'], on=e.get('on'), coins=e.get('coins', 0)) for e in start if e.get('x') is not None]
     assert fits(cur, by, k3) is not None, 'the start layout does not fit'
-    dist = lambda ents: (lambda c: np.hypot(c[0] - target[0], c[1] - target[1]))(BP.com(ents, U))
+    def com(ents):
+        c = np.asarray(BP.com(ents, U)[:2], float); m = sum(BP.mass_of(by[e['key']], e.get('coins', 0)) for e in ents)
+        g = sum(f[0] for f in fixed)
+        return (c * m + sum(f[0] * np.array(f[1:3]) for f in fixed)) / (m + g) if fixed else c
+    dist = lambda ents: (lambda c: np.hypot(c[0] - target[0], c[1] - target[1]))(com(ents))
     best = dist(cur); nx, ny = int(CAP[0] / PITCH) + 2, int(CAP[1] / PITCH) + 2
     for _ in range(iters):
         new = copy.deepcopy(cur); e = rng.choice(new); eid = '%s-%d' % (e['key'], e['i'])
         riders = [q for q in new if q.get('on') == eid]; mv = rng.random()
-        if mv < 0.55:
+        if e['key'] == 'coins' and rng.random() < 0.4:                 # the quarter box: a few quarters more or fewer
+            e['coins'] = max(0, min(by['coins']['coin_max'], e.get('coins', 0) + rng.choice((-3, -2, -1, 1, 2, 3))))
+        elif mv < 0.55:
             r = e['r'] if riders else rng.choice((0, 1, 2, 3)); dx, dy = BP.snap_offset(by[e['key']]['sites'][0], r)
             x, y = rng.randrange(0, nx) * PITCH + dx, rng.randrange(-ny, ny) * PITCH + dy; ox, oy = x - e['x'], y - e['y']
             e.update(x=x, y=y, r=r, on=None)
@@ -176,8 +206,10 @@ def balance(U, start, k3, hmax=1e9, iters=4000, seed=1):
         else:
             o_ = rng.choice([q for q in new if q is not e])
             e['x'], o_['x'], e['y'], o_['y'], e['r'], o_['r'], e['on'], o_['on'] = o_['x'], e['x'], o_['y'], e['y'], o_['r'], e['r'], o_['on'], e['on']
+        if any(q['key'] in FLOOR_ONLY and q.get('on') for q in new):
+            continue
         ext = fits(new, by, k3)
-        if ext is None or tallest(ext) > hmax + 0.01:
+        if ext is None or tallest(ext) > hmax + 0.01 or any(e['key'] in FLOOR_ONLY and ext[id(e)][2] < 0 < ext[id(e)][3] for e in new):
             continue
         d = dist(new)
         if d < best - 1e-6:
@@ -202,7 +234,7 @@ def pack_order(U, order, k2, k3, corner):
                 for yj in range(-int(CAP[1] / PITCH) - 2, int(CAP[1] / PITCH) + 2):
                     x, y = xi * PITCH + dx, yj * PITCH + dy
                     a = BP.place_ok(u['foot'], x, y, r, placed + [list(k) for k in k2])
-                    if a:
+                    if a and not (u['key'] in FLOOR_ONLY and a[2] < 0 < a[3]):     # a pack keeps to one side (2026-11-29)
                         key = (sx * (a[0] if sx > 0 else a[1]), sy * (a[2] if sy > 0 else a[3]))
                         if best is None or key < best[0]:
                             best = (key, a, x, y, r)
@@ -212,7 +244,7 @@ def pack_order(U, order, k2, k3, corner):
     placed3d = [(o['floor'][0], o['floor'][1], o['floor'][2], o['floor'][3], FLOOR, o['u']['h']) for o in out if o['x'] is not None] + list(k3)
     used = []
     for o in out:
-        if o['x'] is not None:
+        if o['x'] is not None or o['key'] in FLOOR_ONLY:
             continue
         for sup in sorted([q for q in out if q.get('floor') and q['u']['holes']], key=lambda q: -len(q['u']['holes'])):
             got = BP.stack_on(o['u'], dict(x=sup['x'], y=sup['y'], r=sup['r'], top_z=sup['u']['top_z'], holes=sup['u']['holes']), used, placed3d)
@@ -243,16 +275,103 @@ def pack_search(U, k2, k3, tries=600, seed=3):
     return best[1]
 
 
-def layout(U, o, seeds=12):
+def shelved_masses(o, U):
+    """(g, x, y) of the boxes riding on o's drawn shelf, for the balance"""
+    if not SHELVED.get(o):
+        return []
+    import pi_shelf as PS
+    by = {u['key']: u for u in U}
+    return ([(BP.mass_of(by[k]), PS.PI_X, 0.0) for k in SHELVED[o] if k in by] +
+            [(PS.M_SHELF, (PS.SHELF_BOX[0] + PS.SHELF_BOX[1]) / 2, 0.0)])
+
+
+SMALL = ('imu', 'ina')                         # boards so small they fit almost anywhere: the quarter box picks its spot first
+
+
+def spots(u, ents, by):
+    """every place unit u could go: each floor spot on the lattice, each spot on a placed box's top holes, every quarter turn"""
+    out = []
+    for r in (0, 1, 2, 3):
+        site = BP.rot_pt(u['sites'][0], r); dx, dy = BP.snap_offset(u['sites'][0], r)
+        for xi in range(-1, int(CAP[0] / PITCH) + 2):
+            for yj in range(-int(CAP[1] / PITCH) - 2, int(CAP[1] / PITCH) + 2):
+                out.append((xi * PITCH + dx, yj * PITCH + dy, r, None))
+        for s_ in ents:
+            for h in by[s_['key']]['holes']:
+                hx, hy = BP.rot_pt(h, s_['r'])
+                out.append((s_['x'] + hx - site[0], s_['y'] + hy - site[1], r, '%s-%d' % (s_['key'], s_['i'])))
+    return out
+
+
+def ballast(coin, U, ents, k3, fixed=(), hmax=1e9):
+    """the quarter box (coin_box.py), placed and filled to bring the balance nearest the middle between the axles: tried on every free
+    floor spot and every free spot on a top, with every fill from empty to full (Zach, 2026-11-29: "Yes, add ballast", to trim the Pi
+    shelf's tail-heaviness). The small boards (SMALL) are lifted off first and put back after, each where it balances best: the first
+    try left the IMU and INA219 on the only front spots and the full box landed in the middle, 6.1 -> 5.8 mm. Returns (entries, offset
+    before, offset after) or None"""
+    UA = list(U) + [coin]; by = {u['key']: u for u in UA}; mid = sum(AX) / 2
+    def off(es):
+        c = np.asarray(BP.com(es, UA)[:2], float); m = sum(BP.mass_of(by[e['key']], e.get('coins', 0)) for e in es)
+        g = sum(f[0] for f in fixed)
+        c = (c * m + sum(f[0] * np.array(f[1:3]) for f in fixed)) / (m + g) if fixed else c
+        return float(np.hypot(c[0] - mid, c[1]))
+    def ok(es):
+        ext = fits(es, by, k3)
+        return ext is not None and tallest(ext) <= hmax + 0.01
+    before = off(ents)
+    small_ids = {'%s-%d' % (e['key'], e['i']) for e in ents if e['key'] in SMALL}
+    base = [e for e in ents if e['key'] not in SMALL and e.get('on') not in small_ids]
+    lifted = [e for e in ents if e not in base]
+    best = None
+    for x, y, r, on in spots(coin, base, by):
+        e = dict(key='coins', i=0, x=x, y=y, r=r, on=on, coins=0)
+        if not ok(base + [e]):
+            continue
+        for k in range(0, coin['coin_max'] + 1):
+            e2 = dict(e, coins=k); d = off(base + [e2])
+            if best is None or d < best[0] - 1e-9:
+                best = (d, e2)
+    if best is None:
+        return None
+    now = base + [best[1]]
+    for e in sorted(lifted, key=lambda q: -BP.mass_of(by[q['key']])):       # each small board back where it balances best
+        pick = None
+        for x, y, r, on in spots(by[e['key']], now, by):
+            e2 = dict(key=e['key'], i=e['i'], x=x, y=y, r=r, on=on)
+            if ok(now + [e2]):
+                d = off(now + [e2])
+                if pick is None or d < pick[0] - 1e-9:
+                    pick = (d, e2)
+        if pick is None:
+            return None
+        now.append(pick[1])
+    cb = next(e for e in now if e['key'] == 'coins')                     # the fill again, with every board back
+    cb['coins'] = min(range(coin['coin_max'] + 1), key=lambda k: off([q if q is not cb else dict(cb, coins=k) for q in now]))
+    return now, before, off(now)
+
+
+def layout(U, o, seeds=12, coin=None):
+    fixed = shelved_masses(o, U)
+    U = [u for u in U if u['key'] not in SHELVED.get(o, [])]
     k2, k3 = keep_outs(o); by = {u['key']: u for u in U}
     packed = pack_search(U, k2, k3)
     left = [p for p in packed if p['x'] is None]
     if left:
         return dict(packed=packed, left=[p['key'] for p in left], balanced=None)
     h0 = tallest(fits(packed, by, k3))
-    runs = [balance(U, packed, k3, hmax=h0, seed=s) for s in range(1, seeds + 1)]
+    runs = [balance(U, packed, k3, hmax=h0, seed=s, fixed=fixed) for s in range(1, seeds + 1)]
     ents, d = min(runs, key=lambda r: r[1])
-    return dict(packed=packed, left=[], balanced=ents, off=d, tallest=h0)
+    out = dict(packed=packed, left=[], balanced=ents, off=d, tallest=h0)
+    if coin is not None and o in BALLAST:                    # the quarter box, then every box re-balanced with it, no taller
+        hmax = max(h0, *(PS_top(o),))
+        got = ballast(coin, U, ents, k3, fixed, hmax=hmax)
+        if got:
+            UC = list(U) + [coin]
+            runs = [balance(UC, got[0], k3, hmax=hmax, seed=s, fixed=fixed) for s in range(1, seeds + 1)]
+            ents2, d2 = min(runs, key=lambda r: r[1])
+            cb = next(e for e in ents2 if e['key'] == 'coins')
+            out['balanced'] = ents2; out['off'] = d2; out['ballast'] = dict(coins=cb['coins'], before=got[1], after=d2)
+    return out
 
 
 def extents(ents, by):
@@ -285,7 +404,7 @@ def spec_items(U, ents, o, extra=()):
     items, half = [], {}
     for e in ents:
         a = ext[id(e)]; u = by[e['key']]; n = '%s-%d' % (e['key'], e['i'])
-        items.append((n, BP.mass_of(u), T(((a[0] + a[1]) / 2, (a[2] + a[3]) / 2, a[4] + 0.4 * (a[5] - a[4])))))
+        items.append((n, BP.mass_of(u, e.get('coins', 0)), T(((a[0] + a[1]) / 2, (a[2] + a[3]) / 2, a[4] + 0.4 * (a[5] - a[4])))))
         half[n] = ((a[1] - a[0]) / 2, (a[3] - a[2]) / 2, 0.4 * (a[5] - a[4]))
     items.append(('floor', M_FLOOR, T((X0, 0.0, FLOOR / 2)))); half['floor'] = (CAP[0] / 2, HW, FLOOR / 2)
     for n, g, a in extra:
@@ -337,7 +456,9 @@ def check(U=None, L=None):
             ok(f'{k}: shaft reaches the wheel', c['y_gb'] + SHAFT_L > w0 + 5.0, f'tip {c["y_gb"] + SHAFT_L:.1f}, wheel from {w0:.1f}')
             if o['inside']:
                 ok(f'{k}: motor bottom over the floor', o['centre'] - GB_D / 2 > FLOOR + 0.5, f'{o["centre"] - GB_D / 2 - FLOOR:.1f} over the floor')
-                ok(f'{k}: the two motors across clear each other', c['y_end'] > 0.5, f'encoder end {c["y_end"]:.2f} off the centre line')
+                ok(f'{k}: the two motors across clear each other', c['y_end'] > 0.5, f'plug end {c["y_end"]:.2f} off the centre line')
+                # retired 2026-11-29: "a lead can turn behind a plug that points straight back". His photos: the plug's wires leave
+                # sideways along the encoder board, so nothing turns between the two motors across
             else:
                 ok(f'{k}: motor outside the floor', c['y_end'] > HW + 0.5, f'encoder end {c["y_end"]:.1f}')
         ok(f'{k}: the axle at the wheel radius over the ground', abs(o['belly'] + o['axle'] - R_W) < 1e-6, f'belly {o["belly"]:.1f} + axle {o["axle"]:.1f}')
@@ -349,12 +470,25 @@ def check(U=None, L=None):
         if r['balanced']:
             k3 = keep_outs(k)[1]
             ok(f'{k}: the balanced layout fits (the planner\'s check and the keep-outs)', fits(r['balanced'], by, k3) is not None, '')
+            stacked_packs = [e for e in r['balanced'] if e['key'] in FLOOR_ONLY and e.get('on')]
+            ok(f'{k}: every pack box on the floor, its lid free of other packs', not stacked_packs, f'{len(stacked_packs)} stacked')
+            ext = BP.layout_ok(r['balanced'], by)
+            sides = [1 if ext[id(e)][2] >= 0 else -1 if ext[id(e)][3] <= 0 else 0 for e in r['balanced'] if e['key'] in FLOOR_ONLY]
+            ok(f'{k}: one pack box each side', sorted(sides) == [-1, 1], f'sides {sides}')
+    ok('control: a pack box set on the other pack reads as stacked', any(e['key'] in FLOOR_ONLY and e.get('on') for e in
+       [dict(key='pack', i=0, x=0, y=0, r=0, on=None), dict(key='pack', i=1, x=0, y=0, r=0, on='pack-0')]), '')
     # controls: a box put on a motor reads as a clash in B, and the same spot is free in C (no motors inside)
     k3B = keep_outs('B')[1]
     u = by['esc']; ent = [dict(key='esc', i=0, x=AX[0] + 30.0, y=0.5 * (HW + drive('B')[1][0]['y_end']), r=0, on=None)]
     snapB = fits(ent, by, k3B); snapC = fits(ent, by, keep_outs('C')[1])
     ok('control: an ESC box set on B\'s front motor reads as a clash', snapB is None, '')
     ok('control: the same ESC box in C fits (no motors inside)', snapC is not None, '')
+    # control: the two motors across would clash if they reached 12 further in
+    ok('control: the motors 12 further in read as touching across', not (drive('B')[1][0]['y_end'] - 12.0 > 0.5), '')
+    # control: the shelf is a keep-out: a block in the leg box's strip clashes with it, and not with the shelf left off
+    blk = (190.0, 205.0, 30.0, 40.0, FLOOR, 20.0)           # inside the +y leg box (the middle is open by design)
+    ok('control: a block in the Pi shelf\'s leg box reads as a clash, and not with the shelf left off',
+       hits(blk, k3B) and not hits(blk, keep_outs('B', shelf=False)[1]), '')
     # control: the packer with B's keep-outs left off places a box inside them
     raw = pack(U, [], [])
     ext = BP.layout_ok([dict(e) for e in raw if e['x'] is not None], by)
@@ -362,9 +496,22 @@ def check(U=None, L=None):
     return bad
 
 
+def shelf_items(by, shelves):
+    """(name, g, box) for each shelved box and its shelf: the drawn shelf's own outline and grams, or the 11-27 stand-in plate"""
+    out = []
+    for s_ in shelves:
+        out.append((s_['key'], BP.mass_of(by[s_['key']]), tuple(s_['box'])))
+        if s_.get('drawn'):
+            import pi_shelf as PS
+            out.append((s_['key'] + ' shelf', PS.M_SHELF, PS.SHELF_BOX))
+        else:
+            out.append((s_['key'] + ' shelf', M_SHELF, (s_['box'][0], s_['box'][1], -HW, HW, s_['shelf_z'], s_['shelf_z'] + SHELF_T)))
+    return out
+
+
 def drive_mass(U, ents, o, sp, shelves):
     """the mass that isn't a box (floor, motors, brackets or pods, shelves, wheels) and its balance point, in the planner's frame"""
-    oo = OPTS[o]; extra = [(s_['key'] + ' shelf', M_SHELF, (s_['box'][0], s_['box'][1], -HW, HW, s_['shelf_z'], s_['shelf_z'] + SHELF_T)) for s_ in shelves]
+    oo = OPTS[o]; extra = shelf_items({u['key']: u for u in U}, shelves)
     items = [it for it in spec_items(U, ents, o, extra)[0] if it[0].startswith(('floor', 'motor', 'bracket', 'pod')) or it[0].endswith('shelf')]
     items += [('wheel', sp['m_w'], (x, y, R_W)) for x, y in sp['wheels']]
     m = sum(g for _, g, _ in items); c = sum(g * np.asarray(q, float) for _, g, q in items) / m
@@ -374,11 +521,13 @@ def drive_mass(U, ents, o, sp, shelves):
 def solid_parts(o):
     o, corners = drive(o)
     P = []
-    mot = [s for c in corners for s in c['motor']]; P.append(BP.part('Motors (listing; encoder end a guess)', 0x3d5f8f, 'fixed', wp(*mot)))
-    P.append(BP.part('Wheels (listing)', 0x2b2b2b, 'fixed', wp(*[c['wheel'] for c in corners])))
+    mot = [s for c in corners for s in c['motor']]; P.append(BP.part('Motors (his caliper; the plug drawn straight back, a guess)', 0x3d5f8f, 'fixed', wp(*mot)))
+    P.append(BP.part('Wheels (his caliper)', 0x2b2b2b, 'fixed', wp(*[c['wheel'] for c in corners])))
     P.append(BP.part('Shafts', 0x8a8f94, 'fixed', wp(*[c['shaft'] for c in corners])))
     if o['inside']:
-        P.append(BP.part('Brackets (listing; base depth a guess)', 0xb9bfc5, 'fixed', wp(*[s for c in corners for s in c['bracket']])))
+        P.append(BP.part('Brackets (the listing drawing)', 0xb9bfc5, 'fixed', wp(*[s for c in corners for s in c['bracket']])))
+        import pi_shelf as PS
+        P.append(BP.part('Pi shelf (first look)', 0x9c7bd0, 'fixed', PS.shelf()))
     else:
         pods = [c['pod'][0].cut(ycyl(c['x'], o['centre'], POD_R - 2.0, -500, 500)) for c in corners]
         P.append(BP.part('Pods (printed, the Trainer\'s shape)', 0xb9bfc5, 'fixed', wp(*pods)))
@@ -386,12 +535,14 @@ def solid_parts(o):
 
 
 def main(argv):
-    U = [u for u in units() if u['key'] != 'coins']; by = {u['key']: u for u in U}
-    L = {k: layout(U, k) for k in OPTS}
+    UA = units(); COIN = next(u for u in UA if u['key'] == 'coins')
+    U = [u for u in UA if u['key'] != 'coins']; UB = U + [COIN]; by = {u['key']: u for u in UB}
+    L = {k: layout(U, k, coin=COIN) for k in OPTS}
     for k, r in L.items():
         print(f'{k}: {"all placed" if not r["left"] else "left out " + ", ".join(r["left"])}' +
-              (f', balance {r["off"]:.1f} mm off the middle, {sum(1 for e in r["balanced"] if e.get("on"))} stacked' if r['balanced'] else ''))
-    bad = check(U, L)
+              (f', balance {r["off"]:.1f} mm off the middle, {sum(1 for e in r["balanced"] if e.get("on"))} stacked' if r['balanced'] else '') +
+              (f'; ballast: {r["ballast"]["coins"]} quarters, {r["ballast"]["before"]:.1f} -> {r["ballast"]["after"]:.1f} mm' if r.get('ballast') else ''))
+    bad = check(UB, L)
     if argv[1:2] == ['check']:
         return bad
     specs, shelves = {}, {}
@@ -404,10 +555,13 @@ def main(argv):
                 b, zs = shelf(U, r['balanced'], k3, key)
                 shelves[k].append(dict(key=key, box=b, shelf_z=zs))
                 print(f'{k}: {key} on a shelf {zs:.1f} over the floor underside, x {b[0]:.0f}..{b[1]:.0f}')
+    for k, keys in SHELVED.items():                          # boxes on a drawn shelf (pi_shelf.py)
+        import pi_shelf as PS
+        shelves.setdefault(k, []).extend(dict(key=key, box=list(PS.PI_BOX), shelf_z=PS.DECK_Z0, r=PS.PI_R, drawn=True) for key in keys)
+        print(f'{k}: {", ".join(keys)} on the drawn shelf, its bottom {PS.DECK_Z1:.1f} over the floor underside, x {PS.PI_BOX[0]:.1f}..{PS.PI_BOX[1]:.1f}')
     for k in list(OPTS) + list(DRIVE_ONLY):
         src = L.get(k, L['C'])
-        extra = [(s_['key'], BP.mass_of(by[s_['key']]), s_['box']) for s_ in shelves.get(k, [])] +                 [(s_['key'] + ' shelf', M_SHELF, (s_['box'][0], s_['box'][1], -HW, HW, s_['shelf_z'], s_['shelf_z'] + SHELF_T)) for s_ in shelves.get(k, [])]
-        specs[k] = spec(U, src['balanced'], k, k, extra)
+        specs[k] = spec(UB, src['balanced'], k, k, shelf_items(by, shelves.get(k, [])))
     for k, sp in specs.items():
         print(f"{k}: {sp['mass']:.0f} g, {sp['length']:.0f} x {sp['width']:.0f} x {sp['height']:.0f}, belly {sp['belly']:.1f}, "
               f"CoM {np.round(sp['com'], 1).tolist()}")
@@ -418,15 +572,15 @@ def main(argv):
         _, corners = drive(k); k2, k3 = keep_outs(k)
         sp = specs.get(k)
         meta['opts'][k] = dict(name=o['name'], belly=o['belly'], fixed=solid_parts(k), keep=k3, presets=dict(balanced=L[k]['balanced'], packed=L[k]['packed']),
-                               left=L[k]['left'], shelves=shelves.get(k, []),
+                               left=L[k]['left'], shelves=shelves.get(k, []), note=NOTES.get(k, ''),
                                tyres=2 * max(c['y_wheel'] + TW_W / 2 for c in corners), track=2 * corners[0]['y_wheel'],
-                               extra=drive_mass(U, L[k]['balanced'], k, sp, shelves.get(k, [])) if sp else None,
+                               extra=drive_mass(UB, L[k]['balanced'], k, sp, shelves.get(k, [])) if sp else None,
                                sim=dict(mass=sp['mass'], com=[float(v) for v in sp['com']], height=sp['height'], belly=sp['belly']) if sp else None)
     meta['drive'] = json.load(open(DRIVE_JSON)) if os.path.isfile(DRIVE_JSON) else None
     meta['guesses'] = GUESSES
     meta['reading'] = READING
     html = open(os.path.join(HERE, 'mule_fit_view_template.html'), encoding='utf-8').read()
-    html = html.replace('/*DATA*/', 'window.UNITS=' + json.dumps(U) + ';window.META=' + json.dumps(meta, default=float) + ';')
+    html = html.replace('/*DATA*/', 'window.UNITS=' + json.dumps(UB) + ';window.META=' + json.dumps(meta, default=float) + ';')
     p = os.path.join(OUT, 'mule_fit_view.html'); open(p, 'w', encoding='utf-8').write(html)
     print('wrote %s (%.1f MB)' % (p, len(html) / 1e6))
     return bad
@@ -446,18 +600,30 @@ READING = [   # the 2026-11-27 run (sim/gauges/mule.py), in words; the table und
 ]
 
 
-GUESSES = [
-    ('Wheel', '65 across, 27 wide', 'The listing. Arrives tomorrow: caliper it, and where its hub sits on the shaft.'),
-    ('Gearbox', '37 face, 22 long', 'Your 37; 22 is the listing for the 330 ratio (your 176 is 24).'),
-    ('Motor can', '33 across, 22.8 long', 'Your 33; the length is the listing\'s.'),
-    ('Encoder and plug', '10 behind the can', 'A guess: your A and B tonight. In B it sets the gap between the two motors across.'),
-    ('Bracket (B)', '40.2 wide, 3.2 plate, base 34 deep, face 52 tall', 'Width and plate from the listing; depth and height guessed. Arrives tomorrow.'),
-    ('Wheel gap', '3 from the bracket or pod to the wheel', 'A guess: the coupling sets it.'),
+NOTES = {'B': 'The Pi box rides on its shelf (purple: pi_shelf.py) over the rear motors. The deck rests on the two rear steel brackets\' '
+               'round tops; in front it stands on two leg boxes, one each side, screwed up from under the floor, the middle left open. '
+               'The floor\'s holes start 7.5 from its front edge, so the packs (one each side, never stacked) end 1 mm short of the legs. '
+               'The shelf leaves the robot about 6 mm tail-heavy; the quarter box, full (36 quarters, 228 g), on the front ESC box trims '
+               'that to about 3. It is optional: add it only if the bench shows the tail-heaviness matters.'}
+GUESSES = [   # 2026-11-29: what his caliper settled is marked "yours"; the 11-27 list is in git (7af71bb)
+    ('Wheel', '67.5 across, 27 wide', 'Yours (67-68, 27). The listing\'s 65 is superseded.'),
+    ('Motor', '46 face to the board\'s back, the plug 10.5 more: 56.5', 'Yours (A, B). The plug\'s width and where it sits on the board are drawn as a 14 mm stub in the middle: a guess.'),
+    ('Plug direction', 'sideways: the wires leave the encoder board\'s edge', 'Your photos. Nothing has to turn in the 20 mm between the two motors\' plugs across.'),
+    ('Shaft', '20 face to tip, 7 off centre', 'Yours (D 20). The 7 is the drawing\'s; your E (5) agrees if it was read to the knob round the shaft.'),
+    ('Bracket (B)', '40 wide, about 1.5 plate, base 40 deep, 47 to the round end\'s top', 'Yours (bracket sheet). The plate\'s 1.5 is your "~". The motor bolts on with every screw.'),
+    ('Wheel gap', '14 from the gearbox face to the wheel', 'Your "~14": an estimate. The bench check: wheel fully on, caliper it.'),
+    ('Pi shelf (B)', 'deck on the rear brackets\' round tops (47), 1.5 over the gearboxes, 6.5 thick, no lips; two leg boxes 24 deep in front', 'Picked. The bracket\'s 47 and the gearbox centre 27 up are the listing drawing\'s: the bracket sheet\'s A, D, E, F.'),
+    ('Floor holes', 'rows from 7.5 off the floor\'s front edge', 'Picked: the packs then end at 183.5, and the shelf\'s leg box fits behind them.'),
+    ('Pi box overhang', '9.6 past the floor\'s rear edge, inside the wheels (13.6)', 'Picked: a shelf over the packs\' ends would cover their lids.'),
+    ('Pi box screws', 'its M3 x 8 into 3.1 holes tapped in the deck, 6.2 deep', 'Your tested M3 tap (3.1) was 10 deep; 6.2 is shallower.'),
+    ('Shelf feet', 'four M3 x 12 from under the floor into 3.1 tapped columns, 9.4 deep', 'The tested tap. Do you have M3 x 12?'),
+    ('Pi box turned', 'USB-C and HDMI forward, USB-A to one side', 'Picked, so its power lead runs forward.'),
+    ('Ballast (B)', 'the quarter box full: 36 quarters, 228 g, on the front ESC box', 'Optional (your call: a working model first). Each quarter is 5.67 g.'),
     ('Pod (C)', 'a tube 44 across, flange on the floor\'s edge', 'The Trainer\'s pod, not drawn for these motors yet.'),
     ('Axles', '20.1 and 229.9 along the floor (wheelbase 210)', 'Picked: the brackets flush with the floor\'s ends. C uses the same.'),
-    ('C\'s floor', '21 over the ground', 'Picked: level with the gearboxes\' bottoms. B\'s is set by the bracket: 9.9.'),
-    ('Masses', 'motor 205, bracket 40, pod 20, floor 70 g', 'Guesses. Weigh your 176 motor tonight; the boxes are the slicer\'s grams and guessed parts.'),
-    ('Motor power', '2S: 62 % of the 12 V stall torque and speed', 'The sim\'s 37 mm gearmotor (1.0 N m at the wheel, 330 rpm: datasheet guesses) scaled to 7.4 V.'),
+    ('C\'s floor', '21 over the ground', 'Picked: level with the gearboxes\' bottoms. B\'s is set by the bracket.'),
+    ('Masses', 'motor 140, bracket 85, pod 20, floor 70 g', 'The motor table\'s 140; the steel bracket from the drawing\'s volume. The scale comes Wednesday.'),
+    ('Motor power', '2S: 62 % of the 12 V stall torque and speed', 'The sim\'s 37 mm gearmotor (1.0 N m at the wheel, 330 rpm) scaled to 7.4 V. The table says 0.22 N m at the gearbox: the stall pull settles it.'),
 ]
 
 

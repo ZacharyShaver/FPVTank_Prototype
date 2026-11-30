@@ -1,0 +1,184 @@
+<title>Bracket Measurements</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: three drawings of the steel L bracket (side, face, base) above one lettered table, as the earlier sheets */
+:root{--bg:#f4f2ee;--fg:#22262b;--mute:#666b73;--card:#fffdf9;--line:#dcd6cc;--accent:#c4602f;--steel:#7f8a96;--steelfill:#dfe3e8;--motor:#3d5f8f;--deck:#8a63c9;--blue:#2f6fb0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--steel:#a9b3be;--steelfill:#2c323a;--motor:#7aa2d6;--deck:#b493ea;--blue:#6aa6e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e7e5e0;--mute:#9a9ea6;--card:#1f2227;--line:#33373e;--accent:#ec8d5c;--steel:#a9b3be;--steelfill:#2c323a;--motor:#7aa2d6;--deck:#b493ea;--blue:#6aa6e6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance}h2{font-size:16px;margin:0 0 8px}p{margin:0;max-width:70ch}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media (max-width:860px){.figs{grid-template-columns:1fr}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}figcaption{font-size:13px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.tag{display:inline-block;min-width:22px;text-align:center;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:0 5px;font-size:13px}
+.star{color:var(--deck);font-weight:700}
+ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--steelfill);border-radius:4px;padding:1px 5px}
+.in{width:6.5em;font:inherit;font-variant-numeric:tabular-nums;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.qa{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);resize:vertical}
+.in:focus,.qa:focus{outline:2px solid var(--accent);outline-offset:1px}
+.in.saved,.qa.saved{border-color:var(--deck)}
+#savenote{font-size:13px;color:var(--mute)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:6px"><h1>The steel motor bracket: what to measure</h1>
+<p class="mute">One bracket, off its motor first, then with a motor bolted on for the questions. Every size drawn is the listing's drawing, not yours: the letters are what I'd like from your caliper. The ones marked <span class="star">&#9733;</span> hold up the Pi shelf, so do those first.</p></header>
+
+<div class="figs">
+<figure class="card">
+<svg viewBox="0 0 340 330" role="img" aria-label="Side view of the L bracket: the upright face on the left, the base along the bottom, the gearbox dashed against the face, the shelf's deck resting on the face's top edge; dimensions A, B and C">
+<defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- 4 px per mm. base underside y 280; face outer side x 70; plate 3.2 = 12.8 px -->
+<rect x="66" y="84" width="200" height="8" fill="var(--deck)" fill-opacity=".35" stroke="var(--deck)"/>
+<text x="168" y="78" text-anchor="middle" fill="var(--deck)">the Pi shelf's deck rests here</text>
+<rect x="82.8" y="98" width="88" height="148" fill="none" stroke="var(--motor)" stroke-dasharray="5 4"/>
+<text x="127" y="176" text-anchor="middle" fill="var(--motor)">gearbox</text><text x="127" y="191" text-anchor="middle" fill="var(--motor)">(dashed)</text>
+<path d="M70,92 H82.8 V267.2 H242 V280 H70 Z" fill="var(--steelfill)" stroke="var(--steel)" stroke-width="2"/>
+<line x1="70" y1="188" x2="82.8" y2="188" stroke="var(--steel)" stroke-dasharray="3 2"/><line x1="70" y1="212" x2="82.8" y2="212" stroke="var(--steel)" stroke-dasharray="3 2"/>
+<line x1="70" y1="132" x2="82.8" y2="132" stroke="var(--steel)" stroke-dasharray="3 2"/><line x1="70" y1="156" x2="82.8" y2="156" stroke="var(--steel)" stroke-dasharray="3 2"/>
+<line x1="40" y1="92" x2="40" y2="280" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text x="30" y="190" font-weight="700" fill="var(--accent)" text-anchor="middle">A</text>
+<line x1="70" y1="305" x2="242" y2="305" stroke="currentColor" marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text x="156" y="322" font-weight="700" fill="var(--accent)" text-anchor="middle">B</text>
+<line x1="56" y1="60" x2="70" y2="60" stroke="currentColor" marker-end="url(#a1)"/><line x1="96.8" y1="60" x2="82.8" y2="60" stroke="currentColor" marker-end="url(#a1)"/>
+<text x="76.4" y="52" font-weight="700" fill="var(--accent)" text-anchor="middle">C</text>
+<text x="252" y="275" fill="var(--mute)">base</text><text x="92" y="262" fill="var(--mute)">face</text>
+</g></svg>
+<figcaption>From the side: the L. A is the face's full height from the underside of the base. The gearbox sits against the face's inside; its top is only about 1.5 under the face's top edge in the drawing.</figcaption>
+</figure>
+
+<figure class="card">
+<svg viewBox="0 0 340 330" role="img" aria-label="The face seen from the wheel side: two big holes one above the other, six small screw holes in a circle round the point between them; dimensions D, E, F, G and N">
+<defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- face 40.2 x 47 at 4 px/mm: x 90..250.8, y 92..280; big holes at 20 and 34 up (y 200, 144), drawn 12 across; screw circle 31 round 27 up (y 172) -->
+<path d="M90,280 V172 A80.4,80.4 0 0 1 250.8,172 V280 Z" fill="var(--steelfill)" stroke="var(--steel)" stroke-width="2"/>
+<rect x="146.4" y="120" width="48" height="104" rx="24" fill="var(--card)" stroke="var(--steel)" stroke-width="1.5"/>
+<circle cx="170.4" cy="200" r="12" fill="var(--motor)" fill-opacity=".6" stroke="var(--motor)"/>
+<text x="198" y="246" fill="var(--motor)" font-size="11">shaft at the near end</text>
+<circle cx="170.4" cy="172" r="62" fill="none" stroke="var(--steel)" stroke-dasharray="2 4"/>
+<g fill="var(--card)" stroke="var(--steel)" stroke-width="1.5">
+<circle cx="232.4" cy="172" r="7"/><circle cx="108.4" cy="172" r="7"/>
+<circle cx="201.4" cy="118.3" r="7"/><circle cx="139.4" cy="118.3" r="7"/>
+<circle cx="201.4" cy="225.7" r="7"/><circle cx="139.4" cy="225.7" r="7"/></g>
+<line x1="90" y1="76" x2="250.8" y2="76" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<text x="170.4" y="68" font-weight="700" fill="var(--accent)" text-anchor="middle">G</text>
+<line x1="270" y1="280" x2="270" y2="224" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<text x="278" y="256" font-weight="700" fill="var(--accent)">D</text>
+<line x1="304" y1="280" x2="304" y2="120" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<line x1="194.4" y1="120" x2="308" y2="120" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="194.4" y1="224" x2="274" y2="224" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<text x="312" y="200" font-weight="700" fill="var(--accent)">F</text>
+<line x1="250.8" y1="280" x2="312" y2="280" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<line x1="146.4" y1="160" x2="194.4" y2="160" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<text x="170.4" y="154" font-weight="700" fill="var(--accent)" text-anchor="middle">E</text>
+<line x1="101.4" y1="300" x2="239.4" y2="300" stroke="currentColor" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<line x1="101.4" y1="179" x2="101.4" y2="304" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="239.4" y1="179" x2="239.4" y2="304" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<text x="170.4" y="318" font-weight="700" fill="var(--accent)" text-anchor="middle">N</text>
+<text x="96" y="296" fill="var(--mute)" font-size="11">base underside</text>
+</g></svg>
+<figcaption>The face from the wheel side, redrawn from your photos: a round end about the gearbox, a slot the shaft's boss sits in at either end (the motor turns half a turn), and six screw holes, none at the very top. D and F go from the base's underside to the slot's two ends.</figcaption>
+</figure>
+
+<figure class="card">
+<svg viewBox="0 0 340 330" role="img" aria-label="The base seen from above with the face along the top edge and four screw holes in two rows; dimensions H, J, K, L and M">
+<defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs>
+<g style="color:var(--fg)" font-size="12">
+<!-- base 40.2 wide x 43 deep: x 90..250.8, y 60..232; the face along y 60..72.8; holes 3.5 at +-15 across, 8.05 and 32.25 from the back edge -->
+<rect x="90" y="60" width="160.8" height="172" rx="3" fill="var(--steelfill)" stroke="var(--steel)" stroke-width="2"/>
+<rect x="90" y="60" width="160.8" height="12.8" fill="var(--steel)" fill-opacity=".45"/>
+<text x="170.4" y="54" text-anchor="middle" fill="var(--mute)">the face (toward the wheel)</text>
+<g fill="var(--card)" stroke="var(--steel)" stroke-width="1.5">
+<circle cx="110.4" cy="199.8" r="7"/><circle cx="230.4" cy="199.8" r="7"/><circle cx="110.4" cy="103" r="7"/><circle cx="230.4" cy="103" r="7"/></g>
+<line x1="103.4" y1="262" x2="237.4" y2="262" stroke="currentColor" marker-start="url(#a3)" marker-end="url(#a3)"/>
+<line x1="103.4" y1="207" x2="103.4" y2="266" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="237.4" y1="207" x2="237.4" y2="266" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<text x="170.4" y="280" font-weight="700" fill="var(--accent)" text-anchor="middle">J</text>
+<line x1="282" y1="96" x2="282" y2="206.8" stroke="currentColor" marker-start="url(#a3)" marker-end="url(#a3)"/>
+<line x1="237.4" y1="96" x2="286" y2="96" stroke="var(--mute)" stroke-dasharray="2 3"/><line x1="237.4" y1="206.8" x2="286" y2="206.8" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<text x="290" y="156" font-weight="700" fill="var(--accent)">K</text>
+<line x1="70" y1="206.8" x2="70" y2="232" stroke="currentColor" marker-start="url(#a3)" marker-end="url(#a3)"/>
+<line x1="66" y1="206.8" x2="103.4" y2="206.8" stroke="var(--mute)" stroke-dasharray="2 3"/>
+<text x="58" y="224" font-weight="700" fill="var(--accent)" text-anchor="middle">L</text>
+<line x1="90" y1="150" x2="103.4" y2="150" stroke="currentColor" marker-end="url(#a3)"/><line x1="66" y1="150" x2="90" y2="150" stroke="currentColor" marker-end="url(#a3)"/>
+<text x="60" y="146" font-weight="700" fill="var(--accent)" text-anchor="middle">M</text>
+<line x1="124" y1="122" x2="114" y2="108" stroke="currentColor" marker-end="url(#a3)"/>
+<text x="130" y="134" font-weight="700" fill="var(--accent)">H</text>
+<text x="170.4" y="246" text-anchor="middle" fill="var(--mute)">back edge</text>
+</g></svg>
+<figcaption>The base from above, the face along the top. J, K, L and M are outside edge to outside edge (or to an edge): easier with a caliper than centres. I subtract the hole size.</figcaption>
+</figure>
+</div>
+
+<section class="card">
+<h2>The sizes</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Yours</th><th>Measure</th><th>Listing</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><span class="tag">A</span></td><td><input class="in" id="f-A" data-key="A" inputmode="decimal" autocomplete="off" aria-label="Your A"></td><td>Base underside to the top of the face's round end <span class="star">&#9733;</span></td><td>47</td><td>The Pi shelf's deck rests on it</td></tr>
+<tr><td><span class="tag">B</span></td><td><input class="in" id="f-B" data-key="B" inputmode="decimal" autocomplete="off" aria-label="Your B"></td><td>The face's outer side to the base's back edge</td><td>43</td><td>Where the floor's bracket holes go; how far in it reaches</td></tr>
+<tr><td><span class="tag">C</span></td><td><input class="in" id="f-C" data-key="C" inputmode="decimal" autocomplete="off" aria-label="Your C"></td><td>Plate thickness</td><td>3.2</td><td>The shelf's lips hook just outside it</td></tr>
+<tr><td><span class="tag">D</span></td><td><input class="in" id="f-D" data-key="D" inputmode="decimal" autocomplete="off" aria-label="Your D"></td><td>Base underside to the slot's near end <span class="star">&#9733;</span></td><td>about 14</td><td>With E and F: where the shaft and the gearbox sit, so the axle height and the room under the deck</td></tr>
+<tr><td><span class="tag">E</span></td><td><input class="in" id="f-E" data-key="E" inputmode="decimal" autocomplete="off" aria-label="Your E"></td><td>The slot's width <span class="star">&#9733;</span></td><td>about 12</td><td>The same</td></tr>
+<tr><td><span class="tag">F</span></td><td><input class="in" id="f-F" data-key="F" inputmode="decimal" autocomplete="off" aria-label="Your F"></td><td>Base underside to the slot's far end <span class="star">&#9733;</span></td><td>about 40</td><td>The same</td></tr>
+<tr><td><span class="tag">G</span></td><td><input class="in" id="f-G" data-key="G" inputmode="decimal" autocomplete="off" aria-label="Your G"></td><td>Face width</td><td>40.2</td><td>The floor layout and where the shelf's lips sit</td></tr>
+<tr><td><span class="tag">H</span></td><td><input class="in" id="f-H" data-key="H" inputmode="decimal" autocomplete="off" aria-label="Your H"></td><td>A base hole across</td><td>3.5</td><td>Which screw goes through the floor</td></tr>
+<tr><td><span class="tag">J</span></td><td><input class="in" id="f-J" data-key="J" inputmode="decimal" autocomplete="off" aria-label="Your J"></td><td>Two base holes side by side, outside edge to outside edge</td><td>33.5</td><td>The floor's holes for the bracket</td></tr>
+<tr><td><span class="tag">K</span></td><td><input class="in" id="f-K" data-key="K" inputmode="decimal" autocomplete="off" aria-label="Your K"></td><td>Two base holes one behind the other, outside edge to outside edge</td><td>27.7</td><td>The same</td></tr>
+<tr><td><span class="tag">L</span></td><td><input class="in" id="f-L" data-key="L" inputmode="decimal" autocomplete="off" aria-label="Your L"></td><td>The back edge to the nearest base hole's edge</td><td>6.3</td><td>The same</td></tr>
+<tr><td><span class="tag">M</span></td><td><input class="in" id="f-M" data-key="M" inputmode="decimal" autocomplete="off" aria-label="Your M"></td><td>A side edge to the nearest base hole's edge</td><td>3.4</td><td>The same</td></tr>
+<tr><td><span class="tag">N</span></td><td><input class="in" id="f-N" data-key="N" inputmode="decimal" autocomplete="off" aria-label="Your N"></td><td>The face's small holes: how many, and two opposite ones outside edge to outside edge</td><td>6, about 34</td><td>Settles the screw circle (the drawings say 31, your motors read 30 to 32)</td></tr>
+<tr><td><span class="tag">W</span></td><td><input class="in" id="f-W" data-key="W" inputmode="decimal" autocomplete="off" aria-label="Your W"></td><td>Weight, once the scale comes</td><td>about 85 g</td><td>Four of them: the robot's mass and balance</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card">
+<h2>With a motor bolted on</h2>
+<ol>
+<li>Do all the screws go in by hand, and does the gearbox face sit flat on the bracket, with the shaft at either end of the slot?<textarea class="qa" id="f-q1" data-key="q1" rows="1" aria-label="Answer 1"></textarea></li>
+<li>Did the brackets come with screws? Their length and head (button, socket or flat).<textarea class="qa" id="f-q2" data-key="q2" rows="1" aria-label="Answer 2"></textarea></li>
+<li>Thread depth: run an M3 into one gearbox face hole by hand until it stops, mark it at the face, and measure from the tip to the mark.<textarea class="qa" id="f-q3" data-key="q3" rows="1" aria-label="Answer 3"></textarea></li>
+<li>Which way does the motor's white plug point: straight back, sideways or up?<textarea class="qa" id="f-q4" data-key="q4" rows="1" aria-label="Answer 4"></textarea></li>
+</ol>
+<label for="f-notes" style="display:block;margin-top:12px;font-weight:600">Anything else</label><textarea class="qa" id="f-notes" data-key="notes" rows="2"></textarea>
+<p class="mute" style="margin-top:10px">Type each number in its box (a "~" or "maybe" is fine): it saves as you go, and I read it from here. Photos still go in chat: the bracket alone (face and base), and one with a motor bolted on.</p>
+<p id="savenote">Connecting...</p>
+</section>
+</div>
+
+<script>
+// Each box is one document in the "answers" collection ({value, at}); Claude reads them back. Values are shown with .value only.
+const fields = Array.from(document.querySelectorAll("[data-key]"));
+const note = document.getElementById("savenote");
+let db = null; const timers = {}; const busy = {}; const again = {};
+async function save(el) {
+  const k = el.dataset.key;
+  if (!db) return;
+  if (busy[k]) { again[k] = true; return; }
+  busy[k] = true; note.textContent = "Saving...";
+  try { await db.doc("answers/" + k).set({ value: el.value.slice(0, 500), at: new Date().toISOString() }); el.classList.add("saved"); note.textContent = "Saved."; }
+  catch (e) { note.textContent = "That box didn't save (" + (e && e.code || "error") + "). Type in it again in a moment."; }
+  busy[k] = false;
+  if (again[k]) { again[k] = false; save(el); }
+}
+fields.forEach(el => el.addEventListener("input", () => {
+  el.classList.remove("saved"); clearTimeout(timers[el.dataset.key]);
+  timers[el.dataset.key] = setTimeout(() => save(el), 700);
+}));
+(async () => {
+  const t = setTimeout(() => { if (!db) note.textContent = "Saving isn't available in this view: send the numbers in chat instead."; }, 10000);
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { clearTimeout(t); note.textContent = "Saving isn't available in this view: send the numbers in chat instead."; return; }
+  db.collection("answers").onSnapshot(snap => {
+    clearTimeout(t);
+    for (const d of snap.docs) {
+      const el = document.getElementById("f-" + d.id); const v = d.data();
+      if (el && v && typeof v.value === "string" && document.activeElement !== el) { el.value = v.value; el.classList.add("saved"); }
+    }
+    note.textContent = "Your answers save as you type.";
+  }, err => { clearTimeout(t); note.textContent = "Answers aren't saving right now (" + (err && err.code || "error") + "): send them in chat instead."; });
+})();
+</script>
