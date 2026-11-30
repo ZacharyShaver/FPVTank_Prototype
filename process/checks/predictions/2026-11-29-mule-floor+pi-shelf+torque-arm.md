@@ -1,4 +1,4 @@
-# Predictions: the mule floor and the Pi shelf, one plate (2026-11-29)
+# Predictions: the mule floor, the Pi shelf and two torque arms, one plate (2026-11-29)
 
 Written before the print. Zach: "what can you send as a print for this week the base plate and shelf ? ... an overnight print is doable
 tonighy", after "we want a model that fails quick and is easy to measure". The floor (`builds/twin/mule_floor.py`, K67) is a 2.6 plate,
@@ -54,3 +54,26 @@ kick on the Pi box has only the front legs' screws to stop it, since the deck re
 | 21 | A sideways push on the Pi box (a kick) | the back of the deck shifts less than 1 mm on the bracket tops and comes back | 55 % | no lips (his "simple" call): only the front legs' screws hold it across |
 | 22 | The rear motors' leads, forward to the ESCs | pass the open middle between the legs without pinching | 85 % | his photos: the wires leave sideways off the boards' edges |
 | 23 | The ESC box under the deck's front edge | goes in and out with the shelf on | 70 % | the fit's layout: 3.3 clear under the deck; the ESC box drawn 46.3 tall |
+
+## The torque arms (`builds/twin/torque_arm.py`, K68), on the same plate
+
+Added at Zach's word: "please add in an additional piece. it can be literally whatever you want ... use this as a chance to test something
+you want to test". My pick: how strong the motors are. The seller's table gives 0.22 N m at stall at 12 V for the 330 ratio; the sim uses
+1.0 (L39). Two arms that slide onto the D-shaft (arm A, one notch at the tip: 0.10 a side; arm B, two notches: 0.15), holes at 25, 50 and
+75 mm from the shaft's centre, a tooth at 75 for a kitchen scale's pan. The file was renamed from `2026-11-29-mule-floor+pi-shelf.md`
+(commit 697f252) to cover the third part. Rows 28-30 wait for the scale (Wednesday); 24-27 can run as soon as it prints.
+
+How to run them: the motor on its bracket, bolted to the new floor at the bench's edge, the arm on its shaft. Power: a charged 2S pack
+straight to the motor's two power wires (the week plan's stall task: jumpers on the JST tap), its voltage read first. Stalls 3 seconds at
+most, then let it cool. The load on the arm: the stall's torque on the D-flat, about 11 MPa on the PLA at the sim's 1.0 N m.
+
+| # | Observable | Expected | Confidence | Rests on |
+|---|---|---|---|---|
+| 24 | Both arms, flat on the bed, no supports | print clean; the D-bores and holes round | 90 % | overhangs.py: none |
+| 25 | Each arm onto a motor's shaft by hand | arm A slides on and sits with no wobble; arm B slides on with a little play | 70 % | 0.10 a side: the tested small square seat; a D on a round shaft is new |
+| 26 | Free speed at 2S, the arm on, filmed in slow motion (turns in 10 s) | a 330 near 200 rpm (330 x 7.4 / 12), a 176 near 110; the reading says which the four new motors are | 75 % | the listing's no-load speeds, scaled by the voltage |
+| 27 | One turn of the arm by hand, the ESP32 counting the encoder (if its counter is running; else "not tested") | 11 pulses a motor turn, times 4 edges, times the ratio: about 1,300 for a 330, about 2,500 for a 176 | 60 % | the encoder table's 11; some listings say 20 |
+| 28 | The stall pull at the 50 hole (a string to a hanging scale), or the tooth at 75 on a kitchen scale | for a 330: 0.2-0.6 kg at the 50 hole (0.15-0.4 kg on the kitchen scale); the sim's motor would read about 1.3 kg (0.85): I expect the table's side | 70 % | the table's 0.22 N m at 12 V, about 0.14 at 2S |
+| 29 | The same stall three times | within 15 % of each other | 70 % | the pack's voltage steady; the motor cooled between |
+| 30 | After five stalls | the bore still locks on the flat, no new play | 75 % | about 11 MPa on the D-flat at the sim's torque, under half that at the table's |
+
