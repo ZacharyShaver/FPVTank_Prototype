@@ -162,7 +162,7 @@ each row; buying there brings "now" to about **$90-150**. The calls in it:
   - More screws ordered 2026-11-21 (what: not asked).
 - A coil of thin black wire: **soft silicone wire** (AliExpress "Super Soft Silicone Wire", 30-8 AWG listing; his screenshot
   2026-11-21). One size only, black only: **30 AWG** (Zach, 2026-11-21). Signal wire only, never power. **18 AWG, 25 ft
-  (~7.6 m), ordered 2026-11-21** (Zach). It covers both runs: the motors, and the Pi feed (spliced to a short Dupont tail
+  (~7.6 m), ordered 2026-11-21** (Zach). Arrived: he calls it 16 AWG (2026-12-01; the spool's label not read). Either gauge does both runs. It covers both runs: the motors, and the Pi feed (spliced to a short Dupont tail
   or a USB-C pigtail at the Pi; 18 AWG won't crimp into a Dupont pin). The 20 AWG row is dropped. The 18 AWG motor wire and the 20 AWG Pi feed both want red and black.
 - **Not in the photos:** the four 330 motors (and their brackets and wheels), the 18 and 20 AWG wire, the T-plug Y-harness, the
   straps.

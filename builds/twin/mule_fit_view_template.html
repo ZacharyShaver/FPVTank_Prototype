@@ -228,6 +228,7 @@ function applyLayout(list){
   for(let pass=0;pass<3;pass++)inst.forEach(t=>{if(t.on&&!t.shelf)settle(t)});evaluate()}
 function setOpt(k){cur=k;Object.entries(OPT).forEach(([q,v])=>v.g.visible=q===k);const o=OPT[k].o;
   ground.position.z=gridH.position.z=-o.belly;
+  plate.visible=!o.floor_drawn;
   document.querySelectorAll('[data-opt]').forEach(b=>b.classList.toggle('on',b.dataset.opt===k));
   document.getElementById('optnote').textContent=o.name;
   document.getElementById('shelfnote').textContent=o.note?o.note:(o.left&&o.left.length)?('The '+o.left.map(k=>(U.find(u=>u.key===k)||{}).name||k).join(', ')+' has no place in '+k+': the motors take both ends of the floor, and no top takes its screws. Here and in the drive sim it rides on a shelf over one end (outlined in red; not drawn as a part), '+o.shelves.map(s=>(s.shelf_z+o.belly).toFixed(0)).join(', ')+' mm over the ground.'):'';

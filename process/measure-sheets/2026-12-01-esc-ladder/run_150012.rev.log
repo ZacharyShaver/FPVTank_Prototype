@@ -1,0 +1,24 @@
+1796155236.438623560 esc: left ESC (ch 0), 8 burst(s) of 2.5 s, ending at neutral
+1796155236.439668097 expecting left to move BACKWARD at pulses BELOW neutral -- if it goes the
+1796155236.440681302 other way, STOP: a polarity flag in config.py is wrong.
+1796155236.441615691 E-STOP:  python -m movement.killswitch   |   python -m movement.gate lock
+1796155236.442500321 
+1796155236.443365192 Watch the WHEEL, not this terminal. Count the bursts.
+1796155236.444229637   burst 1 -> 1475 us
+1796155236.445085619   burst 2 -> 1450 us
+1796155236.445896342   burst 3 -> 1425 us
+1796155236.446747824   burst 4 -> 1400 us
+1796155236.447624046   burst 5 -> 1375 us
+1796155236.448558103   burst 6 -> 1350 us
+1796155236.449427603   burst 7 -> 1325 us
+1796155236.450163233   burst 8 -> 1300 us
+1796155236.490775795 Type ARM LEFT to run the ladder (anything else aborts): holding NEUTRAL for 3 s -- power the ESCs on NOW if they are not already armed...
+1796155242.522953209   burst 1: 1475 us
+1796155246.024516450   burst 2: 1450 us
+1796155249.526143911   burst 3: 1425 us
+1796155253.027676839   burst 4: 1400 us
+1796155256.529135767   burst 5: 1375 us
+1796155260.030851274   burst 6: 1350 us
+1796155263.532482080   burst 7: 1325 us
+1796155267.034002725   burst 8: 1300 us
+1796155270.553624420 done: 8 burst(s), left ESC left safe

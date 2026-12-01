@@ -17,7 +17,8 @@ import csv, html, json, os, re, sys
 import config
 ROOT = config.REPO
 T = config.TIMELINE
-AREAS = (('Brain box', r"brain box|pack|esc\b|pi box|pi's box|holder|peg|screw|stack|bay|floor|tub|twin|clip|battery|box prints"),
+AREAS = (('Mule', r'\bmule|torque arm'),
+         ('Brain box', r"brain box|pack|esc\b|pi box|pi's box|holder|peg|screw|stack|bay|floor|tub|twin|clip|battery|box prints"),
          ('Sim and gauges', r'gauge|search|sampled|scorecard|knob|tumble|unibody|capability|mujoco|surrogate|drop'),
          ('Body', r'bodies|chassis|hull|wheels|trainer|fender|drivetrain|drive motor'),
          ('Head', r'head|pan|cradle|ball|camera|servo|ribbon|drum|gear|hub|shelf|snap|pin|seam|post|horn|tilt|coil|tree|base'),

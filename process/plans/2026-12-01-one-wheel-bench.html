@@ -1,0 +1,534 @@
+<title>One-Wheel Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column of sections on a bench-grey page; wiring drawn in the wires' real colours; pins in mono, like a harness tag. */
+:root {
+  --bg: #eef0ee; --card: #fbfcfb; --ink: #1b2124; --muted: #5b666b; --line: #d3d8d5;
+  --copper: #a8521b; --copper-soft: #f3e2d4; --caution: #b3261e; --caution-soft: #f8e3e1;
+  --casing: #1b2124; --bench: #e2ddd2; --floor: #b9c0c6; --box: #2a2f33; --box-ink: #e8ecee; --tyre: #2b2b2b; --route: #5b666b;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121618; --card: #1a2023; --ink: #e6eae8; --muted: #9aa5a9; --line: #2d3539;
+  --copper: #e39058; --copper-soft: #3a2617; --caution: #f2786f; --caution-soft: #3b1a18;
+  --casing: #c9d1d3; --bench: #2a2824; --floor: #4a5157; --box: #0c0f10; --box-ink: #dfe4e6; --tyre: #0a0a0a; --route: #aab4b8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121618; --card: #1a2023; --ink: #e6eae8; --muted: #9aa5a9; --line: #2d3539;
+  --copper: #e39058; --copper-soft: #3a2617; --caution: #f2786f; --caution-soft: #3b1a18;
+  --casing: #c9d1d3; --bench: #2a2824; --floor: #4a5157; --box: #0c0f10; --box-ink: #dfe4e6; --tyre: #0a0a0a; --route: #aab4b8; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.3rem); letter-spacing: .005em; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--copper); }
+.lede { font-size: 1.08rem; color: var(--ink); }
+.sub { color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 16px; }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.mono, code { font-family: var(--font-mono); font-size: .88em; }
+code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+
+.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stage { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stage .tag { font-family: var(--font-mono); font-weight: 600; font-size: .8rem; color: var(--copper); letter-spacing: .06em; }
+.stage h3 { font-size: 1.15rem; }
+.stage p { font-size: .94rem; color: var(--muted); }
+
+.warn { border: 1.5px solid var(--caution); background: var(--caution-soft); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.warn h2 { color: var(--caution); font-size: 1.35rem; }
+.warn ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.warn li { max-width: 72ch; }
+
+.two { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+figcaption { font-size: .9rem; color: var(--muted); max-width: 64ch; }
+.svgbox { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+.svgbox svg { min-width: 420px; }
+svg text { fill: currentColor; font-family: var(--font-body); }
+svg .t-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+svg .t-pin { font-family: var(--font-mono); font-size: 10.5px; }
+svg .t-small { font-size: 10.5px; fill: var(--muted); }
+svg .t-tiny { font-size: 9.5px; fill: var(--muted); }
+svg .t-warn { font-size: 10.5px; fill: var(--caution); font-weight: 700; }
+svg .blk { fill: var(--card); stroke: var(--ink); stroke-width: 1.3; }
+svg .cas { fill: none; stroke: var(--casing); stroke-linecap: round; stroke-linejoin: round; }
+svg .core { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .part { fill: var(--card); stroke: var(--ink); stroke-width: 1.1; }
+svg .dot { fill: var(--ink); }
+svg .bench { fill: var(--bench); }
+svg .edge { stroke: var(--ink); stroke-width: 3; }
+svg .floor { fill: var(--floor); stroke: var(--ink); stroke-width: 1; }
+svg .box { fill: var(--box); stroke: var(--box); }
+svg .box-t { fill: var(--box-ink); font-size: 10.5px; font-family: var(--font-body); }
+svg .box-b { fill: var(--box-ink); font-size: 11.5px; font-weight: 700; font-family: var(--font-display); }
+svg .motor { fill: var(--copper); stroke: var(--ink); stroke-width: 1; }
+svg .motor-t { fill: #fff; font-size: 11px; font-weight: 700; font-family: var(--font-display); }
+svg .later { fill: none; stroke: var(--route); stroke-width: 1.2; stroke-dasharray: 4 3; }
+svg .tyre { fill: var(--tyre); }
+svg .route { fill: none; stroke: var(--copper); stroke-width: 2.2; stroke-dasharray: 5 3; stroke-linecap: round; }
+svg .num { fill: var(--copper); }
+svg .num-t { fill: #fff; font-family: var(--font-mono); font-size: 10px; font-weight: 600; }
+svg .shelf { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.n { font-family: var(--font-mono); color: var(--muted); width: 2.2em; font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 22px; height: 7px; border-radius: 4px; border: 1.5px solid var(--casing); vertical-align: middle; margin-right: 6px; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.a { color: var(--muted); }
+.chip.b, .chip.c { color: var(--copper); border-color: var(--copper); }
+.src { color: var(--muted); font-size: .86rem; }
+.check { color: var(--caution); font-weight: 700; }
+
+.maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel p { font-size: .92rem; color: var(--muted); }
+.hdr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 6px; font-family: var(--font-mono); font-size: .76rem; }
+.pin { display: flex; gap: 6px; align-items: baseline; padding: 3px 6px; border-radius: 5px; border: 1px solid transparent; color: var(--muted); min-width: 0; }
+.pin b { font-weight: 600; color: var(--ink); min-width: 1.7em; text-align: right; font-variant-numeric: tabular-nums; }
+.pin span { overflow-wrap: anywhere; }
+.pin.on { border-color: var(--copper); background: var(--copper-soft); color: var(--ink); }
+.pin.later { border: 1px dashed var(--muted); color: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 12px; font-size: .82rem; color: var(--muted); }
+.key i { display: inline-block; width: 14px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.key i.on { background: var(--copper-soft); border: 1px solid var(--copper); }
+.key i.later { border: 1px dashed var(--muted); }
+.rows { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.row { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.row .k { font-family: var(--font-mono); font-size: .8rem; font-weight: 600; }
+.row .v { min-width: 0; }
+.row .v small { color: var(--muted); }
+
+ol.steps { margin: 0; padding-left: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 10px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 10px; max-width: 76ch; }
+ol.steps li::before { content: counter(s); font-family: var(--font-mono); font-weight: 600; color: var(--copper); text-align: right; }
+.phase { display: flex; flex-direction: column; gap: 12px; }
+.phase + .phase { border-top: 1px solid var(--line); padding-top: 18px; }
+.stoprow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stop { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 10px 12px; font-size: .9rem; min-width: 0; }
+.stop b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+
+.have { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-size: .94rem; }
+.have li { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.have li .chip { flex: none; }
+.have li span { min-width: 0; }
+
+@media (max-width: 860px) {
+  .two, .maps { grid-template-columns: minmax(0, 1fr); }
+  .stages, .stoprow { grid-template-columns: minmax(0, 1fr); }
+  .have { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+
+<header class="head">
+  <div class="eyebrow">Scorpion · mule · bench station · 2026-12-01</div>
+  <h1>One-Wheel Bench</h1>
+  <p class="lede">Everything to wire one mule wheel so the Pi can spin it and the ESP32 can count it: the front-right motor on its bracket at the bench's edge, the right ESC on PCA channel 1, its encoder on the ESP32. On Saturday these wires stay where they are and the other three motors join.</p>
+  <p class="sub">Pins, channels and the Pi-to-PCA harness are the Control repo's confirmed wiring (<span class="mono">HARDWARE.md</span>, bench-checked in July). The motor plug's colours and the ESP32 pins are not: they're marked <span class="check">check</span> and <span class="mono">*</span> below.</p>
+</header>
+
+<div class="stages">
+  <div class="stage"><span class="tag">STAGE A</span><h3>Spin check</h3><p>The pack straight to one motor's two power wires, a few seconds each way. No electronics. Run it for all four motors before anything else is wired.</p></div>
+  <div class="stage"><span class="tag">STAGE B</span><h3>Drive</h3><p>Pi → PCA9685 channel 1 → right ESC → motor, from the pack. Free speed with the torque arm, and Wednesday's stall pulls, run here.</p></div>
+  <div class="stage"><span class="tag">STAGE C</span><h3>Count</h3><p>The encoder's four wires to the ESP32, its USB to the Pi. Needs a counter program on the ESP32, which isn't written yet.</p></div>
+</div>
+
+<section class="warn" aria-labelledby="w">
+  <h2 id="w">Before any power</h2>
+  <ul>
+    <li><b>Prove which two motor wires are the motor.</b> On the ohms range, red to white should read a few ohms (the motor's winding). No other pair should. The pack on any of the other four wires kills the encoder.</li>
+    <li><b>The motor's white wire never goes to ground.</b> Both ESC motor outputs are switched; neither is ground.</li>
+    <li><b>ESC jumpers on Li-Po and Nor.Mode.</b> July's two lost packs were a jumper left on NiMH.</li>
+    <li><b>Wire with the ESC switched off and the pack unplugged.</b> Plug the pack in last, switch still off.</li>
+    <li><b>One ESC's red (5 V) wire on the PCA at most.</b> On the bench there's only one. On Saturday the second ESC's red pin comes out of its plug.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="wiring">
+  <h2 id="wiring">The wiring</h2>
+  <div class="two">
+    <figure>
+      <div class="svgbox">
+      <svg viewBox="0 0 440 830" role="img" aria-label="Wiring for one wheel: the wall supply powers the Pi; six jumpers run from the Pi's header to the PCA9685; the PCA's channel 1 drives the right ESC; the pack feeds the ESC through a T-plug; the ESC's two motor leads go to the motor's red and white wires; the motor's other four wires go to the ESP32, which plugs into the Pi by USB.">
+        <!-- wall supply -->
+        <rect class="blk" x="20" y="10" width="170" height="38" rx="6"/>
+        <text x="105" y="27" text-anchor="middle" font-size="12.5" font-weight="700">Wall supply, USB-C</text>
+        <text class="t-small" x="105" y="41" text-anchor="middle">5.1 V, 5 A</text>
+        <path class="cas" d="M105 48 V78" stroke-width="7"/><path class="core" d="M105 48 V78" stroke="#8d969a" stroke-width="4.5"/>
+        <text class="t-tiny" x="113" y="67">USB-C</text>
+
+        <!-- Pi -->
+        <rect class="blk" x="20" y="78" width="180" height="168" rx="8"/>
+        <text class="t-title" x="110" y="104" text-anchor="middle">Raspberry Pi 5</text>
+        <text class="t-small" x="110" y="121" text-anchor="middle">in its box, on the shelf</text>
+        <rect x="192" y="132" width="8" height="16" fill="var(--ink)"/>
+        <text class="t-pin" x="186" y="144" text-anchor="end">USB</text>
+        <text class="t-tiny" x="110" y="196" text-anchor="middle">header pins</text>
+        <g class="t-pin" text-anchor="middle">
+          <text x="38" y="214">3V3</text><text x="66" y="214">SDA</text><text x="94" y="214">SCL</text><text x="122" y="214">GND</text><text x="150" y="214">IO17</text><text x="178" y="214">3V3</text>
+        </g>
+        <g font-family="var(--font-mono)" font-size="12" font-weight="600" text-anchor="middle">
+          <text x="38" y="234">1</text><text x="66" y="234">3</text><text x="94" y="234">5</text><text x="122" y="234">9</text><text x="150" y="234">11</text><text x="178" y="234">17</text>
+        </g>
+
+        <!-- Pi to PCA jumpers -->
+        <path class="cas" d="M38 246 V330" stroke-width="5.2"/><path class="core" d="M38 246 V330" stroke="#ee7a1f" stroke-width="3"/>
+        <path class="cas" d="M66 246 V330" stroke-width="5.2"/><path class="core" d="M66 246 V330" stroke="#2e9e4f" stroke-width="3"/>
+        <path class="cas" d="M94 246 V330" stroke-width="5.2"/><path class="core" d="M94 246 V330" stroke="#2f6fd6" stroke-width="3"/>
+        <path class="cas" d="M122 246 V330" stroke-width="5.2"/><path class="core" d="M122 246 V330" stroke="#1e1e1e" stroke-width="3"/>
+        <path class="cas" d="M150 246 V330" stroke-width="5.2"/><path class="core" d="M150 246 V330" stroke="#8d969a" stroke-width="3"/>
+        <path class="cas" d="M178 246 V270 M178 296 V312 H150" stroke-width="5.2"/><path class="core" d="M178 246 V270 M178 296 V312 H150" stroke="#f5f5f5" stroke-width="3"/>
+        <rect x="171" y="270" width="14" height="26" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
+        <text class="t-pin" x="190" y="287">1 kΩ</text>
+        <circle class="dot" cx="150" cy="312" r="3.4"/>
+
+        <!-- PCA -->
+        <rect class="blk" x="20" y="330" width="180" height="140" rx="8"/>
+        <g class="t-pin" text-anchor="middle">
+          <text x="38" y="348">VCC</text><text x="66" y="348">SDA</text><text x="94" y="348">SCL</text><text x="122" y="348">GND</text><text x="150" y="348">OE</text>
+        </g>
+        <text class="t-title" x="110" y="384" text-anchor="middle">PCA9685</text>
+        <text class="t-small" x="110" y="400" text-anchor="middle">PWM board, I²C address 0x40</text>
+        <text class="t-small" x="94" y="436" text-anchor="middle">channel 1</text>
+        <g class="t-pin" text-anchor="middle"><text x="70" y="458">sig</text><text x="94" y="458">V+</text><text x="118" y="458">GND</text></g>
+
+        <!-- PCA ch1 to ESC lead -->
+        <path class="cas" d="M70 470 V540" stroke-width="5.2"/><path class="core" d="M70 470 V540" stroke="#f5f5f5" stroke-width="3"/>
+        <path class="cas" d="M94 470 V540" stroke-width="5.2"/><path class="core" d="M94 470 V540" stroke="#d7322b" stroke-width="3"/>
+        <path class="cas" d="M118 470 V540" stroke-width="5.2"/><path class="core" d="M118 470 V540" stroke="#1e1e1e" stroke-width="3"/>
+        <text class="t-small" x="130" y="500">the ESC's own</text>
+        <text class="t-small" x="130" y="513">3-pin lead</text>
+
+        <!-- ESC -->
+        <rect class="blk" x="20" y="540" width="180" height="120" rx="8"/>
+        <text class="t-title" x="110" y="568" text-anchor="middle">ESC, right side</text>
+        <text class="t-small" x="110" y="585" text-anchor="middle">INJORA brushed</text>
+        <text class="t-small" x="110" y="600" text-anchor="middle">jumpers: Li-Po, Nor.Mode</text>
+        <text class="t-warn" x="110" y="619" text-anchor="middle">switch OFF while wiring</text>
+
+        <!-- pack to ESC -->
+        <path class="cas" d="M70 660 V740" stroke-width="8"/><path class="core" d="M70 660 V740" stroke="#d7322b" stroke-width="5.5"/>
+        <path class="cas" d="M100 660 V740" stroke-width="8"/><path class="core" d="M100 660 V740" stroke="#1e1e1e" stroke-width="5.5"/>
+        <rect x="58" y="693" width="54" height="15" rx="3" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
+        <text class="t-pin" x="120" y="705">T-plug</text>
+
+        <!-- pack -->
+        <rect class="blk" x="20" y="740" width="180" height="74" rx="8"/>
+        <text class="t-title" x="110" y="770" text-anchor="middle">Zeee 2S 5200 mAh</text>
+        <text class="t-small" x="110" y="787" text-anchor="middle">7.4 V nominal, 8.4 V full</text>
+        <text class="t-small" x="110" y="802" text-anchor="middle">plug in last</text>
+
+        <!-- ESC to motor -->
+        <path class="cas" d="M200 600 H224" stroke-width="7"/><path class="core" d="M200 600 H224" stroke="#8d969a" stroke-width="4.5"/>
+        <path class="cas" d="M200 630 H224" stroke-width="7"/><path class="core" d="M200 630 H224" stroke="#8d969a" stroke-width="4.5"/>
+        <path class="cas" d="M226 600 H250" stroke-width="5.2"/><path class="core" d="M226 600 H250" stroke="#d7322b" stroke-width="3"/>
+        <path class="cas" d="M226 630 H250" stroke-width="5.2"/><path class="core" d="M226 630 H250" stroke="#f5f5f5" stroke-width="3"/>
+        <rect x="221" y="595" width="8" height="10" rx="2" fill="var(--ink)"/><rect x="221" y="625" width="8" height="10" rx="2" fill="var(--ink)"/>
+        <text class="t-tiny" x="225" y="588" text-anchor="middle">motor leads</text>
+
+        <!-- USB Pi to ESP32 -->
+        <path class="cas" d="M200 140 H250" stroke-width="7"/><path class="core" d="M200 140 H250" stroke="#8d969a" stroke-width="4.5"/>
+        <text class="t-tiny" x="225" y="131" text-anchor="middle">serial</text>
+
+        <!-- ESP32 -->
+        <rect class="blk" x="250" y="78" width="170" height="168" rx="8"/>
+        <rect x="250" y="132" width="8" height="16" fill="var(--ink)"/>
+        <text class="t-pin" x="264" y="144">USB</text>
+        <text class="t-title" x="335" y="104" text-anchor="middle">ESP32</text>
+        <text class="t-small" x="335" y="121" text-anchor="middle">WROOM-32 DevKit</text>
+        <text class="t-small" x="345" y="144" text-anchor="middle">counts the encoder</text>
+        <text class="t-tiny" x="355" y="214" text-anchor="middle">GPIO *</text>
+        <g class="t-pin" text-anchor="middle"><text x="280" y="234">3V3</text><text x="310" y="234">GND</text><text x="340" y="234">23</text><text x="370" y="234">22</text></g>
+
+        <!-- encoder wires -->
+        <path class="cas" d="M280 246 V560" stroke-width="5.2"/><path class="core" d="M280 246 V560" stroke="#2f6fd6" stroke-width="3"/>
+        <path class="cas" d="M310 246 V560" stroke-width="5.2"/><path class="core" d="M310 246 V560" stroke="#1e1e1e" stroke-width="3"/>
+        <path class="cas" d="M340 246 V560" stroke-width="5.2"/><path class="core" d="M340 246 V560" stroke="#e6b800" stroke-width="3"/>
+        <path class="cas" d="M370 246 V560" stroke-width="5.2"/><path class="core" d="M370 246 V560" stroke="#2e9e4f" stroke-width="3"/>
+        <text class="t-small" x="380" y="396">the motor's</text>
+        <text class="t-small" x="380" y="409">6-wire lead,</text>
+        <text class="t-small" x="380" y="422">4 of them</text>
+
+        <!-- motor -->
+        <rect class="blk" x="250" y="560" width="170" height="254" rx="8"/>
+        <g class="t-pin" text-anchor="middle"><text x="280" y="578">VCC</text><text x="310" y="578">GND</text><text x="340" y="578">A</text><text x="370" y="578">B</text></g>
+        <text class="t-pin" x="260" y="604">M+ red</text>
+        <text class="t-pin" x="260" y="634">M− white</text>
+        <text class="t-tiny" x="260" y="650">swap the two to reverse</text>
+        <text class="t-title" x="335" y="680" text-anchor="middle">Motor, front right</text>
+        <text class="t-small" x="335" y="696" text-anchor="middle">JGB37-520, 330 rpm</text>
+        <text class="t-small" x="335" y="711" text-anchor="middle">encoder board, 6-pin plug</text>
+        <circle cx="335" cy="760" r="31" fill="none" stroke="var(--tyre)" stroke-width="9"/>
+        <circle cx="335" cy="760" r="20" fill="none" stroke="var(--ink)" stroke-width="1"/>
+        <circle cx="335" cy="760" r="4" fill="var(--ink)"/>
+        <text class="t-tiny" x="335" y="806" text-anchor="middle">wheel, or the torque arm</text>
+      </svg>
+      </div>
+      <figcaption>Every wire in its real colour where it's known (the Pi-to-PCA harness from July; the motor plug from the usual JGB37-520 table, to check). Thick lines carry the motor's current; grey is a cable or a lead whose colour isn't known. Grounds join through the PCA (the ESC's signal ground) and through the ESP32's USB, so nothing else needs a ground wire. The 1 kΩ pull-up sits on the PCA's far header, on its own OE pin: the same line as pin 11's.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="svgbox">
+      <svg viewBox="0 0 440 500" role="img" aria-label="Top view of the bench: the printed floor lies with the robot's right side along the bench edge. The front-right motor sits on its bracket at the near front corner, its wheel past the edge. The pack and ESP32 are in the right pack box, the PCA on the left pack box, the right ESC in the rear middle box, the Pi box on its shelf at the back, with the wall supply coming in behind it.">
+        <rect class="bench" x="6" y="6" width="263.2" height="488" rx="4"/>
+        <line class="edge" x1="269.2" y1="6" x2="269.2" y2="494"/>
+        <!-- floor -->
+        <rect class="floor" x="59.9" y="40" width="209.3" height="375" rx="4.5"/>
+        <!-- later motors -->
+        <rect class="later" x="62.6" y="42.3" width="87" height="55.5" rx="4"/>
+        <rect class="later" x="62.6" y="357.3" width="87" height="55.5" rx="4"/>
+        <rect class="later" x="179.6" y="357.3" width="87" height="55.5" rx="4"/>
+        <text class="t-tiny" x="106" y="67" text-anchor="middle">front left</text>
+        <text class="t-tiny" x="106" y="79" text-anchor="middle">Saturday</text>
+        <!-- pack boxes -->
+        <rect class="box" x="64.1" y="102.3" width="66" height="213" rx="3"/>
+        <rect class="box" x="199.1" y="102.3" width="66" height="213" rx="3"/>
+        <text class="box-t" x="106" y="262" text-anchor="middle">pack box,</text>
+        <text class="box-t" x="106" y="275" text-anchor="middle">left</text>
+        <text class="box-t" x="222" y="284" text-anchor="middle">pack box,</text>
+        <text class="box-t" x="222" y="297" text-anchor="middle">right</text>
+        <!-- PCA on left pack -->
+        <rect x="61.1" y="103.8" width="72" height="120" rx="3" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
+        <text x="97.1" y="160" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="13">PCA</text>
+        <text class="t-tiny" x="97.1" y="174" text-anchor="middle">on its top</text>
+        <!-- ESP32 on right pack -->
+        <rect x="208.9" y="133" width="46.5" height="106.5" rx="3" fill="var(--card)" stroke="var(--ink)" stroke-width="1.2"/>
+        <text x="232.1" y="184" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="12">ESP32</text>
+        <!-- ESC boxes -->
+        <rect class="box" x="142.9" y="118.8" width="43.5" height="90" rx="3"/>
+        <rect x="142.9" y="208.8" width="43.5" height="90" rx="3" fill="var(--box)" stroke="var(--copper)" stroke-width="2"/>
+        <text class="box-t" x="164.6" y="160" text-anchor="middle">ESC L</text>
+        <text class="box-t" x="164.6" y="173" text-anchor="middle">Sat.</text>
+        <text class="box-b" x="164.6" y="252" text-anchor="middle">ESC R</text>
+        <text class="box-t" x="164.6" y="266" text-anchor="middle">bench</text>
+        <!-- shelf + Pi -->
+        <rect class="shelf" x="58.5" y="316.8" width="212.2" height="112.6"/>
+        <rect class="box" x="90.4" y="318.3" width="148.5" height="111.1" rx="3"/>
+        <text class="box-b" x="164.6" y="366" text-anchor="middle">Pi 5 box</text>
+        <text class="box-t" x="164.6" y="380" text-anchor="middle">on its shelf</text>
+        <!-- front-right bracket, motor, wheel -->
+        <rect x="209.2" y="40" width="60" height="60" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 2"/>
+        <rect class="motor" x="179.6" y="42.3" width="87" height="55.5" rx="4"/>
+        <text class="motor-t" x="223" y="68" text-anchor="middle">motor</text>
+        <text class="motor-t" x="223" y="81" text-anchor="middle">front right</text>
+        <line x1="266.6" y1="70" x2="288" y2="70" stroke="var(--ink)" stroke-width="3"/>
+        <rect class="tyre" x="288" y="19.4" width="40" height="101.2" rx="7"/>
+        <text class="t-small" x="336" y="58">wheel hangs</text>
+        <text class="t-small" x="336" y="71">past the edge,</text>
+        <text class="t-small" x="336" y="84">spins free</text>
+        <!-- routes -->
+        <path class="route" d="M240 103 C240 90 202 90 198 118 L196 236"/>
+        <path class="route" d="M182 92 C188 100 190 104 191 118 L191 214"/>
+        <path class="route" d="M186 86 C204 100 214 112 222 133"/>
+        <path class="route" d="M143 240 L128 240 L126 225"/>
+        <path class="route" d="M75 224 L75 318"/>
+        <path class="route" d="M250 240 L258 248 L258 306 L236 319"/>
+        <path class="route" d="M164.6 492 L164.6 431"/>
+        <g>
+          <circle class="num" cx="198" cy="160" r="8"/><text class="num-t" x="198" y="163.5" text-anchor="middle">1</text>
+          <circle class="num" cx="184" cy="114" r="8"/><text class="num-t" x="184" y="117.5" text-anchor="middle">2</text>
+          <circle class="num" cx="212" cy="112" r="8"/><text class="num-t" x="212" y="115.5" text-anchor="middle">3</text>
+          <circle class="num" cx="135" cy="240" r="8"/><text class="num-t" x="135" y="243.5" text-anchor="middle">4</text>
+          <circle class="num" cx="75" cy="290" r="8"/><text class="num-t" x="75" y="293.5" text-anchor="middle">5</text>
+          <circle class="num" cx="258" cy="272" r="8"/><text class="num-t" x="258" y="275.5" text-anchor="middle">6</text>
+          <circle class="num" cx="164.6" cy="462" r="8"/><text class="num-t" x="164.6" y="465.5" text-anchor="middle">7</text>
+        </g>
+        <text class="t-tiny" x="174" y="488">from the wall supply</text>
+        <!-- labels off the bench -->
+        <text class="t-small" x="280" y="230">bench edge</text>
+        <text class="t-small" x="280" y="300" font-weight="700" style="fill:var(--ink)">you stand here</text>
+        <text class="t-small" x="280" y="314">ESC switch and</text>
+        <text class="t-small" x="280" y="327">T-plug in reach</text>
+        <text class="t-tiny" x="22" y="27">FRONT ↑</text>
+        <!-- scale -->
+        <line x1="20" y1="470" x2="95" y2="470" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="20" y1="465" x2="20" y2="475" stroke="var(--ink)" stroke-width="1.5"/><line x1="95" y1="465" x2="95" y2="475" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="t-tiny" x="57.5" y="462" text-anchor="middle">50 mm</text>
+      </svg>
+      </div>
+      <figcaption>The bench, from above, to scale: the mule fit's layout as it sits in your photos, robot's right along the bench edge. <b>1</b> pack leads, T-plug to the right ESC. <b>2</b> motor leads back to the ESC. <b>3</b> encoder wires to the ESP32. <b>4</b> the ESC's 3-pin lead to the PCA, channel 1. <b>5</b> six jumpers, PCA to the Pi's header: about 150 mm between the boxes, and your jumpers are about 178. <b>6</b> the ESP32's USB into the Pi. <b>7</b> the wall supply into the Pi. Dashed: the other three motors, for Saturday. The IMU and INA219 boxes aren't needed here.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="conn">
+  <h2 id="conn">Every connection</h2>
+  <p class="sub">In the order to make them. Stage B is rows 1–10; stage C adds 11–15. Row 16 is the spin check only.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>From</th><th>To</th><th>Wire</th><th>Stage</th><th>Known from</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Pi pin 1, 3.3 V</td><td>PCA VCC</td><td><span class="sw" style="background:#ee7a1f"></span>orange jumper</td><td><span class="chip b">B</span></td><td class="src">July harness, confirmed</td></tr>
+      <tr><td class="n">2</td><td>Pi pin 3, GPIO 2 (SDA)</td><td>PCA SDA</td><td><span class="sw" style="background:#2e9e4f"></span>green jumper</td><td><span class="chip b">B</span></td><td class="src">confirmed</td></tr>
+      <tr><td class="n">3</td><td>Pi pin 5, GPIO 3 (SCL)</td><td>PCA SCL</td><td><span class="sw" style="background:#2f6fd6"></span>blue jumper</td><td><span class="chip b">B</span></td><td class="src">confirmed</td></tr>
+      <tr><td class="n">4</td><td>Pi pin 9, ground</td><td>PCA GND</td><td><span class="sw" style="background:#1e1e1e"></span>black jumper</td><td><span class="chip b">B</span></td><td class="src">confirmed</td></tr>
+      <tr><td class="n">5</td><td>Pi pin 11, GPIO 17</td><td>PCA OE, input header</td><td><span class="sw" style="background:#8d969a"></span>jumper</td><td><span class="chip b">B</span></td><td class="src">the output gate, fitted July 19: outputs stay off unless the Pi pulls this low</td></tr>
+      <tr><td class="n">6</td><td>Pi pin 17, 3.3 V</td><td>1 kΩ, then PCA OE, far header</td><td><span class="sw" style="background:#f5f5f5"></span>white jumper + resistor</td><td><span class="chip b">B</span></td><td class="src">confirmed; the resistor hung on Dupont sockets on the old robot</td></tr>
+      <tr><td class="n">7</td><td>PCA channel 1: signal, V+, ground</td><td>right ESC's 3-pin lead</td><td>the ESC's own lead (signal white or orange)</td><td><span class="chip b">B</span></td><td class="src">channel map: 0 = left ESC, 1 = right</td></tr>
+      <tr><td class="n">8</td><td>ESC motor leads</td><td>motor red (M+) and white (M−)</td><td>ESC leads + bullets</td><td><span class="chip b">B</span></td><td class="src"><span class="check">check</span> the colours with the ohms test</td></tr>
+      <tr><td class="n">9</td><td>Wall supply</td><td>Pi USB-C</td><td>its cable</td><td><span class="chip b">B</span></td><td class="src">the tethered setup; the Pi's own pack comes Saturday</td></tr>
+      <tr><td class="n">10</td><td>Pack T-plug</td><td>ESC battery lead</td><td><span class="sw" style="background:#d7322b"></span>pack leads</td><td><span class="chip b">B</span></td><td class="src">last, ESC switched off</td></tr>
+      <tr><td class="n">11</td><td>ESP32 3V3</td><td>motor blue (encoder VCC)</td><td><span class="sw" style="background:#2f6fd6"></span>jumper</td><td><span class="chip c">C</span></td><td class="src"><span class="check">check</span> colour; 3.3 V keeps the outputs safe for the ESP32</td></tr>
+      <tr><td class="n">12</td><td>ESP32 GND</td><td>motor black (encoder GND)</td><td><span class="sw" style="background:#1e1e1e"></span>jumper</td><td><span class="chip c">C</span></td><td class="src"><span class="check">check</span> colour</td></tr>
+      <tr><td class="n">13</td><td>ESP32 GPIO 23</td><td>motor yellow (A)</td><td><span class="sw" style="background:#e6b800"></span>jumper</td><td><span class="chip c">C</span></td><td class="src">pin: my pick *</td></tr>
+      <tr><td class="n">14</td><td>ESP32 GPIO 22</td><td>motor green (B)</td><td><span class="sw" style="background:#2e9e4f"></span>jumper</td><td><span class="chip c">C</span></td><td class="src">pin: my pick *</td></tr>
+      <tr><td class="n">15</td><td>ESP32 micro-USB</td><td>a Pi USB port</td><td>your USB cable</td><td><span class="chip c">C</span></td><td class="src">powers the ESP32 and carries its counts</td></tr>
+      <tr><td class="n">16</td><td>Pack + and −</td><td>motor red and white, directly</td><td>two jumpers on the T-plug lead's JST tap</td><td><span class="chip a">A</span></td><td class="src">the spin check; 2–3 s each way, nothing else connected</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="pins">
+  <h2 id="pins">Pin maps</h2>
+  <div class="maps">
+    <div class="panel">
+      <h3>Pi 5 header</h3>
+      <div class="key"><span><i class="on"></i>the bench</span><span><i class="later"></i>on the mule, later</span></div>
+      <div class="hdr" id="hdr"></div>
+      <p>Pin 1 is the corner pin nearest the SD card end; odd pins run down the inside row. The mule's later pins are from the 11-08 plan: the regulator's 5 V in on 2 and 4 with ground on 6 and 14, the IMU's serial on 10, and GPIO 27 watching the stop button on 13.</p>
+    </div>
+    <div class="panel">
+      <h3>PCA9685</h3>
+      <div class="rows">
+        <div class="row"><span class="k">GND</span><span class="v">Pi pin 9</span></div>
+        <div class="row"><span class="k">OE</span><span class="v">Pi pin 11 (input header); 1 kΩ to pin 17 (far header) <small>same line</small></span></div>
+        <div class="row"><span class="k">SCL</span><span class="v">Pi pin 5</span></div>
+        <div class="row"><span class="k">SDA</span><span class="v">Pi pin 3</span></div>
+        <div class="row"><span class="k">VCC</span><span class="v">Pi pin 1 <small>3.3 V logic, so the PWM swings 0–3.3 V</small></span></div>
+        <div class="row"><span class="k">V+</span><span class="v">nothing on the bench <small>it only feeds servos; the ESC's red lands on it through channel 1's middle pin</small></span></div>
+        <div class="row"><span class="k">ch 1</span><span class="v">right ESC: signal on top, red in the middle, ground at the bottom</span></div>
+        <div class="row"><span class="k">ch 0</span><span class="v">left ESC, Saturday, red pin out of its plug</span></div>
+      </div>
+      <p>Header order as on Adafruit's board, which this clone copies: GND, OE, SCL, SDA, VCC, V+. Go by your board's printed labels if they differ.</p>
+    </div>
+    <div class="panel">
+      <h3>ESP32 DevKit</h3>
+      <div class="rows">
+        <div class="row"><span class="k">3V3</span><span class="v">encoder VCC (blue) <small>the corner pin of its row, at the module end; all four encoders later, a few mA each</small></span></div>
+        <div class="row"><span class="k">GND</span><span class="v">encoder ground (black) <small>the other row's corner pin, at the module end. Meter it first: USB in, nothing on the pins, black probe here, red on 3V3: +3.3 V</small></span></div>
+        <div class="row"><span class="k">FR</span><span class="v">GPIO 23 (A), 22 (B) <small>the bench motor: pins 2 and 3 of the GND row, next to black (moved from 25 and 26, 12-01, so all four sit in one corner)</small></span></div>
+        <div class="row"><span class="k">FL</span><span class="v">GPIO 32, 33 <small>Saturday</small></span></div>
+        <div class="row"><span class="k">RR</span><span class="v">GPIO 18, 19 <small>Saturday</small></span></div>
+        <div class="row"><span class="k">RL</span><span class="v">GPIO 25, 26 <small>Saturday</small></span></div>
+      </div>
+      <p>* My picks: input pins with built-in pull-ups that don't affect booting. Any other works except 0, 2, 5, 12 and 15 (boot pins), 6–11 (the flash) and 34–39 (no pull-ups). Your board's labels may read D25 or IO25: same pin.</p>
+    </div>
+    <div class="panel">
+      <h3>Motor plug, six wires</h3>
+      <div class="rows">
+        <div class="row"><span class="k"><span class="sw" style="background:#d7322b"></span></span><span class="v">red: motor + (M1) <small>to the ESC</small></span></div>
+        <div class="row"><span class="k"><span class="sw" style="background:#f5f5f5"></span></span><span class="v">white: motor − (M2) <small>to the ESC, never to ground</small></span></div>
+        <div class="row"><span class="k"><span class="sw" style="background:#2f6fd6"></span></span><span class="v">blue: encoder VCC, 3.3–5 V</span></div>
+        <div class="row"><span class="k"><span class="sw" style="background:#1e1e1e"></span></span><span class="v">black: encoder ground</span></div>
+        <div class="row"><span class="k"><span class="sw" style="background:#e6b800"></span></span><span class="v">yellow: channel A (C1)</span></div>
+        <div class="row"><span class="k"><span class="sw" style="background:#2e9e4f"></span></span><span class="v">green: channel B (C2)</span></div>
+      </div>
+      <p><span class="check">Check:</span> this is the usual JGB37-520 table, not read off your motor. Your board's print by the pins reads M2, VCC, C1, C2, GND. Follow each wire into the plug and read the label beside it, then do the ohms test: red to white, a few ohms.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="order">
+  <h2 id="order">Bring-up, in order</h2>
+  <div class="phase">
+    <h3>Stage A · spin check, each motor</h3>
+    <ol class="steps">
+      <li>Ohms test on the plug: red to white reads a few ohms. Number the motors 1 to 4 on tape.</li>
+      <li>Jumper the pack's JST tap + to red, − to white, for 2–3 seconds. Note the turn, looking at the shaft end. Swap the two: it turns the other way.</li>
+      <li>All four should run and turn the same way for the same wiring. Send me the four directions.</li>
+    </ol>
+  </div>
+  <div class="phase">
+    <h3>Stage B · first drive, with me on ssh</h3>
+    <ol class="steps">
+      <li>Bolt motor 1's bracket to the floor's front-right corner (four M3 × 8, nuts under), the floor's right side along the bench edge, wheel or torque arm on.</li>
+      <li>Make rows 1–9 with the pack unplugged and the ESC switched off. Then plug the pack in (row 10), switch still off.</li>
+      <li>Power the Pi. At boot the gate holds every PCA output off.</li>
+      <li>I check over ssh that the PCA answers at 0x40 and the gate reads locked (<code>python bench.py status</code>).</li>
+      <li>On your go, I hold neutral (1500 µs) on channel 1 and open the gate. You switch the ESC on: one long beep and a solid light means it's armed.</li>
+      <li>I step the throttle from 1600 µs, 3 s at a time, until the wheel turns (<code>python bench.py esc --side right ...</code>). The old 540 motors first moved at 1550–1600.</li>
+    </ol>
+    <div class="stoprow">
+      <div class="stop"><b>Stop: software</b>I run <code>python bench.py stop</code>: every output off, then the gate locked.</div>
+      <div class="stop"><b>Stop: the ESC</b>Its switch off. The motor stops at once.</div>
+      <div class="stop"><b>Stop: the pack</b>Pull the T-plug. Nothing can drive.</div>
+    </div>
+    <p class="sub">Killing the program alone doesn't stop the motor: the PCA keeps sending its last pulse. Outputs first, then the program. Power down in reverse: ESC switch off, pack out, then the Pi (<code>sudo poweroff</code>).</p>
+  </div>
+  <div class="phase">
+    <h3>Stage C · count</h3>
+    <ol class="steps">
+      <li>Rows 11–15, with the ESC switched off.</li>
+      <li>I load a counter program onto the ESP32. It isn't written yet: it's the next job if you want stage C this week.</li>
+      <li>Turn the wheel one turn by hand: the count climbs one way and falls the other. About 1,300 counts a turn means 330s, about 2,500 means 176s.</li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="have">
+  <h2 id="have">On the bench</h2>
+  <ul class="have">
+    <li><span class="chip b">have</span><span>A charged Zeee 2S and its T-plug lead with the JST tap</span></li>
+    <li><span class="chip b">have</span><span>The right ESC, its switch and jumpers</span></li>
+    <li><span class="chip b">have</span><span>Motor 1 on a bracket, four M3 × 8 and nuts, the wheel or a torque arm</span></li>
+    <li><span class="chip b">have</span><span>Pi 5 in its box, the PCA in its box, the USB-C wall supply</span></li>
+    <li><span class="chip b">have</span><span>ESP32 and its micro-USB cable</span></li>
+    <li><span class="chip b">have</span><span>Female-female Dupont jumpers: 6 for the Pi, 4 for the encoder, 2 for the spin check</span></li>
+    <li><span class="chip b">have</span><span>A 1 kΩ resistor (brown, black, red), from the old robot's harness</span></li>
+    <li><span class="chip b">have</span><span>Multimeter, for the ohms test and the pack's voltage</span></li>
+    <li><span class="chip a">check</span><span>How the ESC's motor leads meet the motor's red and white: bullets, a crimp, or clips</span></li>
+    <li><span class="chip a">check</span><span>What's on the far end of the motor's 6-wire lead: a plug Dupont pins fit, or bare wire</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="open">
+  <h2 id="open">Not known yet</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>What</th><th>Assumed here</th><th>How it gets settled</th></tr></thead>
+    <tbody>
+      <tr><td>Which motor wire is which</td><td>Red and white are the motor; blue, black, yellow, green the encoder</td><td>The plug's printed labels and the ohms test, before stage A</td></tr>
+      <tr><td>The far end of the motor's lead</td><td>Something a Dupont pin or a bullet can reach</td><td>You look</td></tr>
+      <tr><td>The ESC's motor-lead connectors</td><td>Bullets; your 2 mm set fits the motor side</td><td>You look</td></tr>
+      <tr><td>The encoder at 3.3 V</td><td>Works (the listing says 3.3–5 V)</td><td>Stage C's hand turn</td></tr>
+      <tr><td>Jumper reach, PCA to Pi</td><td>About 150 mm between the boxes; your jumpers are about 178</td><td>Hold one along route 5 before plugging; chain a male-female extension if short</td></tr>
+      <tr><td>ESP32 pins</td><td>23 and 22 for this motor *</td><td>My pick; say if you'd rather others</td></tr>
+      <tr><td>The ESC's throttle with these motors</td><td>First motion near 1600 µs, as the 540s</td><td>Stage B's steps</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var names = {1:'3V3',2:'5V',3:'GPIO2 SDA',4:'5V',5:'GPIO3 SCL',6:'GND',7:'GPIO4',8:'GPIO14 TX',9:'GND',10:'GPIO15 RX',11:'GPIO17',12:'GPIO18',13:'GPIO27',14:'GND',15:'GPIO22',16:'GPIO23',17:'3V3',18:'GPIO24',19:'GPIO10',20:'GND',21:'GPIO9',22:'GPIO25',23:'GPIO11',24:'GPIO8',25:'GND',26:'GPIO7',27:'ID_SD',28:'ID_SC',29:'GPIO5',30:'GND',31:'GPIO6',32:'GPIO12',33:'GPIO13',34:'GND',35:'GPIO19',36:'GPIO16',37:'GPIO26',38:'GPIO20',39:'GND',40:'GPIO21'};
+  var on = {1:'PCA VCC',3:'PCA SDA',5:'PCA SCL',9:'PCA GND',11:'PCA OE',17:'1 kΩ to OE'};
+  var later = {2:'5 V in',4:'5 V in',6:'regulator GND',14:'regulator GND',10:'IMU',13:'stop button',20:'IMU GND'};
+  var box = document.getElementById('hdr');
+  for (var p = 1; p <= 40; p++) {
+    var d = document.createElement('div');
+    d.className = 'pin' + (on[p] ? ' on' : later[p] ? ' later' : '');
+    var b = document.createElement('b'); b.textContent = p;
+    var s = document.createElement('span');
+    s.textContent = names[p] + (on[p] ? ' → ' + on[p] : later[p] ? ' → ' + later[p] : '');
+    d.appendChild(b); d.appendChild(s); box.appendChild(d);
+  }
+})();
+</script>

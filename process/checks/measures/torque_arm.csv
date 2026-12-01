@@ -1,0 +1,9 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+shaft,JGB37-520 330,outline,"6 across, its flat 5.5 across (the bore takes it at 0.10 and 0.15 a side)",caliper,yes,"6: his caliper on the 176 (2026-11-11). The flat: Zach 2026-11-29, asked before the print: ""its 5.5"" (the drawing said 5.5)",
+shaft length,JGB37-520 330,outline,"20 from the gearbox face to the tip, a small boss round its root; the arm's 8 sits on the outer end",caliper,no,"Zach 2026-11-29, motor sheet D: ""the shaft has a small knob there, btw 20mm"". The arm needs 8 of flat, not the whole shaft",
+motor exits,JGB37-520 330,exits,"its six wires leave the encoder board's edge, at the far end from the arm",photo,no,his photos 2026-11-29 (process/measure-sheets/2026-11-29-motor-*.jpg),
+motor proud,JGB37-520 330,proud,the boss round the shaft's root; the three small screws on the gearbox face; nothing on the shaft's outer 8,photo,no,his photos 2026-11-29; the 176's face photo 2026-11-11,
+motor orientation,JGB37-520 330,orientation,"the arm slides onto the shaft from its tip, the bore's flat on the shaft's flat",drawn,no,,
+motor photo,JGB37-520 330,photo,"the face with the shaft at each end of the bracket's slot, the back, the side, on a bracket",photo,no,"process/measure-sheets/2026-11-29-bracket-shaft-*.jpg, 2026-11-29-motor-*.jpg",
+bore clearance,,joint,"0.10 a side (arm A, one notch) and 0.15 (arm B, two notches) over the shaft and its flat",tested fit,yes,"0.10 a side: the small square seat on a 6.0 square, the small gear (2026-10-10, ""good""; 0.05 tore the seat). 0.15 is the looser try",
+hook holes,,joint,"4.0 through the arm at 25, 50 and 75 from the shaft's centre: a string, or a hook if it fits",drawn,no,the luggage scale (if that is the kind coming Wednesday) hangs from a string loop either way,

@@ -1,0 +1,8 @@
+1796162928.990844059 esc: right ESC (ch 1), 1 burst(s) of 2.5 s, ending at neutral
+1796162928.991823219 E-STOP:  python -m movement.killswitch   |   python -m movement.gate lock
+1796162928.992737526 
+1796162928.993537721 Watch the WHEEL, not this terminal. Count the bursts.
+1796162928.994428547   burst 1 -> 1600 us
+1796162929.042069630 Type ARM RIGHT to run the ladder (anything else aborts): holding NEUTRAL for 3 s -- power the ESCs on NOW if they are not already armed...
+1796162935.073813153   burst 1: 1600 us
+1796162938.593838340 done: 1 burst(s), right ESC left safe

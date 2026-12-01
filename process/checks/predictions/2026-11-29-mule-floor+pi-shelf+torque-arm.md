@@ -77,3 +77,42 @@ most, then let it cool. The load on the arm: the stall's torque on the D-flat, a
 | 29 | The same stall three times | within 15 % of each other | 70 % | the pack's voltage steady; the motor cooled between |
 | 30 | After five stalls | the bore still locks on the flat, no new play | 75 % | about 11 MPa on the D-flat at the sim's torque, under half that at the table's |
 
+
+## Scored 2026-12-01 (Zach on the bench, two photos)
+
+The first start printed air (2026-11-30: the filament wasn't fed); the reprint is what's scored. His words: "no corners lifted everything
+bit in well feels very sturdy arms fit but are a pita to get on". The brackets and motors aren't on the floor yet, so the rows that need them
+wait for the assembly (the week plan's Saturday); each gets its result in this table when it runs.
+
+| # | Result |
+|---|---|
+| 1 | **pass**: "no corners lifted" |
+| 2 | not assembled: the brackets aren't on the floor yet |
+| 3 | **pass**: "everything bit in well"; every box on its spots as the fit laid them out (his photos) |
+| 4 | **pass**: "everything bit in well" |
+| 5 | not tested: the boxes went on before the bare plate was checked; row 12's straightedge covers the plate |
+| 6 | not assembled: no brackets, motors or wheels yet |
+| 7 | not assembled: no brackets or motors yet |
+| 8 | not assembled: no brackets or motors yet |
+| 9 | not assembled: no brackets or motors yet |
+| 10 | not assembled: no brackets or motors yet |
+| 11 | not assembled: no brackets or motors yet |
+| 12 | not assembled: the mule isn't standing on its wheels yet |
+| 13 | **pass**: it went together and holds the Pi box (his photos); no complaint about the print |
+| 14 | not assembled: no rear brackets, so the deck has nothing under its back yet |
+| 15 | **pass**: "everything bit in well" |
+| 16 | **pass**: "bit in well", "feels very sturdy" |
+| 17 | not assembled: no rear motors yet |
+| 18 | not assembled: the deck's back rests on the brackets, not on yet |
+| 19 | not assembled: wait for the brackets, which carry the deck's back |
+| 20 | not assembled: no wheels yet |
+| 21 | not assembled: the deck's back rests on the brackets, not on yet |
+| 22 | not assembled: no rear motors yet |
+| 23 | not tested: the ESC box sits in its spot with the shelf on (his photos), but taking it in and out wasn't tried |
+| 24 | **pass**: both printed and fit the shaft |
+| 25 | **half**: both fit, but "are a pita to get on": tighter than the predicted slide-on by hand, at 0.10 and at 0.15 a side. A D-bore printed vertical in an 8 thick arm on his 6 mm shaft (flat 5.5) wants more than 0.15 to go on by hand. Fits table, print-on-k2 section 5 |
+| 26 | **pass** (12-01 evening, a variant: the encoder's rate, not a slow-motion film): at 2000 µs, pack 8.14 V, the arm on, 5,030 counts a second, about 232 rpm (1,300 counts a turn); 235 at 1000 in reverse. A 330 at 8.14 V scales to 224; a 176 would read about 120. The prediction's 200 was scaled from 7.4 V. Earlier: the bench needed assembly first (his words), and the motor's label read "DC:12V RPM:330". `process/measure-sheets/2026-12-01-esc-ladder/run_speed_171331.*` |
+| 27 | **pass** (12-01, a variant): not one turn by hand but his video of the arm under the 1575 and 1600 bursts, against the ESP32's count. The arm went from about 11:30 to rest at 12 o'clock over 2562 counts, two turns less a little: about 1,300 counts a turn (1,280-1,310). The 330's 1,320, not the 176's 2,500. `process/measure-sheets/2026-12-01-esc-ladder/` |
+| 28 | not tested: the scale arrives Wednesday 12-02 |
+| 29 | not tested: the scale arrives Wednesday 12-02 |
+| 30 | not tested: waits for the stalls (rows 28-29) |

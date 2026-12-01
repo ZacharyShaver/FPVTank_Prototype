@@ -74,6 +74,9 @@ python tools/k2.py start <file>.gcode --bed-clear --part <part>
 - **Bed check:** nothing can see the bed (the camera isn't on Moonraker). Before every start, ask Zach
   whether the plate is empty **and** which filament is loaded, both in one question. Pass `--bed-clear` only after he
   answers both. "Beds clear" alone doesn't answer the filament (2026-11-14: started on it, with PLA left from the last job).
+  If the spool was loaded or swapped since the last good print, also ask whether plastic came out of the nozzle when it loaded.
+  2026-11-29: after seven unloads and three loads, the overnight mule plate printed air for 3 h 36 m. The sensor read "filament in",
+  the log showed no error, and the camera AI didn't flag it: nothing on the printer notices filament that isn't feeding.
   `start` also refuses if the printer is busy, the file isn't on it, or the sensor sees no filament.
 - **Wash the plate** (first audit, 2026-11-15): before a long flat part or a small footprint, ask whether the plate has been
   washed (dish soap and water, dried) since the last fingerprints. A dirty plate lost adhesion three times: the nose (P28), the
@@ -112,6 +115,7 @@ it's a guess, so print a small test piece first. ASA shrinks more, and none of t
 | Horn pocket, shallow | zero offset | his real horn model, 1-2 mm of roof (09-19) | tight, as wanted |
 | Horn's whole outline, carried through | 0.10 a side | 3.4 mm deep in the input gear (10-10, 10-11) | zero threw the horn into his eye; 0.15 "too loose"; 0.10 "a bit tight, which is good" |
 | Small square seat | 0.10 a side | 6.0 square, small gear (10-10) | 0.05 was so tight that pulling the gear off tore the seat off |
+| D-bore on the gearmotor's shaft | 0.10 and 0.15 a side both "fit but are a pita to get on" | torque arms, 8 thick, printed flat so the bore is vertical, draft PLA, his 6 mm shaft with a 5.5 flat (11-30) | for a part that goes on and off by hand, try 0.20 |
 | Sleeve pressed into a bearing | 20.0 and 20.1 in a 6704's 20 bore | the +Y sleeve, both printed to try (10-03) | "the press held"; which of the two isn't recorded |
 | Bearing in a printed seat | the 688's seat in `pan_coil_b.py` | pan base, set 9 (10-11) | "fits beautifully, feeling very smooth" |
 | Screw head in a bore | 0.25 a side | Pi box rings, 4.75 for a 4.25 head (11-08) | "perfect fit" |

@@ -3,6 +3,135 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-01: The floor and shelf on the bench
+
+The reprint came off clean. Zach: "no corners lifted everything bit in well feels very sturdy arms fit but are a pita to get on". His photos
+show every box on its spots as the fit laid them out and the Pi box on its shelf. The pack's leads turn back inside its box to the ESC, so
+they don't need room toward the front motor (my worry from the first photo: the box ends 3 mm short of that gearbox); to see again with
+that motor on its bracket. The photographed new motor reads "DC:12V RPM:330". Scored: 9 rows pass, the arms' fit half (L40: both bores
+tight; 0.20 a side next time for a part that comes off by hand); the bracket, drop, stall and shelf-on-bracket rows wait for the brackets
+(Saturday) and the scale (Wednesday). The spin check waits for the bench to be put together.
+
+A cover for the mule, asked the same day: none is planned (each box has had its own screwed top since 11-14). His call: "Leave it open"
+until the mule drives; a cover starts from what it's for (wires out of the wheels, a flip, dirt, the pitch's look, camera mounts).
+
+The bench wiring, the same evening. The new motors take their power on the thin red and white of the encoder's 6-pin cable;
+the ESCs' thick blue and yellow end in the old 540 motors' plug. His call: cut the ESCs' plugs, not the 540s' leads (he won't
+destroy those), and not wait for mating leads: "ill probably have to cut the esc's although i dont like that. I think were going to end
+up getting a better thing to replace ESC's in the future." Twisted joints for the bench; the 2 mm bullets on the ESC side for the mule,
+so the motors unplug from whatever drives them later. The encoder pins moved to the ESP32's module-end corner (23 and 22), since his
+first wiring sat on the rows' end pins (photo `process/measure-sheets/2026-12-01-bench-wiring-check.png`).
+
+First motion on the mule bench, the same night, from the Pi over ssh (`bench.py esc`, 2.5 s bursts, 3 s neutral to arm). Two runs on
+channel 1 did nothing: the ESC kept its no-signal beeps. His photos showed the lead on channel 0 (the board's 12-15 labels at the
+motor end), orange on PWM and brown on GND as they should be; the guide says 1. On channel 0 (the tool's "left"): "ohhh something
+spun!!!!", and on a repeat, first motion at the 2nd burst, 1550 us (1525 didn't turn it; the 540s started at 1550-1600), clockwise
+looking at the shaft's end. That motor is the front right, shaft outward, so clockwise from outside rolls the wheel forward: above
+neutral is forward with the motor's red and white as they are now on the ESC's blue and yellow. Reverse, from a stop, 1475 down to
+1400: "nothing moved that time". (A first log here read 1450, counter-clockwise: that was a reply button I had pre-filled with a
+guess, and it came back as his answer. Corrected on his next message.) The old 540s needed 1350 in reverse against 1625-1650
+forward, so this ESC may simply need more throw below neutral; the next ladder goes 1375 to 1300. The stop behaviour and the free
+speed (row 26) still to run.
+
+Then his idea: "you want the esp hooked up so you can get some better data back". On his yes, MicroPython 1.29.0 went onto the ESP32
+from the Pi (esptool and mpremote in the Pi's venv; the chip is an ESP32-D0WD with 4 MB) with a hardware-counter script
+(`FPVTank_Control/firmware/esp32_encoders/main.py`, 4 edges a pulse, 20 readings a second). The encoder: blue on 3V3 and black on
+GND at the module-end corners, yellow on GPIO 23, green on 22 (the pins drawn on his photo,
+`process/measure-sheets/2026-12-01-esp32-encoder-pins.png`; his board is the 38-pin layout, so the 30-pin diagrams online that put
+3V3 and GND by the USB don't apply). Both signal pins read high even under the ESP32's pull-down, against an unwired pin's low:
+the encoder drives them. Turned by hand "a few times each way": the count swung between +1677 and -1382 and back, 1353 changes
+in 3 minutes. Counts a turn (row 27) need one marked turn.
+
+The ladders again with the counter recording (data: `process/measure-sheets/2026-12-01-esc-ladder/`, counts a second over the
+last 1.7 s of each 2.5 s burst). Forward counts down, reverse up.
+
+| Pulse | Counts a second | | Pulse | Counts a second |
+|---|---|---|---|---|
+| 1525 | 0 | | 1475 | 0 |
+| 1550 | 0 (one count) | | 1450 | 0 (a 40-count twitch) |
+| 1575 | 396 | | 1425 | 319 |
+| 1600 | 717 | | 1400 | 629 |
+| | | | 1375 | 803 |
+| | | | 1350 | 1189 |
+| | | | 1325 | 1306 |
+| | | | 1300 | 1741 |
+
+So reverse works and the band is about even: the shaft turns from 1575 and from 1425, and at 1550 or 1450 it may or may not (his
+eye saw 1550 turn it on the second forward run; the counter saw it hold on this one). The reverse that "nothing moved" saw at 1425
+and 1400 turned at 319 and 629 counts a second, about 15 and 29 rpm at the shaft if the 330's 1,320 counts a turn hold (not yet
+measured): slow enough to miss on a bare shaft, or the ESC behaved differently on that first reverse run; the counter can't say
+which. After each burst the shaft stops within a fraction of a second (60 to 330 counts in the 1 s gap). For the drive code, the
+number that always moves it is the crawl, 1575 and 1425, not the twitch (config.py's 2026-08-02 lesson).
+
+He filmed the forward run with the torque arm on (`arm-forward-1575-1600.mov` in the same folder; the phone's clock runs about
+0.65 s behind the Pi's). From the arm's rests, about 11:30 before and 12 o'clock after, over 2562 counts: two turns less a little,
+so about 1,300 counts a turn, a 330 (row 27 passes). The 1600 burst turns the shaft about 33 rpm, 1300 in reverse about 80. The
+video shows the arm going counter-clockwise from the camera's side, the shaft-end side (12, 11, 10 o'clock in turn), where his
+eye called the 1550 run clockwise: if the video is right, above neutral rolls the front-right wheel backward with the wires as they
+are. To settle with a wheel on; either way it is the drive code's polarity flag, not a rewire. Plain `python` on the Pi lacks Blinka: Control's tools run with `.venv/bin/python`.
+
+Settled that evening (pack 8.14 V on his new meter, the ESC lead moved to channel 1, the torque arm on in place of a wheel, his
+call: "can i use the part thats on there already"). 1600 on the right ESC, twice (the first he heard but didn't watch): the arm's top
+went "towards the pi", the back. So above neutral rolls the front-right wheel backward, as the video said: the right side's drive
+flag flips (`ESC_RIGHT_MOTOR_REVERSED`), no rewire. The encoder read -1,555 and -1,573 counts for those bursts, about 26 rpm at 1600,
+so with the flag flipped, forward on the front-right reads positive counts.
+
+The speed curve, straight after (`run_speed_171331.*`), rpm from the encoder's rate over each burst's last 1.7 s at 1,300 counts a
+turn, the arm on, 8.14 V:
+
+| above neutral | 1600 | 1700 | 1800 | 1900 | 2000 |
+|---|---|---|---|---|---|
+| rpm | 31 | 71 | 129 | 161 | 232 |
+| **below neutral** | **1400** | **1300** | **1200** | **1100** | **1000** |
+| rpm | 29 | 70 | 132 | 159 | 235 |
+
+The two directions match within a few rpm. The curve is close to straight up to 1900 / 1100, then jumps about 70 rpm to full: the
+ESC goes to full throttle somewhere past 1900. In the 1 s at neutral after a burst the shaft turns at most
+about 0.8 of a turn, even from full speed: the drag brake stops it in a fraction of a second. Free speed scores row 26 (a 330).
+
+Then both stops, never before tried under a turning motor (`run_stops_171748.*`), at 1700, about 82 rpm, the arm on:
+- **E-stop** (`movement.killswitch` from a second shell, 2.5 s into the burst): still by 0.88 s, about 1,000 counts (three-quarters
+  of a turn) after the cut.
+- **Gate lock** (`bench.py gate-failsafe`, the code still asking for 1700 after the lock): still by 0.88 s, about 970 counts. So the
+  output-enable wire and its pull-up do stop a turning motor; the white jumper's pin, unread in the photo, is right.
+
+Both coast, as the tool predicts for a lost signal: from 1700 the drag brake at neutral stops it in about 440 counts, these in about
+1,000. A dead stop would have meant the cut wasn't what stopped it. Both pass the week plan's "within about 1 s".
+
+All four motors, through the same ESC and plug, the 6-pin plug moved motor to motor: two of four done before he called it a day.
+The front-left first stalled: it whined with the ESC's light on and twitched 4 counts each way, and its arm was "much stiffer" by
+hand. I had told him to push the torque arm all the way on, and its hub was pressed against the gearbox (his "it was too tight on
+there"); backed off 1-2 mm, it ran. **A part pressed onto a gearmotor's shaft must stand clear of the gearbox's boss**: the hub rubs
+a part that doesn't turn, and a small motor stalls on it. The wheel's coupling the same on Saturday.
+
+| rpm | 1600 | 1800 | 1400 | 1200 |
+|---|---|---|---|---|
+| front-right | 31 | 129 | 29 | 132 |
+| front-left | 34 | 118 | 31 | 119 |
+
+Same sign of count for the same pulse, so the same turn seen from each shaft's end; mounted mirror-image, the front-left should roll
+forward above neutral, so the left side's flag stays as it is (an inference, to see on the first drive). The front-left is about 8 %
+slower at 1800 / 1200: motor spread, the pack a little lower, or the arm still touching; the encoders can trim it. The rear two wait
+for Saturday, before assembly. The front-left and stop-test logs are still on the Pi (`~/esp32-fw/run_motorFL_*`, `run_stops_*`): it
+went off before they were copied.
+
+## 2026-11-29 (overnight): The floor, the shelf and two torque arms on one plate
+
+Zach asked what could print this week and said an overnight print was doable. The mule floor was drawn for it (`builds/twin/mule_floor.py`,
+K67): a 2.6 plate, the modular floor's 5.1 holes from 7.5, 4.0 holes for the brackets from his sheet, 3.5 for the shelf's feet; every box's
+spot in the fit's layout lands on a hole. The bracket coupon folds into it ("a model that fails quick"): its stall, pull, drop and run are
+rows in the plate's predictions. Then: "please add in an additional piece. it can be literally whatever you want": my pick, two torque arms
+(`builds/twin/torque_arm.py`, K68) to read the motors' stall torque at a known radius (the sim's 1.0 N m against the table's 0.22, L39),
+their free speed and, from it, whether they are 330s or 176s. His shaft's flat: "its 5.5". One plate, draft PLA, no brim, the bed at 60:
+3 h 42 m, 127 g. All three parts passed the gate; started 2026-11-29 evening on "pla is loaded plates cleaned off". Predictions:
+`process/checks/predictions/2026-11-29-mule-floor+pi-shelf+torque-arm.md` (30 rows).
+
+2026-11-30: it printed air. Zach: "no print? i think it failed, must not have been fully loaded". The job ran 3 h 36 m to "completed" with
+no error in the log; before it the screen ran seven unloads and three loads in two hours. Nothing on the K2 notices filament that isn't
+feeding, so the start question now also asks whether plastic came out of the nozzle after a load (print-on-k2). The predictions stand
+unscored for the reprint, same file, same G-code. Reloaded until it purged ("Guess i need to load it twice i wasnt paying attention");
+restarted 2026-11-30, all three parts passing the gate again.
+
 ## 2026-11-29 (late night): The bracket on the caliper
 
 Zach filled the bracket sheet (its database, read with ArtifactData): A 47, B 40, C ~1.5, D ~14, E 13, F ~40, G 40, H 3.5, J 34, K 27.7,

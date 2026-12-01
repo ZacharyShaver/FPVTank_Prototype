@@ -157,10 +157,14 @@ a { color: var(--accent); }
       <p>By Sunday the mule should roll: the floor printed, four motors on their steel brackets, wheels on, every brain-box part in its
       box, and the power checked before anything drives. Each test below gets you a number the sim needs or proves a joint before the
       big print. Tick a task when it's done; the ticks are saved, and I read them.</p>
+      <p><b>Tuesday evening update:</b> ahead of plan. The floor and Pi shelf printed Sunday night and everything bit in. Tonight the
+      first motor turned under the Pi's control, and the ESP32 now counts its encoder: about 1,300 counts a turn, so these are the 330s.
+      Tonight's five bench tests are under Tue below (about 30 minutes, I run them from the Pi while you watch). The weekend builds the
+      whole mule and drives it.</p>
     </div>
     <div class="progress">
       <div class="bar" aria-hidden="true"><span id="bar"></span></div>
-      <span class="mono" id="count">0 of 10 done</span>
+      <span class="mono" id="count">0 of 15 done</span>
       <span class="save-note" id="savenote">Connecting so your ticks are saved…</span>
     </div>
   </header>
@@ -344,7 +348,8 @@ a { color: var(--accent); }
     <h2 id="mine">What I do, and when you'll see it</h2>
     <ul class="next">
       <li><b>Mon:</b> put your numbers and the bracket drawing into the mule fit and re-run motors-inside (B). B had no room for the Pi box, so I draw a shelf for it. Draw the coupon; write its predictions.</li>
-      <li><b>Tue:</b> the coupon goes to the printer once you've seen it in 3D. I start the floor.</li>
+      <li><b>Tue:</b> <s>the coupon goes to the printer once you've seen it in 3D. I start the floor.</s> Both printed early, on one plate (Nov 30). Instead: the ESP32 counts the encoder (done), and tonight's five runs go from the Pi with the counter recording.</li>
+      <li><b>Before Saturday:</b> the drive code's direction and dead band from tonight's runs; a wiring picture for all four motors and encoders; a slow, short drive script for Sunday with all four encoders logging.</li>
       <li><b>Wed:</b> your stall pull and weights go into the sim's motor. Re-run the mule's gauges and commit the predictions before the mule is built, so they can't be fitted afterwards.</li>
       <li><b>Thu:</b> finish the floor and shelf from what the coupon showed; predictions; the print gate.</li>
       <li><b>All week, in a separate session:</b> get the Control repo ready for the mule. Its drive code (phase 4c: one entry point that arms the ESCs and drives both sides through the PCA board) is written and unit-tested, but its bench check, "Task 18", never ran. On the mule each side is still one ESC with two motors in parallel, so the code may need little change. That session prepares Task 18 so Saturday's first power doubles as it.</li>
@@ -381,11 +386,11 @@ const DAYS = [
 ];
 const MINE = {
   Mon: ["Fit B re-run with your numbers; draw the coupon and the Pi shelf"],
-  Tue: ["Coupon shown in 3D; start the floor"],
+  Tue: ["Counter on the ESP32 (done); tonight's runs from the Pi"],
   Wed: ["Your pull and weights into the sim; predictions committed"],
   Thu: ["Floor and shelf finished from the coupon"],
-  Fri: ["Task 18 ready for Saturday (Control repo)"],
-  Sat: ["Assembly notes; first-power checklist ready"],
+  Fri: ["Drive code set from tonight's numbers; four-motor wiring picture"],
+  Sat: ["First-power checklist; the slow-drive script for Sunday"],
   Sun: ["Score the week; plan next week"]
 };
 const TASKS = [
@@ -412,7 +417,7 @@ const TASKS = [
     ],
     warn: "Only red and white. Blue, green, yellow and black are the encoder (3.3–5 V); the pack would kill it.",
     result: "Four motors that run, with the same direction for the same wiring. Tell me if any one turns the other way or stutters." },
-  { id: "coupon-print", day: "Tue", mins: "5 min + about 20 min printing", title: "Print the bracket coupon",
+  { id: "coupon-print", day: "Tue", mins: "done early", title: "Print the bracket coupon (folded into Sunday's floor plate)",
     why: "A strip of the real floor with the bracket's four holes, so the bracket joint gets tested before the floor's 2–3 hour print.",
     needs: [["have", "PLA loaded"], ["have", "A clean, empty plate"]],
     steps: [
@@ -421,6 +426,54 @@ const TASKS = [
       "Leave it on the bench for Thursday."
     ],
     result: "One printed strip, ready for the coupon test." },
+  { id: "bench-prep", day: "Tue", mins: "5 min", title: "Tonight 1: ready the bench",
+    why: "Four small things so the runs after it mean what they say: the ESC on the channel the code calls \"right\", a wheel to watch, a line that shows a slipping coupling, and the pack's voltage, which sets every speed.",
+    needs: [["have", "A hex key for the coupling's set screws"], ["have", "Multimeter"], ["house", "A marker"]],
+    steps: [
+      "ESC off. Move its 3-pin lead one row over, from channel 0 to channel 1 (away from the Pi wires). Orange still on the PWM pin, brown on GND.",
+      "Wheel on the front-right motor: coupling onto the shaft, its set screws onto the flat, tight.",
+      "Draw a line across the shaft's end and the coupling.",
+      "Meter on DC volts across the pack's balance plug, the two outer pins. Write the number down.",
+      "ESC on, wheel clear, mule held so it can't creep."
+    ],
+    result: "Tell me \"ready\" and the pack's voltage." },
+  { id: "direction", day: "Tue", mins: "2 min", title: "Tonight 2: which way is forward?",
+    why: "Your eye said clockwise; the video says counter-clockwise. The drive code's direction setting for this side hangs on it.",
+    needs: [["have", "The bench as above"]],
+    steps: [
+      "I run one burst at 1600 for 2.5 s.",
+      "Watch the top of the tyre: does it move toward the mule's front (away from the Pi box) or toward the back?"
+    ],
+    result: "\"Front\" or \"back\". Either is fine: it's one setting in the code, not a rewire." },
+  { id: "speed-curve", day: "Tue", mins: "5 min", title: "Tonight 3: speed from a crawl to full throttle",
+    why: "The drive code turns a throttle into a speed with this curve, and the sim's motor needs its top speed (row 26). The encoder logs it; you just watch.",
+    needs: [["have", "The bench as above"]],
+    steps: [
+      "I run forward 1600 to 2000 and reverse 1400 to 1000, in 100 µs steps, 2.5 s each, back to neutral between.",
+      "Watch for anything that rubs, wobbles or walks the mule across the bench."
+    ],
+    warn: "At full throttle the wheel turns about 200 rpm. Hands clear, and hold the mule down.",
+    result: "Speed at every step, both ways. My guess for the top: about 200 rpm on a 7.4 V pack, up to 230 freshly charged." },
+  { id: "stops", day: "Tue", mins: "5 min", title: "Tonight 4: the two stops, with the wheel spinning",
+    why: "Neither stop has ever been tried with a motor turning. Both must pass before the mule drives on the floor this weekend. The second one also tells us whether the white jumper sits on the right Pi pin.",
+    needs: [["have", "The bench as above"]],
+    steps: [
+      "The e-stop: I hold 1700 and fire the kill command from a second connection to the Pi.",
+      "The output gate: the gate test locks the PCA's outputs while it keeps asking for 1700.",
+      "Each time, watch the wheel. Hand on the ESC switch in case it doesn't stop."
+    ],
+    result: "Both stop the wheel within about a second (a coast, not a dead stop). The encoder times it to a tenth of a second." },
+  { id: "four-motors", day: "Tue", mins: "10 min", title: "Tonight 5: all four motors through the bench wiring",
+    why: "Replaces Monday's spin check, and checks each encoder too. The first tank drove in circles because two motor leads were crossed (E04); a dead or reversed motor costs seconds now and a teardown later.",
+    needs: [["house", "Tape and a marker to number the motors 1 to 4"]],
+    steps: [
+      "Number the motors 1 to 4 (the bench one is 1).",
+      "ESC off. Unplug the 6-pin plug from motor 1's little board, plug it into motor 2's. It only goes in one way. ESC on.",
+      "I run four short bursts: 1600, 1800, 1400, 1200.",
+      "Repeat for motors 3 and 4, then put the plug back on motor 1.",
+      "Last: has the line across motor 1's shaft and coupling moved?"
+    ],
+    result: "For each motor: turns both ways, about 1,300 counts a turn, same direction for the same pulse. Plus the coupling line, moved or not." },
   { id: "weigh", day: "Wed", mins: "10 min", title: "Weigh the parts",
     why: "The sim uses 205 g a motor; the seller's table says 140. Four motors, wheels and brackets add up, and the robot's balance and landing depend on them.",
     needs: [["wed", "The scale"], ["house", "A small bag, if it's a hanging scale"]],
@@ -457,7 +510,7 @@ const TASKS = [
       "Look: screws loose? Cracks round the holes? Has the paint line moved? Does the wheel wobble when spun?"
     ],
     result: "Pass or the first weak joint, in your words. A failure here costs a 20-minute reprint instead of the floor." },
-  { id: "floor-print", day: "Fri", mins: "10 min + 2–3 h printing", title: "Print the floor and the Pi shelf",
+  { id: "floor-print", day: "Fri", mins: "done early", title: "Print the floor and the Pi shelf (printed Nov 30)",
     why: "The floor carries everything. It prints only after the coupon passes and the gate has every number.",
     needs: [["have", "PLA, a clean plate"]],
     steps: [
@@ -465,16 +518,18 @@ const TASKS = [
       "Plate clear and PLA loaded: I start it. It can run overnight."
     ],
     result: "The mule's floor and the shelf for the Pi box." },
-  { id: "assemble", day: "Sat", mins: "1–1.5 h", title: "Assemble the mule",
-    why: "Seated isn't assembled: going together in order is its own test. The fit view will show the order.",
-    needs: [["have", "Everything printed so far, the boxes and their parts"], ["have", "Four motors, brackets, wheels, couplings"], ["have", "M3 screws and nuts, hex keys"], ["house", "Zip ties for the motor leads"]],
+  { id: "assemble", day: "Sat", mins: "1.5–2 h", title: "Assemble and wire the whole mule",
+    why: "Seated isn't assembled: going together in order is its own test. The fit view shows the order; I'll send a wiring picture for all four motors before Saturday.",
+    needs: [["have", "Everything printed so far, the boxes and their parts"], ["have", "Four motors, brackets, wheels, couplings"], ["have", "M3 screws and nuts, hex keys"], ["have", "The 16 AWG wire; the 2 mm bullets if you solder them now, else twist and tape for the first drive"], ["house", "Zip ties for the motor leads"], ["house", "Something to join four wires into one, twice: a Wago lever connector, a mini breadboard, or twisted and taped onto one jumper"]],
     steps: [
-      "Brackets onto the floor, then motors onto brackets, in the order the fit view shows.",
-      "Boxes onto the floor, the Pi box on its shelf.",
-      "Wheels on last. Spin each by hand: does anything rub?",
-      "Route each motor's leads toward its side's ESC and tie them clear of the wheels."
+      "Brackets onto the floor, then motors onto brackets, in the order the fit view shows. Wheels on last; spin each by hand: does anything rub?",
+      "Motor power: each side's two motors in parallel on that side's ESC. Left ESC (channel 0) to front-left and rear-left; right ESC (channel 1) to front-right and rear-right. The 16 AWG pair from the ESC's blue and yellow splits to both motors' red and white.",
+      "Both motors on a side wired the same way round (red to the same ESC wire), so they turn together. Tonight's four-motor test tells us if any one is the odd one out.",
+      "Encoders: front-right stays on GPIO 23 and 22; front-left goes on 32 and 33, rear-right on 18 and 19, rear-left on 25 and 26 (the picture will show where).",
+      "The ESP32 has one 3V3 pin: join the four blue wires into one there. Same for the four blacks onto GND.",
+      "Route every lead toward its ESC and tie it clear of the wheels."
     ],
-    result: "A rolling mule, plus every place something didn't go in the way the drawing said." },
+    result: "A rolling, wired mule, plus every place something didn't go in the way the drawing said." },
   { id: "power", day: "Sat", mins: "20 min", title: "First power, before anything drives",
     why: "The first tank lost two packs because an ESC was set for NiMH (E06). The Pi's regulator gets checked before the Pi runs from it.",
     needs: [["have", "Multimeter"], ["have", "Both ESCs, the regulator, a charged pack"], ["have", "The pack alarm, if it came"]],
@@ -486,15 +541,17 @@ const TASKS = [
       "The Control repo's Task 18, with you at the controls: arm each ESC through the Pi, one channel at a time, a small throttle each way, then stop. Both motors on a side turn the same way."
     ],
     result: "Safe power, and the Pi running from the mule's own pack." },
-  { id: "review", day: "Sun", mins: "30 min", title: "Roll it, then review the week",
-    why: "Pushing it by hand finds rubbing wheels and a twisted floor before any motor does. Then the week gets scored and next week planned.",
-    needs: [["house", "A flat floor and 2 m of tape measure"]],
+  { id: "review", day: "Sun", mins: "1 h", title: "Roll it, drive it slowly, then review the week",
+    why: "Pushing it by hand finds rubbing wheels and a twisted floor before any motor does. Then the first drive under the Pi, slow and short, with all four encoders logging: the first real data for the sim to meet. Then the week gets scored and next week planned.",
+    needs: [["house", "A flat floor and 2 m of tape measure"], ["have", "The Pi on its wall supply for now (a long USB-C lead), or on its own pack if the regulator passed Saturday"]],
     steps: [
       "Push the mule straight by hand over 2 m. Does it track straight, and do all four wheels turn freely?",
+      "First drive, you beside it, hand near the ESC switches: I run slow bursts from the Pi, straight ahead, then back, then a turn on the spot.",
+      "Each wheel's encoder should agree with the others on a side; the straight run tells us how far it drifts.",
       "Tell me what surprised you this week, good or bad.",
       "Read next week's draft on this page when I've updated it."
     ],
-    result: "A scored week, and a plan for driving and the first sim-vs-bench gauges." }
+    result: "The mule drives under the Pi's control, with its first logged run. A scored week, and a plan for the first sim-vs-bench gauges." }
 ];
 
 const byDay = d => TASKS.filter(t => t.day === d);

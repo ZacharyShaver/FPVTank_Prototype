@@ -527,7 +527,9 @@ def solid_parts(o):
     if o['inside']:
         P.append(BP.part('Brackets (the listing drawing)', 0xb9bfc5, 'fixed', wp(*[s for c in corners for s in c['bracket']])))
         import pi_shelf as PS
-        P.append(BP.part('Pi shelf (first look)', 0x9c7bd0, 'fixed', PS.shelf()))
+        P.append(BP.part('Pi shelf (to print)', 0x9c7bd0, 'fixed', PS.shelf()))
+        import mule_floor as MFL
+        P.append(BP.part('Mule floor (to print)', 0x8fa3b8, 'fixed', MFL.floor()))
     else:
         pods = [c['pod'][0].cut(ycyl(c['x'], o['centre'], POD_R - 2.0, -500, 500)) for c in corners]
         P.append(BP.part('Pods (printed, the Trainer\'s shape)', 0xb9bfc5, 'fixed', wp(*pods)))
@@ -566,13 +568,14 @@ def main(argv):
         print(f"{k}: {sp['mass']:.0f} g, {sp['length']:.0f} x {sp['width']:.0f} x {sp['height']:.0f}, belly {sp['belly']:.1f}, "
               f"CoM {np.round(sp['com'], 1).tolist()}")
     pickle.dump(specs, open(os.path.join(OUT, 'mule_specs.pkl'), 'wb'))
+    json.dump({k: r['balanced'] for k, r in L.items()}, open(os.path.join(OUT, 'mule_layout.json'), 'w'), default=float)   # mule_floor's check
     # the page
     meta = dict(cap=CAP, floor=FLOOR, pitch=PITCH, lattice=BP.lattice(), axles=AX, wheel=dict(R=R_W, TW=TW_W), opts={})
     for k, o in OPTS.items():
         _, corners = drive(k); k2, k3 = keep_outs(k)
         sp = specs.get(k)
         meta['opts'][k] = dict(name=o['name'], belly=o['belly'], fixed=solid_parts(k), keep=k3, presets=dict(balanced=L[k]['balanced'], packed=L[k]['packed']),
-                               left=L[k]['left'], shelves=shelves.get(k, []), note=NOTES.get(k, ''),
+                               left=L[k]['left'], shelves=shelves.get(k, []), note=NOTES.get(k, ''), floor_drawn=o['inside'],
                                tyres=2 * max(c['y_wheel'] + TW_W / 2 for c in corners), track=2 * corners[0]['y_wheel'],
                                extra=drive_mass(UB, L[k]['balanced'], k, sp, shelves.get(k, [])) if sp else None,
                                sim=dict(mass=sp['mass'], com=[float(v) for v in sp['com']], height=sp['height'], belly=sp['belly']) if sp else None)

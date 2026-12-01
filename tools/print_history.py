@@ -19,6 +19,7 @@ SKIP = r'phone_mount'                                                           
 AREA = [('Brain box', r'pack|rest\d|spring|peg|walled_bay|screw_plate|screw_pad|strap|stack_test|pi_box|PCA9685'),
         ('Sim and gauges', r'tumble|E4_|spacers|drop_stand|minis'),
         ('Body', r'trainer|nose_'),
+        ('Mule', r'mule|torque_arm|pi_shelf'),
         ('Head', r'.')]
 G_PER_MM = 2.98e-3            # 1.75 mm PLA at 1.24 g/cm3; TPU within a few %
 

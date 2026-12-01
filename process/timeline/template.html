@@ -54,7 +54,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const nice=d=>{const p=d.split('-');return +p[2]+' '+MONTH[+p[1]-1].slice(0,3);};
 const KIND={graphic:'Graphic',print:'Print',decision:'Decision',workflow:'Workflow',finding:'Finding'};
-const AREAS=['Brain box','Head','Body','Sim and gauges','Parts','Research','Process'].filter(a=>E.some(e=>e.area===a));
+const AREAS=['Mule','Brain box','Head','Body','Sim and gauges','Parts','Research','Process'].filter(a=>E.some(e=>e.area===a));
 const n=k=>E.filter(e=>e.kind===k).length;
 document.getElementById('sub').textContent=n('graphic')+' pages, '+n('print')+' prints, '+n('decision')+' decisions, '+n('workflow')+' workflow changes and '+n('finding')+' findings, from '+nice(E[E.length-1].date)+' to '+nice(E[0].date)+' 2026. Newest first.';
 let view='graphics',area='All',kinds=new Set(),q='';
