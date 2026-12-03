@@ -18,3 +18,4 @@ pi_through,builds/twin/pi_through.py,K64,pi-through,"2026-11-22: his bored rpi5 
 mule_floor,builds/twin/mule_floor.py,K67,mule-floor,"2026-11-29 (housekeeping): started for the mule floor from his 176 caliper, the listing and the two sheets; no floor drawn yet, B or C open"
 pi_shelf,builds/twin/pi_shelf.py,K66,pi-shelf,"2026-11-29: first look, drawn after the B fit with his motor numbers; not for the printer yet"
 torque_arm,builds/twin/torque_arm.py,K68,torque-arm,"2026-11-29: my pick for the overnight plate (Zach: ""whatever you want""): the motors' stall torque at a known radius (L39), their free speed and ratio"
+desk_clamp,builds/twin/desk_clamp.py,K69,desk-clamp,"2026-12-01: the one-wheel bench's desk clamp (Zach: ""a nice clamp ... so i can clamp it to my desk"", a printed screw); its three nuts are the first printed-thread test"

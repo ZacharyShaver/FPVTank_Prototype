@@ -1,0 +1,256 @@
+<title>Bench Desk Clamp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a shop sheet. The model fills the top; the numbers he has to OK sit right under it, then how it goes on. */
+:root {
+  --bg: #eef1f3; --panel: #ffffff; --ink: #1c2530; --muted: #5b6672; --line: #d5dbe0;
+  --clamp: #137f8c; --shim: #c98a12; --thread: #7a55b8; --ask: #b4471b; --ok: #2f7d4f;
+  --scene: #e6eaed;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14191e; --panel: #1c232a; --ink: #e5eaee; --muted: #9aa6b1; --line: #2d363f;
+  --clamp: #3fb3bf; --shim: #e0a83a; --thread: #a688db; --ask: #ec8a5e; --ok: #6cc28f; --scene: #1a2026; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14191e; --panel: #1c232a; --ink: #e5eaee; --muted: #9aa6b1; --line: #2d363f;
+  --clamp: #3fb3bf; --shim: #e0a83a; --thread: #a688db; --ask: #ec8a5e; --ok: #6cc28f; --scene: #1a2026; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+header h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  height: clamp(340px, 62vh, 620px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.steps { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.steps button, .tog button { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.steps button[aria-pressed="true"] { background: var(--clamp); border-color: var(--clamp); color: #fff; }
+.tog { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tog button[aria-pressed="true"] { border-color: var(--clamp); color: var(--clamp); }
+button:focus-visible { outline: 2px solid var(--clamp); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(56%, 420px); font-size: 13px; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 6px 9px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+.grid > * { min-width: 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+section h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+td.n { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag { font: 500 11px var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tag.ask { color: var(--ask); border: 1px solid var(--ask); }
+.tag.test { color: var(--thread); border: 1px solid var(--thread); }
+.tag.free { color: var(--muted); border: 1px solid var(--line); }
+dl { margin: 0; display: grid; gap: 10px; }
+dt { font-weight: 600; }
+dd { margin: 2px 0 0; color: var(--ink); }
+.plate { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.plate div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 9px 11px; font-size: 14px; }
+.plate b { display: block; font-weight: 600; }
+.plate span { color: var(--muted); font-size: 13px; }
+.checks { font-size: 14px; color: var(--muted); max-width: 75ch; }
+.checks b { color: var(--ok); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Bench Desk Clamp</h1>
+    <p>Holds the mule floor's front end to the desk's front edge. A C clamps the floor, a thin shim and the 15&nbsp;mm desk top together; a printed thumbscrew comes up from under the top. Drag to turn, pinch or scroll to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the clamp on the bench and desk"></canvas>
+    <div class="caption" id="cap"></div>
+    <div class="tog">
+      <button id="t-cut" aria-pressed="false">Cut through the middle</button>
+      <button id="t-desk" aria-pressed="true">Desk</button>
+      <button id="t-mot" aria-pressed="true">Motors</button>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--clamp)"></i>clamp frame</span>
+    <span><i style="background:var(--shim)"></i>shim</span>
+    <span><i style="background:var(--thread)"></i>screw and nut</span>
+    <span><i style="background:#9aa3ad"></i>mule floor (as printed)</span>
+    <span><i style="background:#b8bec6"></i>front motors and brackets</span>
+    <span><i style="background:#8a6a4c"></i>desk</span>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2>Numbers to OK or measure</h2>
+      <div class="tbl"><table>
+        <tr><th>What</th><th>Drawn</th><th>From</th><th></th></tr>
+        <tr><td>Gap under the floor's front edge (the shim)</td><td class="n">2.4</td><td>an M3 nut's thickness: the floor rests on its nuts</td><td><span class="tag ask">measure</span></td></tr>
+        <tr><td>Space right under the top's front edge</td><td class="n">open, ~150</td><td>my reading of "B is zero, the space under it about half a foot": no rail across it</td><td><span class="tag ask">confirm</span></td></tr>
+        <tr><td>Nut clearance a side</td><td class="n">0.20 / 0.30 / 0.40</td><td>all three print (1 to 3 notches); use the one that turns smooth</td><td><span class="tag test">under test</span></td></tr>
+        <tr><td>Nut's slot a side</td><td class="n">0.2</td><td>the tested slide is 0.15 at 21 mm</td><td><span class="tag test">under test</span></td></tr>
+        <tr><td>Desk top</td><td class="n">15</td><td>your A</td><td><span class="tag free">yours</span></td></tr>
+        <tr><td>Shim pegs in the floor's holes</td><td class="n">5.0 in 5.1</td><td>your 11-08 peg test</td><td><span class="tag free">tested</span></td></tr>
+        <tr><td>Desk edge round or square; floor set back from the edge</td><td class="n">&ndash;</td><td>don't matter: the spine touches the face below the edge, and the shim moves with the floor</td><td><span class="tag free">free</span></td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Your four questions</h2>
+      <dl>
+        <dt>How does it get in?</dt>
+        <dd>Lift the floor's front a few mm and click the shim's two pegs up into its front holes. Slide the nut into the frame's slot from the side, run the screw up into it from below, backed off. Slide the C on from the front, top jaw over the floor, lower jaw under the top. Tighten the knob from under the desk.</dd>
+        <dt>What holds it?</dt>
+        <dd>Up and down: the squeeze between the top jaw and the screw's tip. Forward, back and sideways: the shim's pegs in the floor's holes, and the grip on the desk. Turning round the clamp: grip only, so a shove at the far end can swing the bench.</dd>
+        <dt>Why this way?</dt>
+        <dd>The 59.5 between the front brackets is the only free floor at the desk's edge. The open space under the top puts the knob where your hand reaches. The C prints on its side, so the squeeze bends it along its layers, not across them.</dd>
+        <dt>Upside down?</dt>
+        <dd>It's a bench fixture. Off the desk, the nut can only leave its slot with the screw out.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>On the plate</h2>
+    <div class="plate" id="plate">
+      <div><b>Frame</b><span>the C, on its side</span></div>
+      <div><b>Shim</b><span>2.4, pegs up</span></div>
+      <div><b>Thumbscrew</b><span>knob down, 40 across</span></div>
+      <div><b>Three nuts</b><span>0.20, 0.30, 0.40</span></div>
+    </div>
+  </section>
+
+  <section class="checks" id="checks">
+    <h2 style="color:var(--ink)">Checks</h2>
+    <p><b>All pass</b>, each with a control that fails: the frame clears the floor, shim, desk, both front motors and their brackets (3.25 at the nearest) and slides on from the front; the shim's pegs land in the floor's front holes; the screw passes the jaw, meets the desk's underside and clears each nut by its clearance all round; the nut drops into its slot; every hole keeps its wall. The thread's own check caught a solid that had lost its core on the first build, with every fit check passing on it.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(async function () {
+  // the meshes ride inline in the local copy, and beside the page (desk_clamp_mesh.json) in the published one
+  if (!window.MESH) window.MESH = await fetch('desk_clamp_mesh.json').then(r => r.json());
+  const M = window.META;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.localClippingEnabled = true;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 4000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(-190, -230, 120);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.target.set(10, 0, -12);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.65); sun.position.set(-200, -300, 400); scene.add(sun);
+  const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+
+  function geo(name) {
+    const [p, i] = window.MESH[name];
+    const dec = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1));
+    g.computeVertexNormals();
+    return g;
+  }
+  const mats = [];
+  function part(name, color, opts) {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide, flatShading: false }, opts || {}));
+    mats.push(m);
+    const mesh = new THREE.Mesh(geo(name), m);
+    scene.add(mesh);
+    return mesh;
+  }
+  const P = {};
+  P.frame = part('frame', css('--clamp'));
+  P.shim = part('shim', css('--shim'));
+  P.nut = part('nut', css('--thread'));
+  P.screw = part('screw', css('--thread'));
+  P.floor = part('floor', 0x9aa3ad, { transparent: true, opacity: 0.92 });
+  P.desk = part('desk', 0x8a6a4c, { transparent: true, opacity: 0.55, depthWrite: false });
+  P.drawer = part('drawer', 0x5b4633, { transparent: true, opacity: 0.35, depthWrite: false });
+  const motors = Object.keys(window.MESH).filter(k => k.startsWith('motor')).map(k => part(k, 0xb8bec6, { metalness: 0.5, roughness: 0.35 }));
+
+  // where each moving part sits at each step, as an offset from where it ends (mm); the screw turns as it climbs
+  const STEPS = [
+    ['Parts', 'The clamp, its shim, nut and screw, apart. The floor sits on its nuts, about 2.4 off the desk.'],
+    ['Shim under', 'Lift the floor\'s front a few mm; the shim\'s two pegs click up into its front holes.'],
+    ['Nut in', 'The square nut slides into the frame\'s slot from the side. Its flats stop it turning.'],
+    ['Screw in', 'The screw runs up into the nut from below, its tip backed off under the jaw.'],
+    ['Slide on', 'The C slides on from the front: top jaw over the floor and under the motor, lower jaw under the desk.'],
+    ['Tighten', 'Turn the knob until the tip bites the desk\'s underside: floor, shim and desk squeezed together.'],
+  ];
+  function offsets(s) {
+    const f = s < 4 ? [-95, 0, 0] : [0, 0, 0];
+    const back = M.Z_JAW - 1 + M.A;                 // the tip backed off under the jaw
+    const sz = (s < 3 ? -48 : 0) + (s < 5 ? back : 0);
+    return {
+      frame: f, shim: s < 1 ? [-55, 0, 0] : [0, 0, 0],
+      nut: [f[0], s < 2 ? -70 : 0, 0],
+      screw: [f[0], 0, sz],
+    };
+  }
+  let cur = offsets(5), from = cur, to = cur, t0 = 0, step = 5;
+  const lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  P.screw.matrixAutoUpdate = false;
+  function place(o) {
+    for (const k of ['frame', 'shim', 'nut']) P[k].position.set(...o[k]);
+    // the screw turns about its own axis (x = X_S) as it climbs: a right-hand thread, one turn a pitch
+    const turn = 2 * Math.PI * o.screw[2] / M.P;
+    P.screw.matrix.copy(new THREE.Matrix4().makeTranslation(o.screw[0] + M.X_S, o.screw[1], o.screw[2])
+      .multiply(new THREE.Matrix4().makeRotationZ(turn)).multiply(new THREE.Matrix4().makeTranslation(-M.X_S, 0, 0)));
+  }
+  const stepsEl = document.getElementById('steps'), cap = document.getElementById('cap');
+  STEPS.forEach(([label], i) => {
+    const b = document.createElement('button');
+    b.textContent = (i ? i + '. ' : '') + label; b.id = 'step-' + i;
+    b.addEventListener('click', () => go(i));
+    stepsEl.appendChild(b);
+  });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i) {
+    step = i; from = cur; to = offsets(i); t0 = performance.now();
+    if (reduce) { cur = to; place(cur); }
+    stepsEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    cap.textContent = STEPS[i][1];
+  }
+  go(5); cur = to; place(cur);
+
+  function toggle(id, on) {
+    const b = document.getElementById(id);
+    b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); on(v); });
+  }
+  toggle('t-desk', v => { P.desk.visible = v; P.drawer.visible = v; });
+  toggle('t-mot', v => motors.forEach(m => m.visible = v));
+  toggle('t-cut', v => mats.forEach(m => { m.clippingPlanes = v ? [cut] : []; m.needsUpdate = true; }));
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(canvas); size();
+  function frame(now) {
+    if (from !== to) {
+      const k = Math.min(1, (now - t0) / 700), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      cur = { frame: lerp(from.frame, to.frame, e), shim: lerp(from.shim, to.shim, e), nut: lerp(from.nut, to.nut, e), screw: lerp(from.screw, to.screw, e) };
+      place(cur);
+      if (k >= 1) from = to;
+    }
+    scene.background = new THREE.Color(css('--scene'));
+    controls.update(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>

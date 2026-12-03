@@ -3,6 +3,31 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-01: A desk clamp for the bench, on a printed screw
+
+Zach: "design a nice clamp for me that fits the front part of the bench so i can clamp it to my desk". Offered an M3 x 20 and nut (tested
+parts) or a big printed screw (untested), he first picked the M3, then "big screw actually". His desk, from a lettered sheet
+(`process/measure-sheets/2026-12-01-desk-clamp-sheet.png`): "A is 15mm B is zero the space under it is about half a foot tall".
+
+The clamp (`builds/twin/desk_clamp.py`, K69): a C, 42 wide, printed on its side, whose top jaw lies on the floor's front strip between
+the front brackets and under the motors; the lower jaw sits under the top with a slot for a square nut; a printed thumbscrew (14 x 3,
+45 degree flanks, `builds/twin/print_thread.py`) comes up from below. The floor rests on the M3 nuts under it, so a loose 2.4 shim with two
+5.0 pegs goes under its front strip, or the clamp would bend it. The nut prints in 0.20, 0.30 and 0.40 a side, so the clamp is its own
+thread test; the separate thread test piece (screw and a bar of three nuts) is kept in `print_thread.py` but not printed. One plate,
+1 h 57 m, 60 g. Blocked at the gate on two asks: his caliper of the gap under the floor's front edge (the shim), and whether the space
+under the desk's front edge is open with no rail across it (my reading of his answer).
+
+The first thread build lost its core in an OCC fuse and passed every fit check (`process/lessons/2026-12-01-a-thread-lost-its-core.md`).
+
+Printed 2026-12-02. Zach, in another session, said to print it ("the beds clear measurement gates are auto approved and fine"); a relayed
+waiver wasn't accepted, so he answered in this session: "good enough im not reading all that thanks". Both blocked rows (shim 2.4, the desk
+open under its front edge) are waived on that; the filament wasn't named, so the job ran on what the sensor read in, PLA from the last job.
+Re-sliced with no brim (the new plate's rule). Predictions committed first (e3dd8c7).
+
+On the bench, 2026-12-02: "i used the 2 point it was very smooth and came out very nicely". The 0.30 a side nut is now the tested fit for a
+printed thread (`print-on-k2` section 5); the 0.20 and 0.40 nuts weren't reported. The design: "beautify simple i like this, the swappable
+sizes for screw as extras all and all a very good looking design".
+
 ## 2026-12-01: The floor and shelf on the bench
 
 The reprint came off clean. Zach: "no corners lifted everything bit in well feels very sturdy arms fit but are a pita to get on". His photos

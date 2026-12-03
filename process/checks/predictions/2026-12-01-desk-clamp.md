@@ -29,3 +29,15 @@ clamp at the front's middle holds the bench's yaw by friction only: a sideways s
 | 10 | The motor reversed hard for a minute, a tape mark across the knob | the knob doesn't turn; the floor doesn't move at the clamp | 75 % | the squeeze and the shim's pegs |
 | 11 | The stall pull at the torque arm's 75 hole (Wednesday's) | the floor doesn't shift at its front edge (a pencil line) | 85 % | 3-13 N against the pegs and the grip |
 | 12 | A sideways shove by hand at the bench's far end | it swings round the clamp: one clamp doesn't hold yaw | 60 % | friction round the clamp gives under 1 N m; a shove at 250 mm gives several |
+
+Note: sliced normal, not draft (four walls, 30 % infill, no brim), 1 h 57 m, 60 g; started 2026-12-02.
+
+## Scored (2026-12-02)
+
+Zach: "i used the 2 point it was very smooth and came out very nicely".
+
+| # | Result |
+|---|---|
+| 2 | **Pass.** The two-notch nut (0.30 a side) "very smooth"; it's the one he uses. Wobble not reported |
+| 1, 3 | Not reported: the 0.20 and 0.40 nuts weren't tried, or he didn't say |
+| 4-12 | Not reported yet |

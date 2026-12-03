@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:Segoe UI,Arial,sans-serif;color:#1d2330}
+.w{width:1400px;padding:28px 34px}
+h1{font-size:30px;margin:0 0 4px} .sub{font-size:17px;color:#5a6272;margin-bottom:14px}
+table{border-collapse:collapse;font-size:17px;width:100%;margin-top:10px}
+td,th{border-bottom:1px solid #dde1e8;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f4f7}
+.L{font-weight:700;color:#c2410c;font-size:20px}
+.have{color:#2563eb;font-weight:600}
+.q{font-size:17px;margin-top:12px;line-height:1.5}
+</style></head><body><div class="w">
+<h1>Desk clamp: the desk's front edge</h1>
+<div class="sub">Mule bench, 2026-12-01. Orange letters: measure these. Blue: already known. The dashed clamp is only the idea, not drawn yet.</div>
+<svg width="1330" height="560" viewBox="0 0 1330 560" font-family="Segoe UI,Arial" font-size="17">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c2410c"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2563eb"/></marker>
+<pattern id="wood" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="14" height="14" fill="#8a6a4c"/><line x1="0" y1="0" x2="0" y2="14" stroke="#6f5339" stroke-width="3"/></pattern>
+</defs>
+<!-- LEFT: side section -->
+<text x="20" y="26" font-weight="700" font-size="20">Side view, cut through the middle of the bench's front</text>
+<text x="20" y="48" fill="#5a6272">you, sitting here &#8594;  the desk's front is on the right</text>
+<!-- desk top -->
+<rect x="40" y="200" width="460" height="60" fill="url(#wood)"/>
+<!-- rail / drawer under -->
+<rect x="40" y="290" width="420" height="200" fill="#5b4633"/>
+<text x="150" y="400" fill="#fff" font-size="18">drawer / rail under the top</text>
+<!-- gap under lip -->
+<rect x="40" y="260" width="420" height="30" fill="#f6efe6"/>
+<!-- floor plate -->
+<rect x="120" y="186" width="380" height="14" fill="#8b93a3"/>
+<text x="120" y="160" fill="#333">mule floor, front end</text>
+<!-- motor can sketch -->
+<circle cx="360" cy="120" r="48" fill="#c7ccd4" stroke="#8b93a3"/>
+<text x="318" y="125" fill="#333" font-size="15">motor</text>
+<!-- clamp idea -->
+<path d="M200,170 L540,170 L540,330 L466,330 L466,304 L520,304 L520,186 L200,186 Z" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="9 6"/>
+<line x1="490" y1="352" x2="490" y2="266" stroke="#16a34a" stroke-width="5"/>
+<rect x="476" y="260" width="28" height="6" fill="#16a34a"/>
+<rect x="472" y="346" width="36" height="16" fill="#16a34a"/>
+<text x="40" y="524" fill="#16a34a">clamp idea: hooks over the floor and the desk's edge;</text>
+<text x="40" y="546" fill="#16a34a">a knob screws up under the top's lip</text>
+<!-- A thickness -->
+<line x1="590" y1="200" x2="590" y2="260" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="500" y1="200" x2="600" y2="200" stroke="#c2410c" stroke-dasharray="3 3"/>
+<line x1="500" y1="260" x2="600" y2="260" stroke="#c2410c" stroke-dasharray="3 3"/>
+<text x="600" y="236" class="L" fill="#c2410c" font-weight="700" font-size="22">A</text>
+<!-- B lip depth -->
+<line x1="460" y1="520" x2="500" y2="520" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="460" y1="490" x2="460" y2="528" stroke="#c2410c" stroke-dasharray="3 3"/>
+<line x1="500" y1="260" x2="500" y2="528" stroke="#c2410c" stroke-dasharray="3 3"/>
+<text x="472" y="550" fill="#c2410c" font-weight="700" font-size="22">B</text>
+<!-- C gap height -->
+<line x1="70" y1="262" x2="70" y2="288" stroke="#c2410c" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="80" y="282" fill="#c2410c" font-weight="700" font-size="22">C</text>
+<!-- D floor edge to desk edge -->
+<line x1="500" y1="150" x2="500" y2="186" stroke="#c2410c" stroke-dasharray="3 3"/>
+<text x="508" y="160" fill="#c2410c" font-weight="700" font-size="22">D</text>
+<!-- 2.6 -->
+<text x="40" y="196" fill="#2563eb" font-size="15">2.6 floor</text>
+
+<!-- RIGHT: top view of the front strip -->
+<g transform="translate(720,0)">
+<text x="0" y="26" font-weight="700" font-size="20">From above: where the clamp can sit</text>
+<text x="0" y="48" fill="#5a6272">the front 50 mm of the floor, front edge at the bottom</text>
+<!-- scale 3.2 px/mm; floor y -69.75..69.75 => x 30..476; front edge at y=480, x mm up -->
+<rect x="30" y="320" width="446" height="160" fill="#c9ced8" stroke="#8b93a3"/>
+<!-- bracket bases -->
+<rect x="30" y="352" width="128" height="128" fill="#3b3f47"/>
+<rect x="348" y="352" width="128" height="128" fill="#3b3f47"/>
+<text x="50" y="420" fill="#fff" font-size="15">bracket</text>
+<text x="368" y="420" fill="#fff" font-size="15">bracket</text>
+<!-- motor fitted on the right in your photo (robot right) -->
+<rect x="35" y="357" width="181" height="118" fill="#aab1bc" fill-opacity="0.55" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="0" y="312" fill="#4b5563" font-size="14">motor overhead, 10.5 up (the other side gets one Saturday)</text>
+<!-- holes -->
+<g fill="#fff" stroke="#6b7280">
+<circle cx="181" cy="456" r="8"/><circle cx="229" cy="456" r="8"/><circle cx="277" cy="456" r="8"/><circle cx="325" cy="456" r="8"/>
+<circle cx="181" cy="408" r="8"/><circle cx="229" cy="408" r="8"/><circle cx="277" cy="408" r="8"/><circle cx="325" cy="408" r="8"/>
+<circle cx="181" cy="360" r="8"/><circle cx="229" cy="360" r="8"/><circle cx="277" cy="360" r="8"/><circle cx="325" cy="360" r="8"/>
+</g>
+<!-- clamp foot idea -->
+<rect x="168" y="400" width="170" height="80" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="3" stroke-dasharray="9 6"/>
+<!-- dims -->
+<line x1="158" y1="505" x2="348" y2="505" stroke="#2563eb" stroke-width="2" marker-start="url(#b)" marker-end="url(#b)"/>
+<text x="196" y="530" fill="#2563eb">59.5 clear between brackets</text>
+<text x="0" y="575" fill="#2563eb" font-size="15">holes 5.1, 15 apart, first row 7.5 from the front edge</text>
+</g>
+</svg>
+<table>
+<tr><th style="width:50px"></th><th style="width:380px">Measure</th><th style="width:250px">From the photo</th><th>Why it matters</th></tr>
+<tr><td class="L">A</td><td>Desk top's thickness at the front edge, top face to underside</td><td>about 20, can't tell</td><td>Sets the clamp's opening</td></tr>
+<tr><td class="L">B</td><td>How far the top sticks out past the drawer front or rail below it</td><td>can't tell</td><td>The lower jaw has to hook under this lip. If it's 0, the front can't take a C-clamp</td></tr>
+<tr><td class="L">C</td><td>Clear height under that lip, before the drawer or rail starts</td><td>can't tell</td><td>The lower jaw and its knob have to fit in here</td></tr>
+<tr><td class="L">D</td><td>The floor's front edge to the desk's front edge (0 if flush)</td><td>looks flush</td><td>Where the clamp's hook sits</td></tr>
+<tr><td class="have">have</td><td>Floor 2.6 thick; 59.5 clear between the front brackets; front holes 5.1 at 7.5 and 22.5 in; the motor's can sits 10.5 above the floor</td><td></td><td>The top jaw stays under the motor and pegs into two front holes so the floor can't slide out</td></tr>
+</table>
+<div class="q"><b>Not numbers:</b> Is the top's front edge square or rounded? Would a clamp that stops the drawer opening be OK? &nbsp; <b>Photo, please:</b> the desk's front edge from the side, low, drawer shut.</div>
+</div></body></html>
