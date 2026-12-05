@@ -1,0 +1,273 @@
+<title>Running It Backwards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the "Already Built" explainer's tour, one reading column of stops: a question, an everyday comparison, one picture, what it means. */
+:root {
+  --bg: #eef2f4;
+  --card: #ffffff;
+  --ink: #17232e;
+  --soft: #55636f;
+  --line: #d3dbe1;
+  --warm: #c8532a;        /* nudge, and the one idea in each stop */
+  --cool: #2b7a8c;        /* breed, and reality / measured */
+  --tag: #e3eaee;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f171e; --card: #17222c; --ink: #e6edf2; --soft: #9fb0bd; --line: #2a3945;
+  --warm: #f08a5d; --cool: #5fc0d3; --tag: #22313c; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+.lede { font-size: 1.12rem; color: var(--soft); }
+.big { font-size: 1.2rem; border-left: 3px solid var(--warm); padding-left: 14px; }
+.stop { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kicker { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--tag); color: var(--ink); border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.pill.nudge { color: var(--warm); font-weight: 600; }
+.pill.breed { color: var(--cool); font-weight: 600; }
+.pill.draw { font-weight: 600; }
+.like { font-style: italic; }
+.like b { font-style: normal; color: var(--warm); }
+figure { margin: 0; min-width: 0; }
+figure svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.scroll { overflow-x: auto; max-width: 100%; }
+.scroll svg { min-width: 540px; }
+figcaption { font-size: 0.85rem; color: var(--soft); margin-top: 6px; }
+.fine { font-size: 0.85rem; color: var(--soft); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.ways div { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ways .like { font-size: 0.92rem; }
+
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.case { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 0.95rem; }
+.case .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.case .yr { font-family: var(--mono); font-size: 0.8rem; color: var(--soft); }
+.case .lesson { border-top: 1px solid var(--line); padding-top: 8px; font-size: 0.9rem; }
+.case .lesson b { font-family: var(--display); }
+
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.trust div { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; min-width: 0; border-right: 1px solid var(--line); }
+.trust div:last-child { border-right: 0; background: var(--tag); }
+.trust b { font-family: var(--display); font-size: 0.98rem; }
+.trust .ex { font-family: var(--mono); font-size: 0.74rem; color: var(--soft); }
+.trust .here { color: var(--warm); font-weight: 600; font-family: var(--display); }
+.ends { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.74rem; color: var(--soft); letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 560px) {
+  .trust { grid-template-columns: 1fr 1fr; }
+  .trust div:nth-child(2) { border-right: 0; }
+  .trust div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+.ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ladder li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.97rem; }
+.ladder li:first-child { border-top: 0; }
+.ladder .when { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); padding-top: 3px; }
+.ladder li.done .when { color: var(--cool); font-weight: 600; }
+.ladder li.next .when { color: var(--warm); font-weight: 600; }
+.ladder b { font-family: var(--display); }
+@media (max-width: 480px) { .ladder li { grid-template-columns: 1fr; gap: 2px; } }
+
+svg .ink { stroke: currentColor; fill: none; }
+svg .box { fill: var(--tag); stroke: currentColor; stroke-width: 1; }
+svg .boxW { fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-dasharray: 5 4; }
+svg .t { fill: currentColor; font-family: var(--display); font-weight: 700; font-size: 14px; }
+svg .ts { fill: currentColor; font-family: var(--mono); font-size: 11.5px; opacity: .8; }
+svg .lab { fill: currentColor; font-family: var(--mono); font-size: 12px; }
+svg .labW { fill: var(--warm); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+svg .labC { fill: var(--cool); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+svg .warm { fill: var(--warm); } svg .warmS { stroke: var(--warm); fill: none; }
+svg .cool { fill: var(--cool); } svg .coolS { stroke: var(--cool); fill: var(--card); }
+svg .head { fill: currentColor; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <div class="kicker">Scorpion · inverse design · 2026-12-02</div>
+    <h1>Running it backwards</h1>
+    <p class="lede">You asked what inverse design is and where it has been used. This page covers the idea, the three ways people do it, seven real examples, and where Scorpion stands.</p>
+    <p class="big">The surprise: you have already done it. The shape searches and the unibody generator both ran the simulator backwards.</p>
+  </header>
+
+  <article class="stop">
+    <div class="kicker"><span>The idea</span></div>
+    <h2>What is inverse design?</h2>
+    <p class="like">Forward is <b>baking from a recipe and tasting the cake</b>. Inverse is tasting the cake you want and working out the recipe.</p>
+    <figure>
+      <svg viewBox="0 0 480 220" role="img" aria-label="Forward: a design goes into the simulator and a score comes out. Inverse: a target goes in, a search asks the simulator many times, and designs come out, many or none.">
+        <text class="lab" x="10" y="20">FORWARD: one run, one answer</text>
+        <rect class="box" x="10" y="32" width="130" height="54" rx="6"/>
+        <text class="t" x="75" y="55" text-anchor="middle">Design</text><text class="ts" x="75" y="73" text-anchor="middle">4 shape knobs</text>
+        <rect class="box" x="175" y="32" width="130" height="54" rx="6"/>
+        <text class="t" x="240" y="55" text-anchor="middle">Simulator</text><text class="ts" x="240" y="73" text-anchor="middle">1,000 drops</text>
+        <rect class="box" x="340" y="32" width="130" height="54" rx="6"/>
+        <text class="t" x="405" y="55" text-anchor="middle">Score</text><text class="ts" x="405" y="73" text-anchor="middle">75% upright</text>
+        <line class="ink" x1="142" y1="59" x2="166" y2="59" stroke-width="1.6"/><polygon class="head" points="166,54 174,59 166,64"/>
+        <line class="ink" x1="307" y1="59" x2="331" y2="59" stroke-width="1.6"/><polygon class="head" points="331,54 339,59 331,64"/>
+
+        <text class="lab" x="10" y="134">INVERSE: a target in, designs out</text>
+        <rect class="boxW" x="10" y="146" width="130" height="54" rx="6"/>
+        <text class="t" x="75" y="169" text-anchor="middle">Designs?</text><text class="ts" x="75" y="187" text-anchor="middle">many, or none</text>
+        <rect class="box" x="175" y="146" width="130" height="54" rx="6"/>
+        <text class="t" x="240" y="169" text-anchor="middle">Search</text><text class="ts" x="240" y="187" text-anchor="middle">asks the sim a lot</text>
+        <rect class="box" x="340" y="146" width="130" height="54" rx="6"/>
+        <text class="t" x="405" y="169" text-anchor="middle">Target</text><text class="ts" x="405" y="187" text-anchor="middle">≥ 70% upright</text>
+        <line class="ink" x1="338" y1="173" x2="314" y2="173" stroke-width="1.6"/><polygon class="head" points="314,168 306,173 314,178"/>
+        <line class="ink" x1="173" y1="173" x2="149" y2="173" stroke-width="1.6"/><polygon class="head" points="149,168 141,173 149,178"/>
+      </svg>
+      <figcaption>The top row is one real design from the tumble sweep: top 211, round 0.13, half-width 169, dz −6, upright 75% of 1,000 drops.</figcaption>
+    </figure>
+    <p>Forward is one question with one answer. Inverse can have many answers or none, so it is always a search, and the search asks the simulator thousands of times. That is why surrogates matter: they make each question cost microseconds instead of a simulation.</p>
+    <p class="fine">In software terms, forward is running a program. Inverse is writing a program that passes the tests.</p>
+  </article>
+
+  <article class="stop">
+    <div class="kicker"><span>The methods</span></div>
+    <h2>How do you run it backwards?</h2>
+    <p>Every method is one of three moves, or a mix of them.</p>
+    <div class="ways">
+      <div><span class="pill nudge">Nudge</span><span class="like">Like tuning a guitar string: pluck, hear it's flat, turn a little, repeat.</span><span>Asks which way is uphill for every part of the design, and steps that way. Fast, but needs the slope.</span></div>
+      <div><span class="pill breed">Breed</span><span class="like">Like breeding dogs: keep the best, mix them, add a little chance.</span><span>Needs only a score, never a slope. Explores widely, but costs many runs.</span></div>
+      <div><span class="pill draw">Draw</span><span class="like">Like a sketch artist who has drawn 10,000 faces and can draw one from a description.</span><span>A model learns the inverse directly from a big library of forward runs.</span></div>
+    </div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 640 262" role="img" aria-label="A score landscape with a low hill and a high hill. Nudging from the left climbs the low hill and stops. Breeding spreads guesses everywhere, then gathers on the high hill. Drawing goes straight to the designs above the target line.">
+        <line class="ink" x1="50" y1="210" x2="612" y2="210" stroke-width="1.2"/>
+        <line class="ink" x1="50" y1="210" x2="50" y2="26" stroke-width="1.2"/>
+        <text class="lab" x="40" y="34" text-anchor="end">1</text><text class="lab" x="40" y="214" text-anchor="end">0</text>
+        <text class="lab" x="58" y="24">score</text>
+        <line x1="50" y1="84" x2="612" y2="84" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5" opacity=".7"/>
+        <text class="lab" x="58" y="78">target</text>
+        <polyline class="ink" stroke-width="2" points="50.0,192.0 54.7,192.0 59.4,191.9 64.1,191.9 68.8,191.8 73.5,191.7 78.2,191.5 82.9,191.2 87.6,190.8 92.4,190.2 97.1,189.4 101.8,188.3 106.5,186.8 111.2,184.9 115.9,182.5 120.6,179.5 125.3,175.8 130.0,171.5 134.7,166.6 139.4,161.1 144.1,155.1 148.8,148.8 153.5,142.4 158.2,136.1 162.9,130.3 167.6,125.2 172.4,121.1 177.1,118.2 181.8,116.6 186.5,116.5 191.2,117.9 195.9,120.7 200.6,124.7 205.3,129.6 210.0,135.4 214.7,141.6 219.4,148.0 224.1,154.3 228.8,160.4 233.5,165.9 238.2,171.0 242.9,175.3 247.6,179.1 252.4,182.1 257.1,184.6 261.8,186.6 266.5,188.1 271.2,189.3 275.9,190.1 280.6,190.7 285.3,191.1 290.0,191.4 294.7,191.5 299.4,191.6 304.1,191.5 308.8,191.4 313.5,191.2 318.2,190.9 322.9,190.4 327.6,189.8 332.4,188.9 337.1,187.7 341.8,186.2 346.5,184.2 351.2,181.6 355.9,178.5 360.6,174.6 365.3,169.9 370.0,164.4 374.7,158.0 379.4,150.7 384.1,142.5 388.8,133.6 393.5,123.9 398.2,113.8 402.9,103.5 407.6,93.2 412.4,83.2 417.1,73.9 421.8,65.6 426.5,58.7 431.2,53.3 435.9,49.7 440.6,48.1 445.3,48.5 450.0,50.9 454.7,55.2 459.4,61.3 464.1,68.8 468.8,77.5 473.5,87.1 478.2,97.3 482.9,107.6 487.6,117.9 492.4,127.8 497.1,137.2 501.8,145.9 506.5,153.7 511.2,160.7 515.9,166.7 520.6,171.9 525.3,176.2 530.0,179.8 534.7,182.7 539.4,185.0 544.1,186.8 548.8,188.2 553.5,189.3 558.2,190.1 562.9,190.6 567.6,191.1 572.4,191.4 577.1,191.6 581.8,191.7 586.5,191.8 591.2,191.9 595.9,191.9 600.6,192.0 605.3,192.0 610.0,192.0"/>
+
+        <circle class="warm" cx="106.0" cy="187.0" r="4"/><circle class="warm" cx="128.4" cy="173.1" r="4"/>
+        <circle class="warm" cx="150.8" cy="146.1" r="4"/><circle class="warm" cx="173.2" cy="120.5" r="4"/>
+        <circle class="warm" cx="184.4" cy="116.4" r="6"/>
+        <text class="labW" x="184" y="98" text-anchor="middle">nudge: stops on</text>
+        <text class="labW" x="184" y="112" text-anchor="middle" dy="-0">the nearest hill</text>
+
+        <circle class="coolS" cx="78.0" cy="191.5" r="4.5" stroke-width="1.6"/><circle class="coolS" cx="145.2" cy="153.6" r="4.5" stroke-width="1.6"/>
+        <circle class="coolS" cx="223.6" cy="153.6" r="4.5" stroke-width="1.6"/><circle class="coolS" cx="290.8" cy="191.4" r="4.5" stroke-width="1.6"/>
+        <circle class="coolS" cx="358.0" cy="176.8" r="4.5" stroke-width="1.6"/><circle class="coolS" cx="402.8" cy="103.8" r="4.5" stroke-width="1.6"/>
+        <circle class="coolS" cx="514.8" cy="165.4" r="4.5" stroke-width="1.6"/><circle class="coolS" cx="582.0" cy="191.7" r="4.5" stroke-width="1.6"/>
+        <circle class="cool" cx="408.4" cy="91.5" r="4.5"/><circle class="cool" cx="430.8" cy="53.6" r="4.5"/>
+        <circle class="cool" cx="447.6" cy="49.4" r="4.5"/><circle class="cool" cx="470.0" cy="79.9" r="4.5"/>
+        <text class="labC" x="500" y="58">breed: guess everywhere,</text>
+        <text class="labC" x="500" y="72">then breed near the best</text>
+
+        <line x1="412" y1="84" x2="412" y2="210" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+        <line x1="472" y1="84" x2="472" y2="210" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+        <line x1="412" y1="210" x2="472" y2="210" stroke="currentColor" stroke-width="5"/>
+        <text class="lab" x="442" y="232" text-anchor="middle">draw: straight to every design over the target</text>
+        <text class="lab" x="50" y="254">design (one knob, to keep the picture flat) →</text>
+      </svg>
+      </div>
+      <figcaption>A made-up landscape with one knob. Real ones have four knobs, or thousands. Hollow dots are breeding's first guesses; filled dots are the next generation.</figcaption>
+    </figure>
+    <p>Nudging is fast but finds the nearest hill, not the highest. Breeding finds the high hill but spends thousands of runs. Drawing jumps straight there, but only to places like the examples it learned from.</p>
+  </article>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div class="kicker"><span>Seven real cases</span></div>
+    <h2>Where has it worked?</h2>
+    <div class="cases">
+      <div class="case">
+        <div class="top"><h3>Aircraft wings</h3><span class="pill nudge">Nudge</span></div>
+        <span class="yr">Antony Jameson, late 1980s</span>
+        <p>The adjoint method gives the slope of drag for every point on a wing's surface at the cost of about one extra flow simulation. Wing shapes are now refined this way as a matter of course.</p>
+        <p class="lesson"><b>Lesson:</b> getting the slope cheaply is what makes nudging practical with thousands of knobs.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>Brackets that look like bone</h3><span class="pill nudge">Nudge</span></div>
+        <span class="yr">Topology optimization; GE bracket challenge, 2013</span>
+        <p>Start with a solid block, the loads and the bolt holes; the computer removes material that carries no load. In GE's open challenge to redesign a jet-engine bracket for metal printing, the winner cut its weight by about 84%. Fusion's generative design is this idea.</p>
+        <p class="lesson"><b>Lesson:</b> it knows only the loads you give it. A load you forget is a place it will make thin.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>NASA's bent-wire antenna</h3><span class="pill breed">Breed</span></div>
+        <span class="yr">Space Technology 5, launched 2006</span>
+        <p>An evolutionary algorithm bent a wire inside an antenna simulator until it met the mission's radio needs. The odd, paperclip-like result flew in space, the first computer-evolved hardware to do so.</p>
+        <p class="lesson"><b>Lesson:</b> it worked first time because radio simulators are close to exact.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>Chips that sort light</h3><span class="pill nudge">Nudge</span></div>
+        <span class="yr">Stanford, 2015</span>
+        <p>A pattern etched in silicon, about 3 microns across, that sends two colors of light down different paths. It looks like static, and it is far smaller than hand-drawn designs that do the same job.</p>
+        <p class="lesson"><b>Lesson:</b> with an exact simulator, the computer's design can look like nothing a person would draw, and still work.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>Karl Sims' creatures</h3><span class="pill breed">Breed</span></div>
+        <span class="yr">SIGGRAPH, 1994</span>
+        <p>Bodies and brains were evolved together in a physics simulator to swim, walk and jump. Some early winners cheated: they found errors in the physics engine and used them to gain free energy.</p>
+        <p class="lesson"><b>Lesson:</b> the search finds the simulator's bugs before it finds good designs. This is the first of the three walls we talked about.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>Xenobots</h3><span class="pill breed">Breed</span></div>
+        <span class="yr">Vermont and Tufts, 2020</span>
+        <p>An evolutionary algorithm designed tiny bodies in a simulator; biologists then built them from frog cells. Designs were kept only if they still worked with noise added, and some built ones moved as predicted.</p>
+        <p class="lesson"><b>Lesson:</b> design for noisy copies, then build. This is the same idea as Scorpion's noisy-copies check.</p>
+      </div>
+      <div class="case">
+        <div class="top"><h3>New proteins</h3><span class="pill draw">Draw</span></div>
+        <span class="yr">Baker lab; RFdiffusion 2023; Nobel Prize 2024</span>
+        <p>Describe the shape or the target a protein should grip. A generative model draws a backbone, a second model picks the sequence, and only the best designs go to the lab for testing.</p>
+        <p class="lesson"><b>Lesson:</b> drawing needs a huge library of examples, and the lab still judges every design.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="stop">
+    <div class="kicker"><span>The catch</span></div>
+    <h2>Why is robotics behind the antenna and the chip?</h2>
+    <p class="like">A route planner is only as good as <b>its map</b>. Inverse design follows the simulator's map wherever it leads.</p>
+    <figure>
+      <div class="ends"><span>← trust the simulator</span><span>test it for real →</span></div>
+      <div class="trust" role="img" aria-label="How far simulators can be trusted, from light and radio, through stress in a part and airflow, to contact and impact, where Scorpion lives.">
+        <div><b>Light and radio</b><span class="ex">antennas, chips</span><span>Maxwell's equations: close to exact.</span></div>
+        <div><b>Stress in a part</b><span class="ex">brackets, ribs</span><span>Good for metal; rougher for prints, because of layers.</span></div>
+        <div><b>Airflow</b><span class="ex">wings, cars</span><span>Good, with turbulence modelled.</span></div>
+        <div><b>Contact and impact</b><span class="ex">walking, tumbling</span><span>Friction and bounce are fitted guesses.</span><span class="here">Scorpion lives here</span></div>
+      </div>
+      <figcaption>The order is a rule of thumb. Inverse design works best at the left end, where the physics is close to exact.</figcaption>
+    </figure>
+    <p>Scorpion's world is the hardest column. The tumble sim's floor bounce had to be fitted to your hand drops. Friction the surrogate never sees moved its answers by up to <span class="num">4</span> points. By 11-08 the searches had screened about <span class="num">23,000</span> designs, with no gauge yet read on a real robot. That is why they were paused, and why next week's work comes first.</p>
+  </article>
+
+  <article class="stop">
+    <div class="kicker"><span>Scorpion</span></div>
+    <h2>Where do we stand?</h2>
+    <ol class="ladder">
+      <li class="done"><span class="when">Done</span><span><b>Forward.</b> Simulator gauges for tumbling, steps, hills, towing and rough ground.</span></li>
+      <li class="done"><span class="when">Done</span><span><b>Breed.</b> Sobol screens and cross-entropy searches through the shape study and the capability search; the T3 came out of them.</span></li>
+      <li class="done"><span class="when">Done</span><span><b>Grow and trim.</b> The unibody generator grew material where the stress sim read high and trimmed where it read idle: Mattheck's tree rules, a cousin of the bone-like brackets.</span></li>
+      <li class="done"><span class="when">Done</span><span><b>A fast forward model.</b> The paper's surrogate answers in microseconds. Its best guess sat in the corner of the range, and the simulator was then run past that corner.</span></li>
+      <li class="next"><span class="when">Next week</span><span><b>Fix the map.</b> Calibrate the sim against the mule: sky cam, drops, encoder logs.</span></li>
+      <li><span class="when">Later</span><span><b>Search with a referee.</b> Real bench tests judge each search's winners, and every miss retrains the sim.</span></li>
+      <li><span class="when">Far</span><span><b>Shape in, robot out.</b> A surrogate or a drawing model that takes the whole geometry, run backwards. This is the "perfect robot" question.</span></li>
+    </ol>
+  </article>
+
+  <article class="stop">
+    <div class="kicker"><span>The test</span></div>
+    <h2>How would we know it worked?</h2>
+    <p>A part it designed beats the one you drew, on a bench test it never saw. A small first try: a torque arm from Fusion's generative design, given the stall load, against the one on the mule now, both pulled to failure with the new scale. Generative design may need a paid add-on in Fusion; check your plan before planning on it.</p>
+    <p class="fine">Nothing to decide now; this is parked until the mule drives. Ask anything in the comments.</p>
+  </article>
+</div>

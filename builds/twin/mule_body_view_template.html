@@ -1,0 +1,256 @@
+<title>Mule Body</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the shop sheet his other pages use. The model fills the top; what it adds and what to OK sit under it. */
+:root {
+  --bg: #f0f2ef; --panel: #ffffff; --ink: #1d2622; --muted: #5a6761; --line: #d4dbd6;
+  --shell: #6fc2ad; --accent: #23806c; --ask: #b4471b; --test: #7a55b8; --ok: #2f7d4f;
+  --scene: #e4ebe7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632;
+  --shell: #6fc2ad; --accent: #5cc4aa; --ask: #ec8a5e; --test: #a688db; --ok: #6cc28f; --scene: #18201d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632;
+  --shell: #6fc2ad; --accent: #5cc4aa; --ask: #ec8a5e; --test: #a688db; --ok: #6cc28f; --scene: #18201d; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+header h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  height: clamp(360px, 64vh, 640px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.views, .tog { position: absolute; display: flex; flex-wrap: wrap; gap: 6px; }
+.views { left: 10px; right: 10px; bottom: 10px; }
+.tog { top: 10px; right: 10px; justify-content: flex-end; max-width: 60%; }
+.views button, .tog button { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tog button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(40%, 360px); font-size: 13px;
+  background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 6px 9px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.figs div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+.figs b { display: block; font: 600 1.25rem var(--mono); font-variant-numeric: tabular-nums; }
+.figs span { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+.grid > * { min-width: 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .caption { max-width: 70%; } .tog { max-width: 100%; top: auto; bottom: 52px; } }
+section h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+section p { margin: 0 0 8px; max-width: 72ch; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+td.n { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag { font: 500 11px var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tag.ask { color: var(--ask); border: 1px solid var(--ask); }
+.tag.test { color: var(--test); border: 1px solid var(--test); }
+.tag.free { color: var(--muted); border: 1px solid var(--line); }
+dl { margin: 0; display: grid; gap: 10px; }
+dt { font-weight: 600; }
+dd { margin: 2px 0 0; }
+ul.asks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.checks { font-size: 14px; color: var(--muted); max-width: 75ch; }
+.checks b { color: var(--ok); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Mule Body</h1>
+    <p>One printed shell over the whole mule: two big eyes, the right one holding the camera, little ears, a smile, and vents where the Pi's heat leaves. It drops straight down over everything and clicks onto the floor's edge. Drag to turn, pinch or scroll to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the body on the mule"></canvas>
+    <div class="caption" id="cap"></div>
+    <div class="tog">
+      <button id="t-see" aria-pressed="false">See inside</button>
+      <button id="t-cut" aria-pressed="false">Cut through the camera's eye</button>
+      <button id="t-lift" aria-pressed="false">Lift it off</button>
+    </div>
+    <div class="views" id="views"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--shell)"></i>the body (to print)</span>
+    <span><i style="background:#2b2f33"></i>camera (IMX219, from its listing)</span>
+    <span><i style="background:#e08a3c"></i>its cable, as it would run</span>
+    <span><i style="background:#9aa3ad"></i>floor and Pi shelf (printed)</span>
+    <span><i style="background:#b8bec6"></i>motors and brackets</span>
+    <span><i style="background:#e0b35c"></i>boxes as laid out</span>
+  </div>
+
+  <section>
+    <h2>What it adds to the mule</h2>
+    <div class="figs" id="figs"></div>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Numbers to OK or measure</h2>
+      <div class="tbl"><table>
+        <tr><th>What</th><th>Drawn</th><th>From</th><th></th></tr>
+        <tr><td>The camera board, its four holes, the lens's height over the board</td><td class="n">25 x 24, 21 x 12.5, 4.0</td><td>the listing and the Pi camera v2's pattern: none calipered. The posts and the lens's place in the eye hang on these</td><td><span class="tag ask">measure</span></td></tr>
+        <tr><td>The camera's cable</td><td class="n">200</td><td>the listing. The run from the eye to the Pi is about 230 seated, and the body has to lift off and sit beside the mule: a 500 Pi 5 camera cable</td><td><span class="tag ask">buy</span></td></tr>
+        <tr><td>M2 screws for the camera</td><td class="n">M2 x 5</td><td>through the 1.0 board, 4 into a 2.1 tap (tested 5 deep)</td><td><span class="tag ask">on hand?</span></td></tr>
+        <tr><td>The wheel's coupling, between bracket and wheel</td><td class="n">16 across</td><td>a guess; the notch over it has 2 to spare</td><td><span class="tag ask">measure</span></td></tr>
+        <tr><td>The M3 heads on the brackets' faces</td><td class="n">1.65 proud</td><td>an ISO button head; the skirt clears them by 0.6</td><td><span class="tag ask">measure</span></td></tr>
+        <tr><td>The clips: hook under the floor's edge, its catch, play</td><td class="n">1.0, 60&deg;, 0.15</td><td>new to the robot. The angled catch prints without support and lets go with a firm pull; print the rim test first</td><td><span class="tag test">under test</span></td></tr>
+        <tr><td>Wall, room over the boxes, over the Pi</td><td class="n">2.0, &ge; 5, 10</td><td>the boxes' 2.0 walls; room for leads and the camera cable's bend</td><td><span class="tag free">picked</span></td></tr>
+        <tr><td>The mule under it</td><td class="n">&ndash;</td><td>your floor, shelf, brackets and motor calipers, and the boxes where the fit laid them (your photos agree)</td><td><span class="tag free">yours</span></td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Your four questions</h2>
+      <dl>
+        <dt>How does it get in?</dt>
+        <dd>Camera first: its lens into the right eye from inside, four M2 screws into the posts, its cable along the middle to the Pi box's top slot. Glue the ears into their pockets. Then lower the body straight down over everything; the skirt springs out past the floor's edge and eight hooks click under it. A firm pull up takes it off.</dd>
+        <dt>What holds it?</dt>
+        <dd>Up: eight hooks under the floor's edge, angled so a firm pull frees them and a bump doesn't. Sideways and along: the skirt round the floor and the bracket faces. Down: the ledges on the floor's top.</dd>
+        <dt>Why does it go this way?</dt>
+        <dd>The steel brackets fill the floor's corners and the Pi box hangs past its back, so the body has to wrap the whole floor: 269 long, past the 250 you set for the Scorpion's body, inside the K2's 300. Square corners low down, round ones above. The top's shoulders start at 45&deg; so it prints top down with nothing under it. The camera is an eye because the face needs eyes anyway and a 120&deg; lens needs a funnel, not a pinhole.</dd>
+        <dt>Upside down?</dt>
+        <dd>The mule rests on the body's top and ears, and the ledges carry it to the floor. The ears take a landing first: 9 thick and rounded at the base, but a 30 cm drop onto one may crack it (a prediction).</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>Before it prints</h2>
+    <ul class="asks">
+      <li>Caliper the camera, from a sheet I'll send: board, holes, lens.</li>
+      <li>A 500 mm Pi 5 camera cable, so the body lifts off with the camera plugged in.</li>
+      <li>Print the rim test first (26 min, 15 g): the bottom 12 mm of the front, with two clips, and of one side, with three. It tests the fit round the floor, the brackets' heads and the shafts, and that the hooks catch. A strip snaps on easier than the body will.</li>
+    </ul>
+  </section>
+
+  <section class="checks" id="checks">
+    <h2 style="color:var(--ink)">Checks</h2>
+    <p id="checks-p"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(async function () {
+  // the meshes ride inline in the local copy, and beside the page (mule_body_mesh.json) in the published one
+  if (!window.DATA) window.DATA = await fetch('mule_body_mesh.json').then(r => r.json());
+  const D = window.DATA, M = window.META;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const W = M.weight;
+  const f1 = v => v.toFixed(0);
+  document.getElementById('figs').innerHTML = [
+    [f1(W.shell_g) + ' g', 'body and ears as sliced (the mule is ' + f1(W.mule_g) + ' g)'],
+    ['+' + (W.with_com[2] - W.mule_com[2]).toFixed(1) + ' mm', 'balance point, ' + W.mule_com[2].toFixed(0) + ' to ' + W.with_com[2].toFixed(0) + ' over the ground'],
+    [W.tip_after.side.toFixed(0) + '°', 'tilt before it tips sideways (' + W.tip_before.side.toFixed(0) + '° without it)'],
+    [f1(W.top) + ' mm', 'tall (' + f1(W.ears) + ' to the ears); the skirt ' + W.rim.toFixed(0) + ' off the ground'],
+    ['7 h 15 m', 'top down on the bed, no supports; ' + M.size.map(v => v.toFixed(0)).join(' x ')],
+  ].map(([b, s]) => '<div><b>' + b + '</b><span>' + s + '</span></div>').join('');
+  document.getElementById('checks-p').innerHTML = M.checks || '';
+
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.localClippingEnabled = true;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 6000);
+  camera.up.set(0, 0, 1);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5550, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-300, -350, 500); scene.add(sun);
+  const back = new THREE.DirectionalLight(0xffffff, 0.25); back.position.set(400, 300, 200); scene.add(back);
+  const cut = new THREE.Plane(new THREE.Vector3(0, 1, 0), -M.eye[1]);
+  const dec = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  function geo(p, i) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1));
+    g.computeVertexNormals();
+    return g;
+  }
+  const mats = [];
+  function mesh(g, color, opts, parent) {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }, opts || {}));
+    mats.push(m);
+    const x = new THREE.Mesh(g, m);
+    (parent || scene).add(x);
+    return x;
+  }
+  const lift = new THREE.Group(); scene.add(lift);            // the body and the camera on it move together
+  const shellMat = { roughness: 0.45 };
+  const shell = mesh(geo(...D.mesh.shell), css('--shell'), shellMat, lift);
+  const earMesh = mesh(geo(...D.mesh.ears), css('--shell'), shellMat, lift);
+  mesh(geo(...D.mesh.camera), 0x2b2f33, { roughness: 0.4 }, lift);
+  for (const k of ['floor', 'shelf']) mesh(geo(...D.mesh[k]), 0x9aa3ad);
+  for (const k of ['brackets', 'motors', 'shafts', 'couplings']) mesh(geo(...D.mesh[k]), 0xb8bec6, { metalness: 0.5, roughness: 0.35 });
+  mesh(geo(...D.mesh.wheels), 0x2e3236, { roughness: 0.85 });
+  for (const [, color, v, f] of D.boxes) mesh(geo(v, f), color);
+  const curve = new THREE.CatmullRomCurve3(M.ribbon.map(p => new THREE.Vector3(...p)));
+  const ribbon = mesh(new THREE.TubeGeometry(curve, 80, 1.2, 6, false), 0xe08a3c);
+  ribbon.visible = false;                                     // shown with the body see-through or cut, not through the empty eye
+  let seeOn = false, cutOn = false, liftOn = false;
+  const showRibbon = () => { ribbon.visible = (seeOn || cutOn) && !liftOn; };
+
+  const VIEWS = [
+    ['Three quarter', [-300, -330, 230], [130, 0, 50], 'The body seated on the mule, from the front left. Its wheels stay outside it.'],
+    ['Face', [-520, 0, 75], [0, 0, 68], 'Two eyes, the right one the camera; a smile, three vents on each cheek, the ears over the face.'],
+    ['Camera eye', [-120, 85, 95], [0, 25, 68], 'The lens sits in the funnel' + "'" + 's throat: 120 degrees all round clear. The catchlight is engraved, not a hole.'],
+    ['Back', [560, -240, 260], [130, 0, 60], 'The Pi box sits under the back; the diamond vents over it let its heat out. A heart on the back.'],
+    ['Side', [130, -560, 70], [130, 0, 55], 'Notches over the wheels' + "'" + ' shafts; the clips hook under the floor' + "'" + 's edge.'],
+  ];
+  const viewsEl = document.getElementById('views'), cap = document.getElementById('cap');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fly = null;
+  function go(i) {
+    const [, pos, tgt, text] = VIEWS[i];
+    viewsEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    cap.textContent = text;
+    if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+    fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...pos), q1: new THREE.Vector3(...tgt) };
+  }
+  VIEWS.forEach(([label], i) => {
+    const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', () => go(i)); viewsEl.appendChild(b);
+  });
+  camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]); go(0);
+
+  function toggle(id, on) {
+    const b = document.getElementById(id);
+    b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); on(v); });
+  }
+  toggle('t-see', v => { seeOn = v; showRibbon(); for (const x of [shell, earMesh]) { x.material.transparent = v; x.material.opacity = v ? 0.28 : 1; x.material.depthWrite = !v; x.material.needsUpdate = true; } });
+  toggle('t-cut', v => { cutOn = v; showRibbon(); mats.forEach(m => { m.clippingPlanes = v ? [cut] : []; m.needsUpdate = true; }); });
+  let liftTo = 0, liftAt = 0;
+  toggle('t-lift', v => { liftOn = v; showRibbon(); liftTo = v ? 150 : 0; cap.textContent = v ? 'Off with a firm pull up. The camera comes with it, so its cable needs the slack of a 500 mm one.' : VIEWS[0][3]; });
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(canvas); size();
+  function frame(now) {
+    if (fly) {
+      const k = Math.min(1, (now - fly.t0) / 800), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e);
+      if (k >= 1) fly = null;
+    }
+    liftAt += reduce ? (liftTo - liftAt) : (liftTo - liftAt) * 0.08;
+    lift.position.z = liftAt;
+    scene.background = new THREE.Color(css('--scene'));
+    controls.update(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
