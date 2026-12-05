@@ -3,6 +3,79 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-05: All four motors on the mule, first drive on the bench
+
+The mule assembled (motors bolted to the brackets, no wheels), the Pi on wall power, both ESCs on the drive pack's Y-harness. Run
+from the Pi over ssh, the ESP32 counting all four encoders, a desk mic (JLab Talk Go on the PC, ffmpeg) as a third witness.
+
+- **The ESC leads sit on channels 1 (left) and 2 (right); channel 0 is empty.** His call: "just use channel 1 and 2", so Control's
+  `CH_ESC_LEFT = 1`, `CH_ESC_RIGHT = 2` (on the Pi and in his local Control). The wiring page's ch 0 / ch 1 is **superseded**.
+- The right ESC's plug was in backward on channel 2; turned round, it ran. The rear-right motor's screws were too tight to turn it.
+- The rear-right encoder counted backward while its shaft turned with the front-right's (his eye): its A and B are read as 19 and 18
+  in `firmware/esp32_encoders/main.py`, reflashed. No rewire.
+- 1600 on both: left 24-25 rpm, right 28 rpm, bare shafts (left 10-15 % slower). His eye: the left wheel tops went toward the Pi,
+  the right ones away. So `ESC_LEFT_MOTOR_REVERSED = True` (the 12-01 plan to flip the right flag is **superseded**: the bullets
+  were made since). Reverse at 1400 on the left: both shafts the same way, 28 rpm.
+- `bench.py drive --throttle 0.05` (left 1340 / right 1660, 3 s): all four tops away from the Pi, his eye; the encoders read the
+  sides opposite in sign, about 55 rpm. Forward on the mule: left counts up, right counts down.
+
+Then, on his "do both": the crawl numbers and the stop.
+
+- Ladder per side, 25 us rungs from rest, bare shafts, counts/s over each burst's last 1.7 s. First pulse that moved: left 1575
+  above / 1450 below; right 1550 above / 1425 below. One rung past each is the crawl (a first mover is a twitch, Control's 08-02
+  lesson): `ESC_LEFT_FWD/REV_MIN_MOVING_US` 1600 / 1425, right 1575 / 1400 (the names mean above / below neutral; the left flag sends
+  its forward below). The old tank's 1625-1650 / 1350 are **superseded**. Throttle 0.03 now sends 1417 / 1583: all four turned,
+  about 20 rpm, the sides within 1 %. Bare shafts only: re-ladder on the floor, where load moves the crawl out.
+- Stop: the gate locked about 1 s into a throttle-0.1 drive (the drive tool still commanding). All four stopped 0.26-0.51 s after
+  the lock and stayed stopped, coasting 32-215 counts (under a fifth of a turn).
+- The rear-right ran at 200-240 counts/s against the front-right's 590 in that drive, though it matched at 1600 alone and at
+  throttle 0.03. Still binding at times (its screws were too tight this morning), or a joint: to watch on the floor.
+  **Explained:** he was loosening that bracket during the run. His report: "Its either lose, or it wont turn"; he mounted the motors
+  with the shaft at the slot's end nearest the ground, the drawing's other way round, which may be part of it. "as long as the
+  brackets act like this we have a random unknown friction being added to every turn". Turn them round or new brackets: open.
+- **The binding was the screws, not the brackets.** A friction meter: all four at 1600 for 2.5 s, counts/s per motor, the other three
+  as controls. One rear-right screw snug: RR 0 (stalled; FR on the same ESC sagged 9 %). A quarter turn back (about 0.13 mm): RR
+  577-602, its baseline, with nothing between, so a screw tip on a gear inside, not a squeezed cover. "most mounts do this": he
+  fitted shorter screws on all four. Every screw snug: FR 606-618, FL 536-555, RR 592-610, RL 557-574 counts/s, all at baseline
+  (566-601 before). The brackets stay as they are. Lesson: `process/lessons/2026-12-05-a-screw-tip-in-the-gearbox.md`.
+
+## 2026-12-02: The mule's body becomes a beetle (a concept)
+
+The first look (below) was turned down: "lets see some quick sketches of alternatives i dont like this". From six directions and
+three droid bugs (sketches in builds/twin/out/sketches/): "more of a cyborg than one eye, more dog like, smooth as one continuous
+piece as the edges in the corners are jaring, a simpler shape. simple and star wars ish. i do like a beetle or small bug", then "i
+like the visor face" and "keep it buggy and make sure it the wheels are under it ... it should fit". Hanging the motors under the
+floor was weighed: with the packs in a drawer under it the body is 11 shorter, but the gearboxes sit 8 off the ground; with the packs
+on top, 176 tall. His call: "try 1 with cutouts for the wheels and a more curved beetle shape" (today's drive, the shelf kept).
+
+`builds/twin/mule_beetle.py` (page "Mule Beetle"): one loft through beetle sections, 296 x 232, its top rising from a low head
+(the visor plate, the camera in its middle) to the back over the Pi box; each wheel in a well 6 round its tyre; six clips. A concept
+for the look: 390 g as solid PLA, not sliced (a round top prints rim down with supports inside). The engraved seam down the back
+is left off: its cut went wrong on one side. OCC cut one well wrong until each well's seam pointed under the rim, and CadQuery's
+own mesher drew the body 4 off (tessellate() takes a tolerance relative to the face's size).
+
+**Superseded** for the look, by the beetle above: the first look below. Its generator stays (`mule_body.py`).
+
+## 2026-12-02: A body for the mule, a first look
+
+Zach: "show me what kind of body you would make for the mule ... Send me your design for the mule and if its good enough well
+keep it. Make it cute so my wife likes it", then "dont forget a spot for the camera". A cover had been left off on 12-01 ("Leave it
+open" until the mule drives); this is his ask, a design to judge, not a print.
+
+The body (`builds/twin/mule_body.py`, K70; page "Mule Body"): one rounded shell over the whole floor, 269 x 148, 2.0 walls. The steel
+brackets fill the floor's corners and the Pi box hangs past its back, so it wraps the whole floor: past the 250 set for the
+Scorpion's body, inside the K2's 300. Two big eyes; the right one holds his IMX219 (decisions, C8) in a 60 degree funnel, the lens
+in its throat, the board on four M2 posts, the cable toward the middle. The left eye is the same and empty, for a second camera
+(the Pi 5 has two sockets). Ears glued into pockets on top, a smile, diamond vents on the cheeks and over the Pi box, a heart on the
+back. Eight clips hook under the floor's edge with a 60 degree catch: they print without support and let go with a firm pull. It
+prints top down (shoulders that start at 45 degrees) in 7 h 15 m, 299 g, no supports; rim down it was 24 h and 573 g, mostly
+support. Sliced grams put the mule at 2.95 kg, its balance point 4.3 mm higher (45 to 50), the tilt before it tips sideways 65 to
+63 degrees. The first loft rang between its sections (`process/lessons/2026-12-02-a-loft-rang-between-its-sections.md`).
+
+Open before any print: the camera's board, holes and lens height are its listing's (a sheet to send); a 500 mm camera cable so the
+body lifts off with it plugged in (the listing's is 200); M2 x 5 on hand?; the wheels' coupling (16 drawn). The rim test (the
+front's and one side's bottom 12 mm, 26 min) goes first. No predictions file or manifest yet: he hasn't said keep.
+
 ## 2026-12-01: A desk clamp for the bench, on a printed screw
 
 Zach: "design a nice clamp for me that fits the front part of the bench so i can clamp it to my desk". Offered an M3 x 20 and nut (tested
