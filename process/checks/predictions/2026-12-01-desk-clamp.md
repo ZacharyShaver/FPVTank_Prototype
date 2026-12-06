@@ -38,6 +38,17 @@ Zach: "i used the 2 point it was very smooth and came out very nicely".
 
 | # | Result |
 |---|---|
-| 2 | **Pass.** The two-notch nut (0.30 a side) "very smooth"; it's the one he uses. Wobble not reported |
-| 1, 3 | Not reported: the 0.20 and 0.40 nuts weren't tried, or he didn't say |
-| 4-12 | Not reported yet |
+| 2 | **Pass.** The two-notch nut (0.30 a side) "very smooth"; it's the one he uses. Wobble: he didn't mention it |
+| 1 | not tested: only the 0.30 nut was tried (Zach 12-06) |
+| 3 | not tested: only the 0.30 nut was tried (Zach 12-06) |
+| 4 | **Pass** (12-06): "tightened hard nothings slipping"; no crack reported |
+| 5 | **Pass**: "the nut dropped in by hand" |
+| 6 | **Pass**: "pegs went in" (he didn't mention a click) |
+| 7 | reported, unclear: "it slides like a little bit" (read as: it slid on; the bench not lifted isn't said) |
+| 8 | not tested: no straightedge check (Zach 12-06: "the rest weren't tested") |
+| 9 | **Pass**: "frame has not cracked" |
+| 10 | not tested: no reversal run with a tape mark (Zach 12-06) |
+| 11 | **Pass** (12-06, the test-day stall pulls, the old arm at 1400 and 1000 µs): "the mule stayed put" |
+| 12 | not tested: no sideways shove (Zach 12-06) |
+
+Zach 2026-12-06: "only tried the 0.30, the rest weren't tested. The clamp is working fine its tightened hard nothings slipping, the nut dropped in by hand pegs went in it slides like a little bit, frame has not cracked and the mule stayed put"
