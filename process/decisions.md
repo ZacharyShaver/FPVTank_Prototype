@@ -38,6 +38,21 @@ Then, on his "do both": the crawl numbers and the stop.
   577-602, its baseline, with nothing between, so a screw tip on a gear inside, not a squeezed cover. "most mounts do this": he
   fitted shorter screws on all four. Every screw snug: FR 606-618, FL 536-555, RR 592-610, RL 557-574 counts/s, all at baseline
   (566-601 before). The brackets stay as they are. Lesson: `process/lessons/2026-12-05-a-screw-tip-in-the-gearbox.md`.
+- **On the floor, on a phone power bank** (the Pi's pack not wired yet): 4.88-5.01 V, no under-voltage flag through 31 min of
+  driving. Throttle 0.03 for 2 s: all four within 2 % (about 7 cm, 9 rpm under load). Throttle 0.1: both sides about 450 counts/s,
+  so the bench's 10 % left lag doesn't show on the floor; "if there is a drift to one side its pretty small".
+- **Driven by hand** with a WASD script (`~/bench-scratch/wasd.py` on the Pi, not in Control yet): W/S latch a direction while
+  any key keeps arriving (a terminal can't see two held keys, so W then A would drop W), A/D arc while moving, speed 0.05-0.60.
+  His call: "flip controls", and he left it with **the Pi end as the front** after trying it up to 0.60: "this is very cool". The
+  beetle concept puts its head (the camera) away from the Pi: to settle when the body comes back.
+- **The front, corrected.** A swap of the channels to make the Pi end the front drove it away from the Pi on the floor: the
+  bench's "tops away from the Pi" had been read backward. Reverted to the committed config, whose forward goes toward the Pi;
+  the WASD script no longer flips. The encoder names are still the wiring plan's: a hand turn of one named wheel would settle them.
+- **Free speed on 2S, wheels up**, both ESCs at one pulse, counts/s over the last 1.7 s of 2.5 s (four motors within 5 %):
+  1600: 560 · 1650: 1,100 · 1700: 1,650 · 1750: 2,130 · 1800: 2,600 · 1850: 3,090 · 1900: 3,640 · 1950: 4,180 · 2000: 4,730,
+  about 10 counts/s per us past 1550 and still straight at 2000. At 2000: **218 rpm, 0.77 m/s** on 67.5 wheels: the listing's
+  330 rpm at 12 V scaled to about 8 V. The sim's 330 rpm is 1.5 times fast for this pack. The drive code's cap (1850) gives 141 rpm;
+  WASD's 0.60 (about 1750) gives about 100 rpm, 0.35 m/s. Stall torque still unmeasured (the sim's 1.0 N m against the table's 0.22).
 
 ## 2026-12-02: The mule's body becomes a beetle (a concept)
 
