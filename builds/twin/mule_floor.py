@@ -1,5 +1,7 @@
 """The mule's floor, motors inside on the steel brackets (B): the plate everything screws to (2026-11-29).
 
+**Superseded 2026-12-06** by mule_floor_thick.py: this plate sags between the axles (Zach). Kept: the thick floor builds its top from it.
+
 Zach, 2026-11-29: "what can you send as a print for this week the base plate and shelf ? ... an overnight print is doable tonighy", after
 "we dont need to optimize before we made a working model ... we want a model that fails quick and is easy to measure". So the floor is
 printed now and is its own test; the bracket coupon the interface table planned (process/checks/interfaces/2026-11-29-mule-floor.md)

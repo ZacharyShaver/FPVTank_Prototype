@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hex Torque Arm</title>
+<style>
+:root { --bg:#f4f5f2; --panel:#fff; --ink:#1d2622; --muted:#5a6761; --line:#d4dbd6; --ok:#2f7d4f; --est:#b4471b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#131917; --panel:#1b2320; --ink:#e3ebe7; --muted:#98a8a0; --line:#2b3632; --ok:#6cc28f; --est:#ec8a5e; color-scheme: dark; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; display:grid; gap:16px; }
+h1 { font-size:1.45rem; margin:0; } h2 { font-size:1.05rem; margin:0 0 6px; } p { margin:0 0 6px; max-width:72ch; }
+.muted { color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; }
+#view { width:100%; height:min(62vh, 520px); display:block; border-radius:4px; background:#e9ecee; touch-action:none; }
+@media (prefers-color-scheme: dark) { #view { background:#20282a; } }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+button { font:inherit; font-size:14px; padding:6px 12px; border-radius:5px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+button.on { border-color:var(--ink); font-weight:600; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+.ok { color:var(--ok); font-weight:600; } .est { color:var(--est); font-weight:600; }
+ul { margin:0; padding-left:20px; display:grid; gap:5px; }
+.tbl { overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The hex torque arm</h1>
+    <p class="muted">For the full-power stall pull (test 3). The old arm's plastic D-hole rounded out at full power; this one fits over the wheel's
+    brass coupling, on its hex, and the wheel's own screw holds it on. Two arms print together: one notch at the tip is 0.10 a side, two notches 0.15.
+    22 min, 11 g, draft PLA, cap face down, no supports.</p>
+  </header>
+
+  <section class="card">
+    <canvas id="view"></canvas>
+    <div class="bar">
+      <button id="bNew" class="on">After: hex arm on the coupling</button>
+      <button id="bOld">Before: D arm on the bare shaft</button>
+      <button id="bSee">See through the arm</button>
+      <button id="bReset">Reset view</button>
+    </div>
+    <p class="muted" style="margin-top:6px">Drag to turn, pinch or scroll to zoom. Grey: the arm. Brass: the coupling. Blue: the gearbox. Black: the wheel's screw.
+    Light grey: the scale's pan under the tooth.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <ul>
+      <li><b>How does it get in?</b> Wheel off, coupling left on its shaft. The arm slides on from the end, its hex hole over the round collar
+      and onto the hex, until its cap meets the coupling's end. The wheel's screw goes through the cap into the coupling's thread.</li>
+      <li><b>Why this way?</b> The coupling's set screw already drives the wheel at full power. The arm now takes torque on six brass flats
+      6 long, where the old one used one plastic flat on the shaft.</li>
+      <li><b>What holds it?</b> Turning: the hex. Sliding off: the screw. Pushing in: the cap on the coupling's end, so it can't creep onto the gearbox.</li>
+      <li><b>Upside down?</b> Nothing changes; the screw holds it on either way.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Every number it rests on</h2>
+    <div class="tbl"><table>
+      <tr><th>Number</th><th>Value</th><th>From</th><th></th></tr>
+      <tr><td>Hex across its flats</td><td>12</td><td>your caliper, 12-06</td><td class="ok">measured</td></tr>
+      <tr><td>Hex length</td><td>6</td><td>your caliper ("B should be 6")</td><td class="ok">measured</td></tr>
+      <tr><td>Round collar</td><td>12 across</td><td>your caliper</td><td class="ok">measured</td></tr>
+      <tr><td>Pocket over the hex</td><td>0.10 and 0.15 a side</td><td>0.10: the tested small square seat (10-10). A 12 hex in PLA is new, so both print</td><td class="est">under test</td></tr>
+      <tr><td>Wheel screw</td><td>about 4 wide, about 6 of thread</td><td>your "about". The cap's 4.5 hole passes an M3 or an M4; a 2.0 cap leaves about 4 of thread in the coupling (3 if it's 5)</td><td class="est">estimate; the arm doesn't hang on it</td></tr>
+      <tr><td>Cap, pocket depth, hub</td><td>2.0, 6.5, 22 round</td><td>my picks: the pocket 0.5 past the hex so the cap lands on the coupling's end first; 3.9 of wall past the hex's corners</td><td>picked</td></tr>
+      <tr><td>Tooth, holes</td><td>75; 25, 50, 75</td><td>the old arm's layout</td><td>as before</td></tr>
+    </table></div>
+    <p class="muted" style="margin-top:8px">Checks with controls: the coupling sits in each pocket with nothing touching (a hex 0.01 bigger a side reads tight; the
+    coupling 0.2 further in hits the cap); the screw passes (a 4.6 reads tight); every hole keeps its wall; no overhangs on the bed.</p>
+  </section>
+
+  <section class="card">
+    <h2>What it supersedes</h2>
+    <p>The old torque arm (<code>torque_arm.py</code>) for anything at full power. At 1400 it held 158 g (0.116 N m); at full power it let go near 388 g
+    (about 0.29 N m), so the full-power stall is still unknown. The old arm still works below that.</p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function () {
+  const canvas = document.getElementById('view');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 2000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(80, 120, -100); scene.add(sun);
+  const root = new THREE.Group(); scene.add(root);
+  function dec(b64, T) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); }
+  const meshes = {};
+  for (const [name, [[v, f], colour]] of Object.entries(window.PARTS)) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(dec(v, Float32Array), 3));
+    g.setIndex(new THREE.BufferAttribute(dec(f, Uint32Array), 1));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.6, metalness: name === 'coupling' ? 0.4 : 0.05, side: THREE.DoubleSide }));
+    root.add(m); meshes[name] = m;
+  }
+  const controls = new THREE.OrbitControls(camera, canvas);
+  const home = () => { camera.position.set(95, 55, -120); controls.target.set(35, -4, 12); controls.update(); };
+  home();
+  function mode(old) {
+    meshes.arm.visible = meshes.coupling.visible = meshes.screw.visible = !old;
+    meshes.old.visible = old;
+    document.getElementById('bNew').classList.toggle('on', !old); document.getElementById('bOld').classList.toggle('on', old);
+  }
+  mode(false);
+  document.getElementById('bNew').onclick = () => mode(false);
+  document.getElementById('bOld').onclick = () => mode(true);
+  document.getElementById('bSee').onclick = (e) => {
+    const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on);
+    for (const k of ['arm', 'old']) { meshes[k].material.transparent = on; meshes[k].material.opacity = on ? 0.35 : 1; }
+  };
+  document.getElementById('bReset').onclick = home;
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', size); size();
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+})();
+</script>
+</body>
+</html>

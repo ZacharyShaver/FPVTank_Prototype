@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Thick Floor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  work: a shop sheet, like the Mule Cover and Mule Wheels pages
+   IDEA   a before/after on the bench: the thin plate and belly, then the one thick floor, the same mule on top
+   PICTURE the 3D floor under the mule, cut through a row of pockets, nuts and screws in place
+   COLOUR the shop pages' grey-green, the floor in grey, the old in a muted red, nuts in steel
+   LAYOUT model on top; the two sags as figures under it; guessed numbers and his questions side by side */
+:root {
+  --bg: #f0f2ef; --panel: #ffffff; --ink: #1d2622; --muted: #5a6761; --line: #d4dbd6;
+  --accent: #2d6f9a; --old: #c8312b; --ok: #2f7d4f; --ask: #b4471b; --test: #7a55b8; --scene: #e4ebe7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --old: #ec6a5e;
+  --ok: #6cc28f; --ask: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --old: #ec6a5e;
+  --ok: #6cc28f; --ask: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); overflow-x: clip; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header h1 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 600; margin: 0; line-height: 1.1; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); max-width: 74ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; height: clamp(340px, 60vh, 600px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.views { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 60%; }
+.views button, .tog button { font: 500 14px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 8px 12px; min-height: 40px; border-radius: 4px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tog button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(38%, 360px); font-size: 14px; background: color-mix(in srgb, var(--panel) 88%, transparent); padding: 6px 9px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 10px; }
+.figs div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+.figs b { display: block; font: 600 clamp(1.2rem, 2.6vw, 1.45rem) var(--mono); white-space: nowrap; }
+.figs .was b { color: var(--old); } .figs .now b { color: var(--ok); }
+.figs span { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+section h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px; }
+section p { margin: 0 0 8px; max-width: 74ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 13px; }
+td.n { font-family: var(--mono); white-space: nowrap; }
+.tag { font: 500 12px var(--sans); padding: 2px 6px; border-radius: 3px; white-space: nowrap; border: 1px solid currentColor; }
+.tag.ask { color: var(--ask); } .tag.test { color: var(--test); } .tag.m { color: var(--ok); }
+dl { margin: 0; display: grid; gap: 10px; } dt { font-weight: 600; } dd { margin: 2px 0 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } .caption { max-width: 70%; } .tog { max-width: 100%; top: auto; bottom: 60px; } }
+@media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mule Thick Floor: the floor and the belly in one stiff piece</h1>
+    <p>The 2.6 plate sags because it is thin and every row of 5.1 holes is a hinge. This floor keeps the old one's top exactly (every hole,
+    the same height, so every box, bracket and the shelf drop on unchanged) and grows down into the belly's space to 8.6 thick. A nut
+    pocket opens under every hole, so the nuts sit inside and nothing hangs underneath. Drag to turn, scroll or pinch to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the thick floor under the mule's motors and shelf"></canvas>
+    <div class="caption" id="cap">Loading the model…</div>
+    <div class="tog">
+      <button id="t-old" aria-pressed="false">Show before: plate + belly</button>
+      <button id="t-cut" aria-pressed="false">Cut through a pocket row</button>
+      <button id="t-shell" aria-pressed="false">Cover on</button>
+    </div>
+    <div class="views" id="views"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#8d9399"></i>the thick floor</span>
+    <span><i style="background:var(--old)"></i>before: the 2.6 plate and the belly</span>
+    <span><i style="background:#c9cdd2"></i>nuts and screws as on the mule today</span>
+    <span><i style="background:#b8bec6"></i>motors, brackets, shelf</span>
+    <span><i style="background:#e0b35c"></i>boxes, as the fit laid them</span>
+  </div>
+
+  <div class="figs" id="figs"></div>
+
+  <div class="grid">
+    <section>
+      <h2>Every guessed number, to OK or measure</h2>
+      <div class="scroll"><table>
+        <tr><th>What</th><th>Drawn</th><th>From</th><th></th></tr>
+        <tr><td>Your nuts across the flats</td><td class="n">5.5 in a 5.9 pocket</td><td>the M3 standard, as the belly drew it; your nuts never calipered</td><td><span class="tag ask">measure</span></td></tr>
+        <tr><td>What screws through the floor today</td><td class="n">16 bracket, 4 shelf</td><td>the model's; boxes held by screws may use more holes. Every hole has a pocket, so any of them takes a nut or a head</td><td><span class="tag ask">photo</span></td></tr>
+        <tr><td>Bracket screws</td><td class="n">M3 x 8, as now</td><td>the floor's 11-29 plan. Each passes its whole nut and ends inside the pocket; anything up to an M3 x 10 still does</td><td><span class="tag m">yours</span></td></tr>
+        <tr><td>Shelf screws</td><td class="n">M3 x 12, as now</td><td>up from a head in the pocket, the same 9.4 into the foot</td><td><span class="tag m">yours</span></td></tr>
+        <tr><td>Stiffness of printed PLA</td><td class="n">E 2500</td><td>for the sag estimate only; both sags scale the same way</td><td><span class="tag test">estimate</span></td></tr>
+        <tr><td>Load on the span</td><td class="n" id="wspan"></td><td>your 2,100 g less the four corners (motor, bracket, wheel)</td><td><span class="tag test">estimate</span></td></tr>
+        <tr><td>Pocket roofs bridged in two steps</td><td class="n">0.2 + 0.2</td><td>a slot the hole's width, then a square: no ring of the hole hangs. Untested on this printer</td><td><span class="tag test">untested</span></td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Your four questions</h2>
+      <dl>
+        <dt>How does it get in?</dt>
+        <dd>Wheels off, motors off their brackets, the brackets and the shelf unscrewed from the old floor. Nuts dropped in the new floor's pockets from underneath, held with a finger or a dab of tape, the brackets screwed down onto them with their same M3 x 8. The shelf's M3 x 12 go up from heads in their pockets. Boxes as before.</dd>
+        <dt>What holds it?</dt>
+        <dd>The same screws as now, into nuts that can't turn in their hex pockets. A drop goes through the brackets into an 8.6 slab instead of a 2.6 plate.</dd>
+        <dt>Why does it go this way?</dt>
+        <dd>Down, not up: everything on top stays where it is, and the bottom ends where the belly's did, so the ground clearance stays 5.15 (21 with the 100 mm wheels). Pockets, not inserts: your inserts failed the 11-22 plate.</dd>
+        <dt>Upside down?</dt>
+        <dd>A loose nut in an empty pocket falls out; one under a screw can't. The floor itself has nothing to come off.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>What it supersedes</h2>
+    <p>The 2.6 floor (11-29) and the belly (12-05), both. The belly's ledge and its four lips for the shell's side screws are built into this floor, so the cover's shell sits and screws on exactly as it did. If the grey belly already printed, it isn't needed.</p>
+  </section>
+  <section><h2>Checks</h2><p id="checks" style="color:var(--muted);font-size:14px"></p></section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+{
+const M = window.META;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+document.getElementById('wspan').textContent = M.w_span.toFixed(1) + ' N';
+document.getElementById('checks').innerHTML = M.checks || '';
+document.getElementById('figs').innerHTML = [
+  ['was', M.sag_old.toFixed(1) + ' mm', 'sag between the axles, the 2.6 plate (estimate)'],
+  ['now', M.sag_new.toFixed(2) + ' mm', 'sag, the thick floor, at its weakest row'],
+  ['', '×' + Math.round(M.I_new / M.I_old), 'stiffer, through a row of holes'],
+  ['', '5.15 mm', 'ground clearance, as with the belly'],
+  ['', '122 g', '3 h 57 m as sliced and printing (draft, no supports, your call); the old floor and the belly were about 70 and 76'],
+  ['', M.holes + ' pockets', 'one under every hole, for a nut or a head'],
+].map(([k, b, s]) => '<div class="' + k + '"><b>' + b + '</b><span>' + s + '</span></div>').join('');
+
+const canvas = document.getElementById('c'), cap = document.getElementById('cap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 6000); camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5550, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-300, -350, 500); scene.add(sun);
+const low = new THREE.DirectionalLight(0xffffff, 0.35); low.position.set(200, 300, -400); scene.add(low);
+const cut = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 127.5);
+const mats = [];
+const mat = (color, o) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }, o || {})); mats.push(m); return m; };
+const groups = { new: new THREE.Group(), old: new THREE.Group(), shell: new THREE.Group(), rest: new THREE.Group() };
+Object.values(groups).forEach(g => scene.add(g));
+groups.old.visible = false; groups.shell.visible = false;
+
+const VIEWS = [
+  ['Under', [420, -560, -360], [125, 0, 0], 'From below: a hex pocket under every hole; nuts in the brackets\' sixteen, the shelf\'s four screw heads at the far end. Flat, nothing proud.'],
+  ['Three quarter', [560, -420, 260], [125, 0, 10], 'The mule on it: brackets, motors, the shelf and the boxes stand where they did. The lips at the sides are for the cover\'s side screws.'],
+  ['Side, low', [125, -640, -4], [125, 0, 0], 'Edge on: 8.6 thick, the top where it was, the bottom where the belly\'s was. The ledge outside takes the cover\'s rim.'],
+  ['Corner', [-60, -150, 60], [22, -50, 0], 'A bracket corner: four screws down through the base into nuts in the pockets.'],
+];
+const viewsEl = document.getElementById('views');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fly = null;
+function go(i) {
+  const [, pos, tgt, text] = VIEWS[i];
+  viewsEl.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  cap.textContent = text;
+  if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+  fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...pos), q1: new THREE.Vector3(...tgt) };
+}
+VIEWS.forEach(([lab], i) => { const b = document.createElement('button'); b.textContent = lab; b.addEventListener('click', () => go(i)); viewsEl.appendChild(b); });
+camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]);
+function toggle(id, on) { const b = document.getElementById(id); b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); on(v); }); }
+toggle('t-old', v => { groups.old.visible = v; groups.new.visible = !v; cap.textContent = v ? 'Before: the 2.6 plate, its nuts hanging under it, and the belly 4 below covering them.' : 'After: one 8.6 floor, nuts inside it.'; });
+toggle('t-cut', v => { mats.forEach(m => { m.clippingPlanes = v ? [cut] : []; m.needsUpdate = true; }); });
+toggle('t-shell', v => { groups.shell.visible = v; });
+
+function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(size); ro.observe(canvas); size();
+function frame(now) {
+  if (fly) { const t = Math.min(1, (now - fly.t0) / 800), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (t >= 1) fly = null; }
+  scene.background = new THREE.Color(css('--scene'));
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+(async () => {
+  const res = await fetch('mule_floor_thick_mesh.json');
+  const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; cap.textContent = 'Loading the model… ' + (got / 1e6).toFixed(1) + ' MB'; }
+  const D = JSON.parse(await new Blob(parts).text());
+  const dec = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0)).buffer;
+  const geo = (p, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1)); g.computeVertexNormals(); return g; };
+  const add = (k, m, g) => g.add(new THREE.Mesh(geo(...D.mesh[k]), m));
+  const metal = { metalness: 0.6, roughness: 0.35 };
+  add('new', mat(0x8d9399), groups.new); add('hw', mat(0xc9cdd2, metal), groups.new);
+  add('old', mat(0xc8312b), groups.old); add('belly', mat(0xc8312b, { transparent: true, opacity: 0.55 }), groups.old); add('old_hw', mat(0xc9cdd2, metal), groups.old);
+  add('shell', mat(0xf2b705, { transparent: true, opacity: 0.35, depthWrite: false }), groups.shell);
+  for (const k of ['brackets', 'motors', 'shafts', 'couplings', 'shelf']) add(k, mat(0xb8bec6, metal), groups.rest);
+  add('wheels', mat(0x2e3236, { roughness: 0.85 }), groups.rest);
+  for (const [, color, v, f] of D.boxes) groups.rest.add(new THREE.Mesh(geo(v, f), mat(color)));
+  go(0);
+})().catch(e => { cap.textContent = 'The model didn’t load (' + e.message + '); the numbers below still hold.'; });
+}
+</script>
+</body>
+</html>

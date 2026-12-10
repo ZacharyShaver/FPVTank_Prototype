@@ -74,11 +74,16 @@ SMILE_R, SMILE_W, ENGRAVE = 16.0, 2.6, 0.8   # * the smile's arc, its groove's w
 EAR_X, EAR_Y, EAR_R, EAR_T = 62.0, 33.0, 14.0, 9.0   # * the ears: over the face, 15 over the top
 EAR_ZC, POCKET = Z_IN_TOP + T + 1.0, 1.0 # the ears' centres; each glues into a pocket 1.0 deep in the top (they print apart: the body
                                          # prints top down)
-# the camera: Waveshare Pi5-IMX219-120, his (decisions: "matches it exactly"). All listing numbers or the Pi camera v2's, none calipered
-CAM_W, CAM_H, CAM_T = 25.0, 24.0, 1.0    # * board across the holes, along (lens to the cable's edge and on), thickness
-CAM_HOLES = (21.0, 12.5)                 # * M2 holes, across and along (the Pi camera v2's pattern)
-CAM_LENS_EDGE = 14.5                     # * the lens's centre from the cable's edge (in line with the far pair of holes)
-CAM_LENS_SQ, CAM_LENS_UP = 6.5, 4.0      # the lens's square (listing); * its front over the board's front face
+# the camera: Waveshare Pi5-IMX219-120, his. Calipered 2026-12-09 (his board on the caliper, measure-sheets/2026-12-09-*):
+#   superseded 12-09: board 25 x 24, holes 21 x 12.5 with the lens in line with the far pair (the Pi camera v2's, a listing). His board
+#   has three holes a side: corners about 6.5 toward the cable and 7.5 away from the lens, a middle pair by the lens. The drawn
+#   pattern was about 6 off both corner pairs
+CAM_W, CAM_H, CAM_T = 25.2, 23.75, 1.0   # board across, along (cable edge to far edge): his B3, B4; * thickness
+CAM_HOLE_A = 21.2                        # the corner holes' centres across: his near edges 19.1 + the hole (M2 passes: * 2.1)
+CAM_HOLE_B = (8.55, 22.45)               # the corner holes' centres from the cable edge: his 7.5 to the top hole's edge + 1.05; then
+                                         #   his near edges 11.8 + 2.1 on (the photo read 8.6 and 22.2; his "about 2" off the bottom)
+CAM_LENS_EDGE = 15.0                     # the lens's centre from the cable's edge: his B5. * centred across (under his finger in the photo)
+CAM_LENS_SQ, CAM_LENS_UP = 6.4, 4.0      # the lens's square and its tip over the board's face: his C2, C1
 CAM_BASE, CAM_BASE_UP = 8.5, 2.5         # * the lens module's base under it
 POST_D, TAP, TAP_DEEP = 5.0, 2.1, 4.5    # * posts; the M2 tap (tested 2.1, 5 deep); an M2 x 5 through the 1.0 board bites 4
 X_BOARD = LENS_X + CAM_LENS_UP           # 3.0, the board's front face
@@ -204,7 +209,13 @@ def xcyl(r, x0, x1, y, z):
 def cam_holes(y_e):
     """(y, z) of the four M2 holes of a camera in the eye at y_e: its cable's edge toward the middle"""
     s = 1.0 if y_e > 0 else -1.0
-    return [(y_e + s * b, EYE_Z + a) for a in (-CAM_HOLES[0] / 2, CAM_HOLES[0] / 2) for b in (0.0, -CAM_HOLES[1])]
+    return [(y_e + s * (b - CAM_LENS_EDGE), EYE_Z + a) for a in (-CAM_HOLE_A / 2, CAM_HOLE_A / 2) for b in CAM_HOLE_B]
+
+
+def cam_holes_listing(y_e):
+    """superseded 12-09: the listing's pattern (21 x 12.5, the lens in line with the far pair), kept as the control"""
+    s = 1.0 if y_e > 0 else -1.0
+    return [(y_e + s * b, EYE_Z + a) for a in (-10.5, 10.5) for b in (0.0, -12.5)]
 
 
 def camera(y_e=EYE_Y, turn=0):

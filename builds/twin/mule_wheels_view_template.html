@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Wheels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  work: a shop sheet, like the Mule Cover page
+   IDEA   a test rig: the mule on the ground, two dials (wheel size, axle drop), the clearance read off a gauge underneath
+   PICTURE the 3D mule with the cover, live; the clearance as a red bar under the belly
+   COLOUR the shop pages' grey-green ground, the cover's yellow, a red for clearance, blue for the controls
+   LAYOUT model on top with the dials under it; the live figures; then the side-by-side table and the call */
+:root {
+  --bg: #f0f2ef; --panel: #ffffff; --ink: #1d2622; --muted: #5a6761; --line: #d4dbd6;
+  --accent: #2d6f9a; --clear: #c8312b; --ok: #2f7d4f; --warn: #b4471b; --test: #7a55b8; --scene: #e4ebe7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --clear: #ec6a5e;
+  --ok: #6cc28f; --warn: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --clear: #ec6a5e;
+  --ok: #6cc28f; --warn: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); overflow-x: clip; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+header h1 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 600; margin: 0; line-height: 1.1; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 6px 0 0; color: var(--muted); max-width: 72ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; height: clamp(340px, 58vh, 600px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.views { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.views button, .presets button, .tog button { font: 500 14px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 8px 12px; min-height: 40px; border-radius: 4px; cursor: pointer; }
+.views button[aria-pressed="true"], .presets button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tog { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.tog button[aria-pressed="true"] { border-color: var(--test); color: var(--test); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(46%, 380px); font-size: 14px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent); padding: 6px 9px; border-radius: 4px; }
+.dials { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+.dial label { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; }
+.dial label b { font: 600 1.05rem var(--mono); white-space: nowrap; }
+.dial small { display: block; color: var(--muted); font-size: 13px; }
+input[type=range] { width: 100%; height: 36px; accent-color: var(--accent); }
+.presets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.warn { grid-column: 1 / -1; color: var(--warn); font-weight: 500; margin: 0; min-height: 1.5em; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 10px; }
+.figs div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+.figs b { display: block; font: 600 clamp(1.2rem, 2.6vw, 1.45rem) var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figs div.key b { color: var(--clear); }
+.figs span { color: var(--muted); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+section h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px; }
+section p { margin: 0 0 8px; max-width: 74ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 13px; }
+td.n, th.n { text-align: right; font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.pick td { background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+.tag { font: 500 12px var(--sans); padding: 2px 6px; border-radius: 3px; white-space: nowrap; border: 1px solid currentColor; }
+.tag.m { color: var(--ok); } .tag.g { color: var(--warn); } .tag.t { color: var(--test); }
+dl { margin: 0; display: grid; gap: 10px; } dt { font-weight: 600; } dd { margin: 2px 0 0; }
+@media (max-width: 760px) { .grid, .dials { grid-template-columns: minmax(0, 1fr); } .caption { max-width: 70%; } .tog { top: auto; bottom: 60px; } }
+@media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mule Wheels: bigger wheels lift the belly further than lower axles can</h1>
+    <p>The belly under the floor costs ground clearance: 11.15 became 5.15. Two ways back, both with the cover left as it is: bigger wheels on
+    the same motors, or the same wheels with the motors dropped against the floor. Turn the dials, or pick a preset. The red bar under the
+    middle is the clearance. Drag to turn, scroll or pinch to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the mule with its cover on the ground, wheels resized by the dials"></canvas>
+    <div class="caption" id="cap">Loading the model…</div>
+    <div class="tog"><button id="t-step" aria-pressed="false">Show the step it should climb</button></div>
+    <div class="views" id="views"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#2e3236"></i>wheels (redrawn at the dial's size, inner face held at 82.25)</span>
+    <span><i style="background:#b8bec6"></i>motors and brackets</span>
+    <span><i style="background:#e08a3c"></i>brackets, when they must be printed</span>
+    <span><i style="background:var(--clear)"></i>clearance under the lowest point</span>
+    <span><i style="background:#a688db"></i>the step, from the sim's ratio (untested)</span>
+  </div>
+
+  <div class="dials">
+    <div class="dial"><label for="d">Wheel size, across <b id="d-v">67.5 mm</b></label>
+      <input id="d" type="range" min="67.5" max="140" step="0.5" value="67.5"><small>67.5 is the kit wheel (your caliper). Bigger means a printed wheel on the same brass hex coupling.</small></div>
+    <div class="dial"><label for="drop">Axles lowered by <b id="drop-v">0 mm</b></label>
+      <input id="drop" type="range" min="0" max="20" step="0.5" value="0"><small>Motors dropped against the floor. Up to about 7 on the floor you have, with printed brackets; past that the gearbox needs slots in a new floor.</small></div>
+    <div class="presets" id="presets"></div>
+    <p class="warn" id="warn" role="status"></p>
+  </div>
+
+  <div class="figs" id="figs"></div>
+
+  <section>
+    <h2>Side by side</h2>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p style="color:var(--muted);font-size:14px;margin-top:8px">Push and hills use today's bench: 0.63 N·m a motor at stall, the mule 2,100 g, plus the cover as solid PLA. Hills: the steepest
+    slope held at a third of stall (the sim's wheel-size rule). Grip isn't measured yet: μ 0.6 to 0.9 is a guess, and wherever push or the hill beats it, grip is the limit, not the motor.</p>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>The call: leave the cover, print bigger wheels after the tests</h2>
+      <dl>
+        <dt>Lowering gives 7 mm at most, and costs four brackets</dt>
+        <dd>The steel brackets already hold the shaft in their lower hole. Dropping the motors means printed brackets carrying the full stall torque and every drop, where steel holds now.
+        The gearbox is 8.5 over the floor, so about 7 is all there is: clearance 5.15 to about 12. Past that the floor is reprinted with slots. Bigger wheels change nothing else.</dd>
+        <dt>Bigger wheels: clearance, step and speed all rise; push falls but stays above grip</dt>
+        <dd>A 100 mm wheel gives 21 under the belly, a step of about 31 (sim ratio), 1.14 m/s free. Push at stall drops to 50 N, still twice what the tyres can grip at μ 0.9.
+        The motor stops being enough near 120 mm, where the hill it holds at a third of stall falls to grip's angle.</dd>
+        <dt>Why after the tests</dt>
+        <dd>This week matches the sim to the mule on the wheels it has: the test day's speed, stall and grip numbers are all read on the 67.5 kit wheel. Change the wheel after the match, and the sim changes one number, the radius, which is the cleanest test of it there is.</dd>
+        <dt>What holds a printed wheel on</dt>
+        <dd>The same hex pocket the torque arm used today: arm B (0.15 a side) held 0.63 N·m at full stall, six runs, the shaft moving under 20 counts. A wheel's hub is that arm, round.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Guessed numbers here</h2>
+      <div class="scroll"><table>
+        <tr><th>What</th><th class="n">Used</th><th></th></tr>
+        <tr><td>Grip of the tyres on the floor</td><td class="n">μ 0.6–0.9</td><td><span class="tag g">guess</span></td></tr>
+        <tr><td>Step it climbs, as a share of the radius</td><td class="n">0.62 R</td><td><span class="tag t">sim, untested</span></td></tr>
+        <tr><td>A printed wheel's grip (TPU tread) against the kit tyre</td><td class="n">same</td><td><span class="tag g">guess</span></td></tr>
+        <tr><td>The cover's mass</td><td class="n" id="cg"></td><td><span class="tag g">solid PLA, high</span></td></tr>
+        <tr><td>Balance point's height</td><td class="n" id="cz"></td><td><span class="tag t">sim, with cover</span></td></tr>
+        <tr><td>Stall torque, free speed, mass</td><td class="n">0.63 N·m, 218 rpm, 2,100 g</td><td><span class="tag m">measured today</span></td></tr>
+        <tr><td>Gearbox over the floor's top</td><td class="n">8.5</td><td><span class="tag m">your caliper, via the fit</span></td></tr>
+      </table></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+{
+const M = window.META, ms = M.measured, gs = M.guess;
+const Wn = (ms.mass_g + M.cover_g) / 1000 * 9.81;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+document.getElementById('cg').textContent = Math.round(M.cover_g) + ' g';
+document.getElementById('cz').textContent = M.com_z.toFixed(0) + ' over ground';
+
+// the sums, one place: wheel diameter d, axle drop k
+function calc(d, k) {
+  const R = d / 2, dR = R - M.R0;
+  const belly = M.gap + M.belly_z + dR + k;                    // the belly's underside over the ground
+  const gear = M.gap + M.gb_bottom + dR;                       // the gearbox's underside (the motors don't rise with a drop)
+  const push = 4 * ms.stall_nm / (R / 1000);
+  const hill = Math.asin(Math.min(1, push * gs.hold_frac / Wn)) * 180 / Math.PI;
+  const grip = Math.atan(gs.mu[1]) * 180 / Math.PI;
+  const speed = ms.free_rpm / 60 * Math.PI * d / 1000;
+  const comz = M.com_z + dR + k;
+  const tip = Math.atan(M.wheels[0][2] / comz) * 180 / Math.PI;
+  const len = Math.max(M.wheels[2][0] + R, M.x_front) - Math.min(M.wheels[0][0] - R, M.x_back);
+  const reach = Math.min(...M.lips.map(x => Math.min(Math.abs(x - (M.wheels[0][0] + R)), Math.abs((M.wheels[2][0] - R) - x))));
+  return { R, dR, belly, gear, clear: Math.min(belly, gear), low: belly <= gear ? 'belly' : 'gearboxes', push, hill, grip, speed,
+           step: gs.step_per_r * R, top: M.gap + M.top + dR + k, comz, tip, len, reach, brackets: k > 0, newFloor: k > M.drop_max };
+}
+const f0 = v => v.toFixed(0), f1 = v => v.toFixed(1);
+
+const ROWS = [['Now: kit wheels', 67.5, 0], ['Lowered 7, printed brackets', 67.5, 7], ['80 mm wheels', 80, 0], ['90 mm wheels', 90, 0],
+              ['100 mm wheels', 100, 0], ['120 mm wheels', 120, 0]];
+document.getElementById('tbl').innerHTML = '<tr><th>Option</th><th class="n">Clearance</th><th class="n">Step*</th><th class="n">Free speed</th><th class="n">Push at stall</th><th class="n">Hill at ⅓ stall</th><th class="n">Length</th><th>What it needs</th></tr>' +
+  ROWS.map(([lab, d, k]) => { const c = calc(d, k); const need = k ? '4 printed brackets carrying full torque' : d === 67.5 ? 'nothing' : '4 printed wheels, TPU tread';
+    return '<tr' + (d === 100 ? ' class="pick"' : '') + '><td>' + lab + '</td><td class="n">' + f1(c.clear) + '</td><td class="n">~' + f0(c.step) + '</td><td class="n">' + c.speed.toFixed(2) + ' m/s</td><td class="n">' + f0(c.push) + ' N</td><td class="n">' + f0(c.hill) + '°' + (c.hill > c.grip ? ', grip first' : '') + '</td><td class="n">' + f0(c.len) + '</td><td>' + need + '</td></tr>'; }).join('') +
+  '<tr><td colspan="8" style="color:var(--muted);font-size:13px">* step from the sim’s 21 mm on the kit wheel, scaled with the radius: a prediction. Grip at μ 0.6–0.9 holds ' +
+  f0(gs.mu[0] * Wn) + '–' + f0(gs.mu[1] * Wn) + ' N and ' + f0(Math.atan(gs.mu[0]) * 180 / Math.PI) + '–' + f0(Math.atan(gs.mu[1]) * 180 / Math.PI) + '° on a slope.</td></tr>';
+
+const canvas = document.getElementById('c'), cap = document.getElementById('cap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 6000); camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5550, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-300, -350, 500); scene.add(sun);
+const back = new THREE.DirectionalLight(0xffffff, 0.25); back.position.set(400, 300, 200); scene.add(back);
+const G = -M.gap;                                                 // the ground, fixed; everything else rises
+const mat = (color, o) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }, o || {}));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 600), mat(0xb9c2bc, { roughness: 0.95 })); ground.position.set(125, 0, G - 0.05); scene.add(ground);
+const body = new THREE.Group(), drive = new THREE.Group(), wheels = new THREE.Group(); scene.add(body, drive, wheels);
+const clearBar = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 1, 12), mat(0xc8312b, { roughness: 0.4 }));
+clearBar.rotation.x = Math.PI / 2; scene.add(clearBar);
+const step = new THREE.Mesh(new THREE.BoxGeometry(160, 300, 1), mat(0xa688db, { transparent: true, opacity: 0.55 })); step.visible = false; scene.add(step);
+const tyreMat = mat(0x2e3236, { roughness: 0.85 }), hubMat = mat(0x8d9399, { roughness: 0.5 });
+let bracketMat = null, floorMat = null;
+
+function drawWheels(R) {
+  wheels.clear();
+  const tyre = new THREE.CylinderGeometry(R, R, M.TW, 64), hub = new THREE.CylinderGeometry(R * 0.62, R * 0.62, M.TW + 1, 40);
+  const spoke = new THREE.BoxGeometry(R * 1.2, M.TW + 1.4, Math.max(4, R * 0.09));
+  for (const [x, s, yc] of M.wheels) {
+    const w = new THREE.Group(); w.position.set(x, s * yc, G + R);
+    w.add(new THREE.Mesh(tyre, tyreMat), new THREE.Mesh(hub, hubMat));
+    for (let i = 0; i < 3; i++) { const sp = new THREE.Mesh(spoke, tyreMat); sp.rotation.y = i * Math.PI / 3; w.add(sp); }
+    wheels.add(w);
+  }
+}
+
+const figs = document.getElementById('figs'), warn = document.getElementById('warn');
+const dI = document.getElementById('d'), kI = document.getElementById('drop');
+function update() {
+  const d = +dI.value, k = +kI.value, c = calc(d, k);
+  document.getElementById('d-v').textContent = d + ' mm'; document.getElementById('drop-v').textContent = k + ' mm';
+  drawWheels(c.R);
+  drive.position.z = c.dR; body.position.z = c.dR + k;
+  const zLow = G + c.clear; clearBar.scale.y = Math.max(0.01, c.clear); clearBar.position.set(125, 0, G + c.clear / 2);
+  step.scale.z = c.step; step.position.set(M.wheels[2][0] + Math.sqrt(Math.max(0, c.R * c.R - (c.R - c.step) ** 2)) + 80, 0, G + c.step / 2);
+  if (bracketMat) bracketMat.color.setHex(c.brackets ? 0xe08a3c : 0xb8bec6);
+  if (floorMat) floorMat.color.setHex(c.newFloor ? 0xd9655b : 0x9aa3ad);
+  warn.textContent = c.newFloor ? 'Past ' + M.drop_max + ' the gearboxes go into the floor (red): a new floor with slots.' :
+    c.brackets ? 'Lowered: the steel brackets can’t do this; four printed ones (orange) take the motors’ torque and every drop.' :
+    c.reach < 8 ? 'The tyres crowd the side screws between the wheels: ' + f1(c.reach) + ' from a screw to a tyre.' : '';
+  figs.innerHTML = [
+    ['key', f1(c.clear) + ' mm', 'ground clearance, under the ' + c.low + ' (was 5.15 with the belly, 11.15 without)'],
+    ['', '~' + f0(c.step) + ' mm', 'step climbed, the sim’s ratio: untested'],
+    ['', c.speed.toFixed(2) + ' m/s', 'free speed at full (218 rpm, today)'],
+    ['', f0(c.push) + ' N', 'push at stall, 4 wheels; grip holds ' + f0(gs.mu[0] * Wn) + '–' + f0(gs.mu[1] * Wn)],
+    ['', f0(c.hill) + '°', (c.hill > c.grip ? 'hill the motors hold at ⅓ stall; grip gives out first, at ' : 'hill held at ⅓ stall; grip allows ') + f0(Math.atan(gs.mu[0]) * 180 / Math.PI) + '–' + f0(c.grip) + '°'],
+    ['', f0(c.top) + ' mm', 'tall, ' + f0(c.len) + ' long over the tyres'],
+    ['', '+' + f0(c.dR + k) + ' mm', 'balance point up; tips sideways at ' + f0(c.tip) + '°'],
+  ].map(([k2, b, s]) => '<div class="' + k2 + '"><b>' + b + '</b><span>' + s + '</span></div>').join('');
+  presetsEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(PRESETS[i][1] === d && PRESETS[i][2] === k)));
+}
+const PRESETS = [['Now', 67.5, 0], ['Lowered 7', 67.5, 7], ['80 mm', 80, 0], ['100 mm', 100, 0], ['120 mm', 120, 0]];
+const presetsEl = document.getElementById('presets');
+PRESETS.forEach(([lab, d, k]) => { const b = document.createElement('button'); b.textContent = lab;
+  b.addEventListener('click', () => { dI.value = d; kI.value = k; update(); }); presetsEl.appendChild(b); });
+dI.addEventListener('input', update); kI.addEventListener('input', update);
+const sb = document.getElementById('t-step');
+sb.addEventListener('click', () => { const v = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', String(v)); step.visible = v; });
+
+const VIEWS = [
+  ['Side, low', [130, -760, 10], [130, 0, 40], 'Eye level with the ground: the gap under the belly, and how the wheels sit against the cover’s slab sides.'],
+  ['Three quarter', [620, -430, 260], [130, 0, 50], 'From the front left: the wheels outside the cover, at any size. Nothing of the cover reaches past 81.25.'],
+  ['Front, low', [700, -60, 0], [130, 0, 30], 'From the Pi end at ground level: the clearance bar under the middle, the belly’s flat underside.'],
+  ['Under', [430, -640, -420], [125, 0, 10], 'From below: the belly, its eight flush screws, the motors at the corners.'],
+];
+const viewsEl = document.getElementById('views');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fly = null;
+function go(i) {
+  const [, pos, tgt, text] = VIEWS[i];
+  viewsEl.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  cap.textContent = text;
+  if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+  fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...pos), q1: new THREE.Vector3(...tgt) };
+}
+VIEWS.forEach(([lab], i) => { const b = document.createElement('button'); b.textContent = lab; b.addEventListener('click', () => go(i)); viewsEl.appendChild(b); });
+camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]);
+update();
+
+function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(size); ro.observe(canvas); size();
+function frame(now) {
+  if (fly) { const t = Math.min(1, (now - fly.t0) / 800), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (t >= 1) fly = null; }
+  scene.background = new THREE.Color(css('--scene'));
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// the meshes, beside the page
+(async () => {
+  const res = await fetch('mule_wheels_mesh.json');
+  const total = +res.headers.get('Content-Length') || 0, rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
+    cap.textContent = 'Loading the model… ' + (got / 1e6).toFixed(1) + (total ? ' of ' + (total / 1e6).toFixed(1) : '') + ' MB'; }
+  const D = JSON.parse(await new Blob(parts).text());
+  const dec = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0)).buffer;
+  const geo = (p, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1)); g.computeVertexNormals(); return g; };
+  const add = (g, m, parent) => parent.add(new THREE.Mesh(g, m));
+  const B = D.body, metal = { metalness: 0.6, roughness: 0.35 };
+  add(geo(...B.shell), mat(0xf2b705, { roughness: 0.5 }), body);
+  for (const k of ['head', 'pronotum', 'seam', 'tag', 'tail']) add(geo(...B[k]), mat(0x1d2124, { roughness: 0.55 }), body);
+  add(geo(...B.tag_white), mat(0xf4f4f0), body);
+  for (const k of ['screws', 'side_hw']) add(geo(...B[k]), mat(0x3a3f44, metal), body);
+  for (const k of ['belly_hw', 'under']) add(geo(...B[k]), mat(0x8a9096, metal), body);
+  add(geo(...B.belly), mat(0x3b4046), body);
+  add(geo(...B.camera), mat(0x5a6168, { roughness: 0.4 }), body);
+  floorMat = mat(0x9aa3ad); add(geo(...B.floor), floorMat, body); add(geo(...B.shelf), mat(0x9aa3ad), body);
+  for (const [, color, v, f] of D.boxes) add(geo(v, f), mat(color), body);
+  bracketMat = mat(0xb8bec6, metal); add(geo(...D.drive.brackets), bracketMat, drive);
+  for (const k of ['motors', 'shafts', 'couplings']) add(geo(...D.drive[k]), mat(0xb8bec6, metal), drive);
+  go(0); update();
+})().catch(e => { cap.textContent = 'The model didn’t load (' + e.message + '); the numbers below still hold.'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Weigh-in: Measure Sheet</title>
+<style>
+:root { --bg:#f4f5f2; --panel:#fff; --ink:#1d2622; --muted:#5a6761; --line:#d4dbd6; --ask:#b4471b; --have:#2f7d4f; --floor:#cfd5d0; --box:#e0b35c; --top:#f3dca8; --motor:#8b939c; --tyre:#2e3236; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#131917; --panel:#1b2320; --ink:#e3ebe7; --muted:#98a8a0; --line:#2b3632; --ask:#ec8a5e; --have:#6cc28f; --floor:#38423e; --box:#9c7a35; --top:#6e5a2e; --motor:#6d757e; --tyre:#5b6168; color-scheme: dark; } }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left)) 40px; display:grid; gap:18px; }
+h1 { font-size:1.6rem; margin:0; line-height:1.15; } h2 { font-size:1.05rem; margin:0 0 6px; }
+p { margin:0 0 6px; max-width:72ch; } .muted { color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; }
+svg { width:100%; max-width:620px; height:auto; display:block; }
+svg .floor { fill:var(--floor); } svg .shelf { fill:none; stroke:var(--muted); stroke-width:1.5; }
+svg .box { fill:var(--box); stroke:var(--ink); stroke-width:.8; } svg .top { fill:var(--top); stroke:var(--ink); stroke-width:1; fill-opacity:.85; }
+svg .motor { fill:var(--motor); } svg .tyre { fill:var(--tyre); }
+svg .lbl { font: 700 16px "Segoe UI", system-ui, sans-serif; fill: var(--ask); }
+svg .cap { font: 13px "Segoe UI", system-ui, sans-serif; fill: var(--muted); }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; font-size:13px; }
+td.l { font-weight:700; color:var(--ask); width:2em; } td.n { font-variant-numeric: tabular-nums; white-space:nowrap; }
+td.blank { min-width:5em; border-bottom:2px solid var(--ask); }
+.tbl { overflow-x:auto; }
+ol, ul { margin:0; padding-left:20px; display:grid; gap:6px; }
+.sum { display:flex; gap:12px; flex-wrap:wrap; } .sum div { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; flex:1 1 180px; }
+.sum b { display:block; font-size:1.35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mule weigh-in: every part on the kitchen scale, tonight</h1>
+    <p class="muted">Your scale read the mule at 2,100 g. The sim's model says about 2,410 without the quarters. Tonight's teardown puts every part
+    on the scale once, so the sim runs on what the mule actually weighs and the cover's weight lands on a known start. Answer by letter:
+    "A 2104, B 108, ...". Grams, the kitchen scale.</p>
+  </header>
+
+  <section class="sum">
+    <div><b>2,100 g</b><span class="muted">your scale, test day</span></div>
+    <div><b>2,411 g</b><span class="muted">the model, B to Q added up (the parts it has)</span></div>
+    <div><b>about 310 g</b><span class="muted">the gap. The two packs alone are 500 in the model, and the drive pack read about 107</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Where each one sits (from above)</h2>
+    <svg viewBox="0 0 620 500" role="img" aria-label="Top view of the mule: the floor, four wheels and motors, the two pack boxes along the sides, the two ESC boxes down the middle, the small boards stacked on the pack boxes, the Pi box on its shelf at the front"><rect x="40" y="110" width="500" height="279" class="floor"/><rect x="12" y="32" width="135" height="54" class="tyre"/><text x="80" y="64" text-anchor="middle" class="lbl">O</text><rect x="43" y="112" width="74" height="114" class="motor"/><text x="80" y="175" text-anchor="middle" class="lbl">M N</text><rect x="12" y="414" width="135" height="54" class="tyre"/><text x="80" y="448" text-anchor="middle" class="lbl">O</text><rect x="43" y="274" width="74" height="114" class="motor"/><text x="80" y="337" text-anchor="middle" class="lbl">M N</text><rect x="432" y="32" width="135" height="54" class="tyre"/><text x="500" y="64" text-anchor="middle" class="lbl">O</text><rect x="463" y="112" width="74" height="114" class="motor"/><text x="500" y="175" text-anchor="middle" class="lbl">M N</text><rect x="432" y="414" width="135" height="54" class="tyre"/><text x="500" y="448" text-anchor="middle" class="lbl">O</text><rect x="463" y="274" width="74" height="114" class="motor"/><text x="500" y="337" text-anchor="middle" class="lbl">M N</text><rect x="123" y="116" width="284" height="87" class="box"/><text x="382" y="166" text-anchor="middle" class="lbl">D</text><rect x="123" y="296" width="284" height="87" class="box"/><text x="360" y="346" text-anchor="middle" class="lbl">D</text><rect x="146" y="222" width="119" height="57" class="box"/><text x="205" y="256" text-anchor="middle" class="lbl">E F</text><rect x="266" y="222" width="119" height="57" class="box"/><text x="325" y="256" text-anchor="middle" class="lbl">E F</text><rect x="164" y="310" width="142" height="61" class="top" stroke-dasharray="5 4"/><text x="235" y="346" text-anchor="middle" class="lbl">J</text><rect x="126" y="112" width="159" height="95" class="top" stroke-dasharray="5 4"/><text x="205" y="166" text-anchor="middle" class="lbl">K</text><rect x="295" y="133" width="60" height="55" class="top" stroke-dasharray="5 4"/><text x="325" y="166" text-anchor="middle" class="lbl">L</text><rect x="60" y="230" width="51" height="41" class="box"/><text x="85" y="256" text-anchor="middle" class="lbl">L</text><rect x="409" y="108" width="152" height="283" class="shelf"/><rect x="411" y="152" width="148" height="197" class="top" stroke-dasharray="5 4"/><text x="485" y="256" text-anchor="middle" class="lbl">G H I</text><text x="290" y="482" text-anchor="middle" class="cap">back</text><text x="536" y="482" text-anchor="end" class="cap">Pi end (front) &rarr;</text></svg>
+    <p class="muted">Dashed: the small boards' boxes, stacked on the pack boxes. G, H and I are the Pi, its box and the shelf under it.
+    The layout is the fit's drawing, so the real mule may differ. Weigh what's really there, and say what isn't.</p>
+  </section>
+
+  <section class="card">
+    <h2>The order</h2>
+    <ol>
+      <li><b>A</b> first, before a screw comes out, so the scale is checked against test day.</li>
+      <li>Then each part as it comes off. Weigh one of a set (<b>D E F M N O P</b>); if one looks different, weigh it too.</li>
+      <li>Wires and screws go in two piles (<b>R</b>, <b>S</b>), weighed once at the end.</li>
+      <li><b>T</b> when the floor is off the printer, and <b>U</b> after the rebuild, before the cover.</li>
+    </ol>
+    <p class="muted" style="margin-top:8px">The check: A should equal the pieces added up (B to S, each times its count) within about 20 g.
+    If it doesn't, something was missed or weighed twice.</p>
+  </section>
+
+  <section class="card">
+    <h2>The readings</h2>
+    <div class="tbl"><table>
+      <tr><th></th><th>What</th><th>Model, each</th><th>Model, all</th><th>Your scale</th><th>Where the model's number came from</th></tr>
+      <tr><td class="l">A</td><td>The whole mule as it stands, drive pack in</td><td class="n"></td><td class="n"></td><td class="n blank"></td><td class="muted">your scale on test day: 2,100. Again tonight, to check the scale against itself</td></tr><tr><td class="l">B</td><td>The drive pack (2S), with its lead</td><td class="n">250</td><td class="n">250</td><td class="n blank"></td><td class="muted">a guess for a 2S pack. Test day by difference: about 107. The likeliest part of the gap</td></tr><tr><td class="l">C</td><td>The Pi's power bank, with its cable</td><td class="n">250</td><td class="n">250</td><td class="n blank"></td><td class="muted">the same guess (the model has two packs). Which box is it in?</td></tr><tr><td class="l">D</td><td>One pack box, empty &times; 2</td><td class="n">63</td><td class="n">126</td><td class="n blank"></td><td class="muted">printed, from its volume</td></tr><tr><td class="l">E</td><td>One drive ESC, with its leads &times; 2</td><td class="n">55</td><td class="n">110</td><td class="n blank"></td><td class="muted">a guess; your caliper sized it, nobody weighed it</td></tr><tr><td class="l">F</td><td>One ESC box, empty &times; 2</td><td class="n">24</td><td class="n">48</td><td class="n blank"></td><td class="muted">printed, from its volume</td></tr><tr><td class="l">G</td><td>The Pi 5 as fitted (cooler, hats, the camera)</td><td class="n">145</td><td class="n">145</td><td class="n blank"></td><td class="muted">a guess</td></tr><tr><td class="l">H</td><td>The Pi box, empty</td><td class="n">60</td><td class="n">60</td><td class="n blank"></td><td class="muted">printed, from its volume</td></tr><tr><td class="l">I</td><td>The Pi shelf</td><td class="n">53</td><td class="n">53</td><td class="n blank"></td><td class="muted">printed, from its volume</td></tr><tr><td class="l">J</td><td>The ESP32 in its box</td><td class="n">25</td><td class="n">25</td><td class="n blank"></td><td class="muted">board 10 + box 15: guesses</td></tr><tr><td class="l">K</td><td>The PCA9685 in its box</td><td class="n">51</td><td class="n">51</td><td class="n blank"></td><td class="muted">board 20 + box 31</td></tr><tr><td class="l">L</td><td>The INA219, and the IMU in its cradle</td><td class="n">17</td><td class="n">17</td><td class="n blank"></td><td class="muted">INA 3 + 8 for a box not drawn yet; IMU 3 + 3</td></tr><tr><td class="l">M</td><td>One motor with its gearbox, encoder and leads &times; 4</td><td class="n">140</td><td class="n">560</td><td class="n blank"></td><td class="muted">the seller's table</td></tr><tr><td class="l">N</td><td>One steel bracket &times; 4</td><td class="n">85</td><td class="n">340</td><td class="n blank"></td><td class="muted">from the drawing's volume</td></tr><tr><td class="l">O</td><td>One wheel, off its coupling &times; 4</td><td class="n">76.5</td><td class="n">306</td><td class="n blank"></td><td class="muted">from the kit wheel's model</td></tr><tr><td class="l">P</td><td>One brass coupling with its set screws &times; 4</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n blank"></td><td class="muted">not in the model</td></tr><tr><td class="l">Q</td><td>The old floor plate</td><td class="n">70</td><td class="n">70</td><td class="n blank"></td><td class="muted">printed, from its volume</td></tr><tr><td class="l">R</td><td>All the loose wiring, in one pile</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n blank"></td><td class="muted">not in the model: jumpers, power leads, the switch</td></tr><tr><td class="l">S</td><td>All the screws and nuts, in one pile</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n blank"></td><td class="muted">not in the model</td></tr><tr><td class="l">T</td><td>The thick floor, off the printer</td><td class="n">122</td><td class="n">122</td><td class="n blank"></td><td class="muted">the slice (draft PLA, 3 h 57 m)</td></tr><tr><td class="l">U</td><td>The whole mule rebuilt on the thick floor, drive pack in</td><td class="n"></td><td class="n"></td><td class="n blank"></td><td class="muted">the model with the thick floor: about the old figure + 52</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Not numbers</h2>
+    <ul>
+      <li>Which pack box holds the Pi's power bank, and is there anything on the mule that isn't in the drawing above?</li>
+      <li>Do E and G include their leads and the camera? Say what was on each when you weighed it.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>What happens with the readings</h2>
+    <p>Each reading replaces its guess in the fit (<code>mule_fit.py</code>, the box units), and the sim's mule spec gets the real total and
+    balance. The cover's weight (about 350 g) and the thick floor's (+52) then add to a known start, not to the 11-29 model.</p>
+  </section>
+</div>
+</body>
+</html>

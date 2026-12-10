@@ -19,3 +19,17 @@ on 3 or 4 widens the shell's inside first.
 | 5 | Each strip against its side, rim on the lip | the rim sits on the lip along its length; no gap over 0.5 under it | 70 % | the lip's width is his estimate (B); the strip may bow over 192 |
 | 6 | Each strip's two screws into nuts in the lips | the nut drops into its slot, the screw finds it without hunting and tightens; the strip pulls flat to the lip | 75 % | the slot 5.9 (the floor's pockets "fit in well"); the hole and the nut drawn at the same height (z 4) |
 | 7 | The strip at the screw, tightened snug | no crack in the 2 mm wall round the hole | 80 % | the hole keeps a full wall (checked); PLA, one tightening |
+
+## Scored 2026-12-09 (off the bed, his report)
+
+| # | Result |
+|---|---|
+| 1 | **Pass**: "they stayed down". "lots of stringing bc its been rainy" (Zach): wet filament, not the part |
+| 2 | **Pass**, read from 6 and 7: the screws went through the sideways holes and tightened; no drilling reported |
+| 3 | **Pass on the fit, with a finding**: it goes on with no force, "probably a mm or less gap". But "it doesnt stick on ... its very flexable and does not sit on it naturally" (Zach): the 16 mm U on its own is floppy and nothing holds it seated. In the shell the deck ties the walls and the side screws hold it, so this doesn't block the shell |
+| 4 | **Pass**: "yeah" |
+| 5 | **Pass**: "no gap cant fit a nail under" |
+| 6 | **Pass**: "nuts go in easy nice design" |
+| 7 | **Pass**: "snug no cracks" |
+
+3, 4 and 6 pass, so the shell keeps its sides as drawn (0.5 a side over 151).

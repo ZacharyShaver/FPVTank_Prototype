@@ -1,0 +1,10 @@
+key,real_part,aspect,value,source,fit,evidence,waiver
+coupling hex,wheel coupling,outline,"a hex 12 across its flats, 6 long, at the coupling's outer end",caliper,yes,"Zach 2026-12-06, the coupler sheet: ""A. 12"", then ""B should be 6""; his photo the same day shows the short hex at the outer end",
+coupling collar,wheel coupling,outline,"a round collar 12 across between the hex and the motor; the arm's hex hole slides over it",caliper,yes,"Zach 2026-12-06: ""the larger circle it comes out of is 12""; his photo",
+coupling proud,wheel coupling,proud,"one set screw in the collar, flush; nothing proud of the hex",photo,no,his photo 2026-12-06 (the coupling on the front-right shaft),
+coupling exits,wheel coupling,exits,none,photo,no,his photo 2026-12-06: no leads; a brass part,
+coupling orientation,wheel coupling,orientation,"the arm slides on from the coupling's end, the cap onto the end face, the hex in the pocket",drawn,no,,
+coupling photo,wheel coupling,photo,"the coupling on its shaft, side on, wheel off",photo,no,his photo 2026-12-06,
+wheel screw,,fastener,"about 4 across with deep threads, about 6 of thread: an M4 by its size; passes the cap's 4.5 hole",estimate,no,"Zach 2026-12-06: ""its about 4mm wide with deep threads 8mm tall shaft is about 6mm tall"". The arm doesn't hang on it: 4.5 passes an M3 or an M4, and a 2.0 cap leaves about 4 of a 6 thread in the coupling, 3 if it's 5. The listing needs a sign-in",
+pocket clearance,,joint,"the hex pocket 0.10 a side (arm A, one notch) and 0.15 (arm B, two notches)",under test,yes,"prediction #2, #3. 0.10 a side: the tested small square seat (6.0 square, 2026-10-10, ""good""). A 12 hex in PLA is new: both print, he keeps the one that fits",
+hook holes,,joint,"4.0 through at 25, 50 and 75 from the centre, the tooth's point 75 along, as on the old arm",drawn,no,the old arm's layout (torque_arm.py),

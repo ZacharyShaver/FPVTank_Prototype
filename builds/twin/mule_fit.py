@@ -39,7 +39,9 @@ BR_D, BR_H = 40.0, 47.0                        # base depth (his 40; the drawing
 WHEEL_E = 14.0                                 # * gearbox face to the wheel's inner face: his "~14", an estimate (was 3 from the bracket)
 POD_R, POD_LIP, POD_GAP = 22.0, 2.5, 3.0       # C: the Trainer's pod tube (OD 44), its lip, the floor's edge to the encoder end*
 AX = (BR_W / 2, CAP[0] - BR_W / 2)             # * axles 20.1 and 229.9: the brackets flush with the floor's ends; C on the same axles
-M_MOTOR, M_BRACKET, M_POD, M_FLOOR = 140.0, 85.0, 20.0, 70.0   # * g: the motor's table; the steel L from the drawing's volume; a printed pod; the plate
+# superseded 12-10: M_MOTOR, M_BRACKET, M_POD, M_FLOOR = 140.0, 85.0, 20.0, 70.0 (the motor's table; the steel L from the drawing's volume; a pod; the thin plate)
+M_MOTOR, M_BRACKET, M_POD, M_FLOOR = 162.0, 31.0, 20.0, 122.0  # g: his scale 12-10 (motor with head on; the steel L, 31 and 33); the pod a guess; the thick floor (Orca, 12-06)
+M_WHEEL = 34.0                                 # g: his scale 12-10, the kit wheel (the sim's scaled Trainer wheel, 76.5, superseded)
 SHELF_T, M_SHELF = 2.6, 30.0                   # * a shelf for a box with no place (B's Pi box): drive sim only, not drawn
 V_2S = 7.4 / 12.0                              # * 2S on 12 V motors: stall torque and no-load speed both scale with the voltage
 MOTOR_L = GB_L + CAN_L + ENC_L + PLUG_L        # 56.5, the gearbox face to the plug's end (his A + B)
@@ -65,7 +67,8 @@ SHELVED = {'B': ['pi']}                        # boxes that ride on a drawn shel
 # that balance is right". A pack box stays on the floor: a box on top of it keeps its lid shut (a pack swaps by hand, 11-08), and two
 # packs on one side tip the robot. Boxes may still ride on a pack's top
 FLOOR_ONLY = ('pack',)
-BALLAST = ('B',)                               # 2026-11-29, Zach: "Yes, add ballast": the quarter box trims B's tail-heaviness
+BALLAST = ()                                   # **superseded 2026-12-06**: the scale read 54.5 % on the Pi end (9 mm that way), so no
+                                               # ballast; Zach: "Yes, drop it". Was ('B',), 2026-11-29 "Yes, add ballast" for B's tail-heaviness
 
 
 def PS_top(o):
@@ -435,7 +438,8 @@ def spec(U, ents, o, name, extra=()):
     o = OPTS.get(o, DRIVE_ONLY.get(o)) if isinstance(o, str) else o
     items, half, hulls, axles, top = spec_items(U, ents, o, extra)
     M, G, I = RB.inertia(items, half)
-    sp = RB.spec(name, hulls, M, G, I, axles, R_W, TW=TW_W, notes=[o['name'], 'listing drive, 2S', f'belly {o["belly"]:.1f}'])
+    m0, i0 = RB.wheel_mass(R_W)                    # the Trainer wheel's spread of mass, scaled to his wheel's grams
+    sp = RB.spec(name, hulls, M, G, I, axles, R_W, TW=TW_W, m_w=M_WHEEL, I_w=i0 * M_WHEEL / m0, notes=[o['name'], 'listing drive, 2S', f'belly {o["belly"]:.1f}'])
     sp['motor'] = dict(sp['motor'], stall=sp['motor']['stall'] * V_2S, w0=sp['motor']['w0'] * V_2S)
     return sp
 

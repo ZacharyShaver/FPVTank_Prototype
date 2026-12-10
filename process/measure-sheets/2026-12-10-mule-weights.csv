@@ -1,0 +1,12 @@
+part,his_g,model_g,model_source,note
+Pi,98,145,guess (the stack),his reading 2026-12-10
+Pi shelf with the Pi,89,52.9 (shelf alone),Orca --draft,less than the Pi alone: what was on the scale is open
+motor with head on,162,140,the motor's table,his reading
+wheel,34,76.5,the sim's wheel mass,his reading; which wheel (kit or 100 mm) is open
+PCA9685,11,20,guess (board and case),his reading
+battery,259,250,Zeee listings 211-256,his reading
+steel motor bracket,31 (33 the first reading),85,the listing drawing's volume x steel (3.2 plate; his bracket is about 1.5),his reading 2026-12-10
+ESC (each; soldered into the wire bundle so part of the leads ride along),48,55,guess,his reading 2026-12-10: "they are 48 grams a piece"
+ESP32 board,10,10,guess,his reading 2026-12-10
+Pi power bank,129,,,his reading 2026-12-10
+drive packs (two 2S),256 and 252,250,Zeee listings,"his reading 2026-12-10: ""those two readings were off they both are around 255ish ones 256 ones 252""; the 12-06 1993/2100 pair is off"

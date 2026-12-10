@@ -1,0 +1,300 @@
+<title>Mule Cover</title>
+<meta name="claude:search" content="An interactive 3D view of a small wheeled robot's beetle-shaped cover shell sitting on its floor, with black plates, a tracking tag and a camera in the head. Orbit the model, lift the cover off, and read the list of guessed numbers and the fit checks beside it.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the shop sheet his other pages use. The model fills the top; what it adds and what to OK sit under it. */
+:root {
+  --bg: #f0f2ef; --panel: #ffffff; --ink: #1d2622; --muted: #5a6761; --line: #d4dbd6;
+  --shell: #f2b705; --plate: #1d2124; --accent: #2d6f9a; --ask: #b4471b; --test: #7a55b8; --ok: #2f7d4f;
+  --scene: #e4ebe7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632;
+  --shell: #f2b705; --plate: #1d2124; --accent: #6fb3dd; --ask: #ec8a5e; --test: #a688db; --ok: #6cc28f; --scene: #18201d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632;
+  --shell: #f2b705; --plate: #1d2124; --accent: #6fb3dd; --ask: #ec8a5e; --test: #a688db; --ok: #6cc28f; --scene: #18201d; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px; }
+header h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  height: clamp(360px, 64vh, 640px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.views, .tog { position: absolute; display: flex; flex-wrap: wrap; gap: 6px; }
+.views { left: 10px; right: 10px; bottom: 10px; }
+.tog { top: 10px; right: 10px; justify-content: flex-end; max-width: 60%; }
+.views button, .tog button { font: 500 13px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tog button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(40%, 360px); font-size: 13px;
+  background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 6px 9px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.figs div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+.figs b { display: block; font: 600 1.25rem var(--mono); font-variant-numeric: tabular-nums; }
+.figs span { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+.grid > * { min-width: 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .caption { max-width: 70%; } .tog { max-width: 100%; top: auto; bottom: 52px; } }
+section h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
+section p { margin: 0 0 8px; max-width: 72ch; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+td.n { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag { font: 500 11px var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.tag.ask { color: var(--ask); border: 1px solid var(--ask); }
+.tag.test { color: var(--test); border: 1px solid var(--test); }
+.tag.free { color: var(--muted); border: 1px solid var(--line); }
+.tag.ok { color: var(--ok, #2f7d4f); border: 1px solid var(--ok, #2f7d4f); }
+dl { margin: 0; display: grid; gap: 10px; }
+dt { font-weight: 600; }
+dd { margin: 2px 0 0; }
+ul.asks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.checks { font-size: 14px; color: var(--muted); max-width: 75ch; }
+.checks b { color: var(--ok); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Mule Cover: the black-plated beetle, in two pieces</h1>
+    <p>Your three working UGVs with a beetle's carapace and colours: flat faces, chamfered ends, bolted black plates. The shell (red here, as you have no yellow: the button swaps it) is
+    the wing covers, kept inside the wheels so bigger wheels or a track go on without touching it, and sloping down to the tail; black makes the head, the shield behind it, the
+    seam between the wing covers and the tail, all with rounded corners and edges. On the back sits a tracking tag (an AprilTag, the
+    robot world's QR code), black with a white top layer, so a ceiling camera can follow the mule. The Pi end is the front, and the camera looks out of the black head. A look to
+    judge, now sliced (times below). It sits on the new thick floor (printing now in grey): the floor's nut pockets replace the belly, and
+    the shell screws into the floor's lips. Drag to turn, pinch or scroll to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the yellow and black cover on the mule"></canvas>
+    <div class="caption" id="cap"></div>
+    <div class="tog">
+      <button id="t-see" aria-pressed="false">See inside</button>
+      <button id="t-cut" aria-pressed="false">Cut through the middle</button>
+      <button id="t-lift" aria-pressed="false">Lift it off</button>
+      <button id="t-col">Shell: red</button>
+      <button id="t-wh">Wheels: 100 mm</button>
+    </div>
+    <div class="views" id="views"></div>
+  </div>
+  <div class="legend">
+    <span><i id="sw" style="background:var(--shell)"></i>the shell</span>
+    <span><i style="background:#7d838a"></i>the thick floor (grey, printing): nuts in pockets from below</span>
+    <span><i style="background:var(--plate)"></i>head, pronotum, seam, tag and tail plates (black), M3 screws</span>
+    <span><i style="background:#f4f4f0;border:1px solid #999"></i>the tag's white layer</span>
+    <span><i style="background:#5a6168"></i>camera (your IMX219, from its listing)</span>
+    <span><i style="background:#e08a3c"></i>its cable, as it would run</span>
+    <span><i style="background:#9aa3ad"></i>Pi shelf</span>
+    <span><i style="background:#b8bec6"></i>motors and brackets</span>
+    <span><i style="background:#e0b35c"></i>boxes as the fit laid them</span>
+  </div>
+
+  <section>
+    <h2>What it adds to the mule</h2>
+    <div class="figs" id="figs"></div>
+  </section>
+
+  <section>
+    <h2>Printing it</h2>
+    <div class="tbl"><table id="prints"></table></div>
+    <p id="prints-p"></p>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Every guessed number, to OK or measure</h2>
+      <div class="tbl"><table>
+        <tr><th>What</th><th>Drawn</th><th>From</th><th></th></tr>
+        <tr><td>What stands on the real mule: wires, plugs, the power bank</td><td class="n">&ndash;</td><td>not drawn: the fit's boxes only, 5 over each top. Your waiver 12-09 ("bypass those"), and "enough space" by eye on the tallest thing</td><td><span class="tag ok">waived</span></td></tr>
+        <tr><td>The camera behind the head (12-09)</td><td class="n">25.2 x 23.75, M2 21.2 x 13.9</td><td>your caliper: the posts moved to your board's corner holes, 8.55 and 22.45 from the cable edge (the listing's were about 6 off). The lens centred across is still a pick: it was under your finger</td><td><span class="tag ok">measured</span></td></tr>
+        <tr><td>Its cable</td><td class="n">200 (listing)</td><td>front to the Pi box's top slot, over the Pi box; unplug it to lift the cover off. A short one is swapped, no reprint</td><td><span class="tag free">no fit on it</span></td></tr>
+        <tr><td>The tracking tag</td><td class="n">80 square, 8 cells</td><td>AprilTag 36h11 #0 (OpenCV on the Pi reads the built one). Black plate, then a filament swap to white for the last 0.6 (three layers): one printer, no multi-colour unit</td><td><span class="tag test">untested</span></td></tr>
+        <tr><td>Deck height</td><td class="n">127 (10.7 over the Pi box)</td><td>the beetle's 10 over the Pi box; the back slopes to 110 at the tail, 13 over the PCA box</td><td><span class="tag free">picked</span></td></tr>
+        <tr><td>The ends, closed (12-06)</td><td class="n">back: under the kit wheel's path; front: 6 inside the 100 mm tyre</td><td>the back curves under, 1.5 inside the path a lip's edge takes round the kit wheel as it climbs: backing up, the wheel meets a 34 mm lip first. The front curves round the 100 mm wheel (your pick), 6 inside its tyre, down to the rim: closed, and a lip up to 50 meets the wheels first both ways. Until they're on, a lip over 7 mm meets the front of the shell before the kit wheels (as before: the old "21 mm" read only the first touch)</td><td><span class="tag ask">100 mm wheels</span></td></tr>
+        <tr><td>Sides, wall, front wall</td><td class="n">4.25 inside the wheels; 2.0; 4.0</td><td>inside the wheels' inner faces for bigger wheels later; the wall the beetle's</td><td><span class="tag free">picked</span></td></tr>
+        <tr><td>Ground clearance</td><td class="n">5.15 (was 11.15)</td><td>the thick floor's underside, 6 under the old one. The 100 mm wheels (your pick) take it to about 21</td><td><span class="tag ask">wheels next</span></td></tr>
+        <tr><td>Side screws</td><td class="n">4 x M3 x 6 + nuts</td><td>from outside between the wheels into nuts in the lips' slots. The rim test (12-09): "nuts go in easy", snug, no cracks; the walls 0.5 a side went on by hand</td><td><span class="tag ok">tested</span></td></tr>
+        <tr><td>Colours</td><td class="n">black, white, grey, red</td><td>what you have; no yellow and no CFS. The tag: black plate, swap to white at the layer</td><td><span class="tag ask">pick</span></td></tr>
+        <tr><td>Plate screws, tapped into PLA</td><td class="n">M3, 3.1 tap, 3.5 pass</td><td>the screw plate's tested fits, vertical. The head's and tail's run sideways: untested that way. Shield, seam and tag M3 x 8, head and tail M3 x 10</td><td><span class="tag test">untested</span></td></tr>
+        <tr><td>How it prints</td><td class="n">294 x 156 x 131</td><td>the shell deck down, 6 under the bed's 300. "No supports" was wrong: upside down the back's slope is 6 degrees off flat and needs tree supports from the bed, which leave marks on its outside (the seam and tag hide part). Times below</td><td><span class="tag ask">your call</span></td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Your four questions</h2>
+      <dl>
+        <dt>How does it get in?</dt>
+        <dd>The thick floor first, in tonight's rebuild (its own page): drop a nut in each lip's slot. Then the camera onto its posts inside the front wall, the plates onto the shell, and the shell lowers straight down onto the floor's ledge, its lips inside the walls. Four side screws between the wheels, from outside.</dd>
+        <dt>What holds it?</dt>
+        <dd>The shell is screwed to the thick floor's four lips, so a kick or a drop goes into screws and the floor, not hooks. The lips also stop the shell sliding sideways. To open it: four side screws out, lift.</dd>
+        <dt>Why does it go this way?</dt>
+        <dd>The Pi box sets the deck's height. The sides stop 4 inside the wheels' inner faces, so any wheel or a track fits outside them (your call); a slot round each wheel's brass coupling, open at the bottom, lets the shell down over it (the arches closed, 12-06: you could see in). The ends stop 12 over the floor's bottom, so a step meets the wheels first. Flat faces are what your references have, and they print deck down; only the back's slope needs supports.</dd>
+        <dt>Upside down?</dt>
+        <dd>It lands on the shield and the sloped back and stays there: it won't right itself. The deck takes the hit over the Pi; the shell can't fall off, it's screwed to the floor. On its wheels, the floor is smooth underneath with ramped edges, so nothing drags. A prediction until a drop.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>What it supersedes</h2>
+    <p>The belly (12-05): the thick floor replaced it on 12-06, when the old plate sagged; its pockets hide the nuts. The six clips (brittle, your call 12-05). The first body (12-01) and the round beetle (12-02), as looks: you called them ugly on 12-05. Their clips and camera posts carry over; their wheel wells did too, as arches 80 across, until 12-06 ("close those up"). A first try at this one, one wide black plate down a flat deck, read as a yellow toaster, so the black became the beetle's parts. The fenders over the wheels came off next (12-05, your call): they'd block bigger wheels.</p>
+  </section>
+
+  <section class="checks" id="checks">
+    <h2 style="color:var(--ink)">Checks</h2>
+    <p id="checks-p"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(async function () {
+  // the meshes ride inline in the local copy, and beside the page (mule_body_mesh.json) in the published one
+  if (!window.DATA) window.DATA = await fetch('mule_cover_mesh.json').then(r => r.json());
+  const D = window.DATA, M = window.META;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const W = M.weight;
+  const f1 = v => v.toFixed(0);
+  document.getElementById('figs').innerHTML = [
+    ['about 390 g', 'sliced: ' + (M.prints || []).reduce((a, p) => a + p[3], 0) + ' g of filament, less the shell\'s supports (' + f1(W.solid_g) + ' g if solid). Your scale read the mule 2,100 g; the 11-29 model says ' + f1(W.mule_g) + ': tonight\'s weigh-in finds the gap'],
+    ['+' + (W.with_com[2] - W.mule_com[2]).toFixed(1) + ' mm', 'balance point higher, ' + W.mule_com[2].toFixed(0) + ' to ' + W.with_com[2].toFixed(0) + ' over the ground (by the 11-29 model)'],
+    [f1(W.top) + ' mm', 'tall over the ground'],
+    [W.size.slice(0, 2).map(v => v.toFixed(0)).join(' x '), 'long and wide, on the K2' + "'" + 's 300 bed'],
+  ].map(([b, s]) => '<div><b>' + b + '</b><span>' + s + '</span></div>').join('');
+  document.getElementById('checks-p').innerHTML = M.checks || '';
+  const P = M.prints || [];
+  const mins = t => { const h = /(\d+)h/.exec(t), m = /(\d+)m/.exec(t); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); };
+  const tm = P.reduce((a, p) => a + mins(p[2]), 0), tg = P.reduce((a, p) => a + p[3], 0);
+  document.getElementById('prints').innerHTML = '<tr><th>Piece</th><th>Colour</th><th>Time</th><th>Grams</th><th>How</th></tr>' +
+    P.map(p => '<tr><td>' + p[0] + '</td><td>' + p[1] + '</td><td class="n">' + p[2] + '</td><td class="n">' + p[3] + '</td><td>' + p[4] + '</td></tr>').join('') +
+    '<tr><td><b>All of it</b></td><td></td><td class="n"><b>' + Math.floor(tm / 60) + 'h ' + (tm % 60) + 'm</b></td><td class="n"><b>' + tg + '</b></td><td>three jobs; draft PLA, no brim</td></tr>';
+  document.getElementById('prints-p').textContent = 'Orca draft times; its tree supports have run about a quarter longer than Creality Print\'s. On the robot it weighs the filament less the shell\'s supports. With the thick floor (122 g, the old plate 70) the mule goes from your 2,100 g to about 2,100 + 50 + the cover: tonight\'s weigh-in pins the start.';
+
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.localClippingEnabled = true;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 6000);
+  camera.up.set(0, 0, 1);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5550, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-300, -350, 500); scene.add(sun);
+  const back = new THREE.DirectionalLight(0xffffff, 0.25); back.position.set(400, 300, 200); scene.add(back);
+  const cut = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const dec = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  function geo(p, i) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1));
+    g.computeVertexNormals();
+    return g;
+  }
+  const mats = [];
+  function mesh(g, color, opts, parent) {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }, opts || {}));
+    mats.push(m);
+    const x = new THREE.Mesh(g, m);
+    (parent || scene).add(x);
+    return x;
+  }
+  const lift = new THREE.Group(); scene.add(lift);            // the body and the camera on it move together
+  const shell = mesh(geo(...D.mesh.shell), 0xc8312b, { roughness: 0.5 }, lift);
+  mesh(geo(...D.mesh.belly), 0x7d838a, { roughness: 0.6 });
+  mesh(geo(...D.mesh.belly_hw), 0x8a9096, { metalness: 0.6, roughness: 0.35 });
+  mesh(geo(...D.mesh.under), 0x8a9096, { metalness: 0.6, roughness: 0.35 });
+  mesh(geo(...D.mesh.side_hw), 0x3a3f44, { metalness: 0.6, roughness: 0.35 }, lift);
+  const COLS = [['red', 0xc8312b], ['grey', 0x8d9399], ['white', 0xeceae4], ['yellow (buy)', 0xf2b705]];
+  let ci = 0;
+  document.getElementById('t-col').addEventListener('click', e => {
+    ci = (ci + 1) % COLS.length; shell.material.color.setHex(COLS[ci][1]);
+    e.target.textContent = 'Shell: ' + COLS[ci][0];
+    document.getElementById('sw').style.background = '#' + COLS[ci][1].toString(16).padStart(6, '0');
+  });
+  document.getElementById('sw').style.background = '#c8312b';
+  const plates = ['head', 'pronotum', 'seam', 'tag', 'tail'].map(k => mesh(geo(...D.mesh[k]), M.black, { roughness: 0.55 }, lift));
+  plates.push(mesh(geo(...D.mesh.tag_white), 0xf4f4f0, { roughness: 0.5 }, lift));
+  mesh(geo(...D.mesh.screws), 0x3a3f44, { metalness: 0.6, roughness: 0.35 }, lift);
+  mesh(geo(...D.mesh.camera), 0x5a6168, { roughness: 0.4 }, lift);
+  for (const k of ['shelf']) mesh(geo(...D.mesh[k]), 0x9aa3ad);
+  for (const k of ['brackets', 'motors', 'shafts', 'couplings']) mesh(geo(...D.mesh[k]), 0xb8bec6, { metalness: 0.5, roughness: 0.35 });
+  const wk = mesh(geo(...D.mesh.wheels), 0x2e3236, { roughness: 0.85 });
+  const w100 = mesh(geo(...D.mesh.wheels100), 0x2e3236, { roughness: 0.85 });
+  wk.visible = false;
+  document.getElementById('t-wh').addEventListener('click', e => {
+    const big = !w100.visible; w100.visible = big; wk.visible = !big;
+    e.target.textContent = big ? 'Wheels: 100 mm' : 'Wheels: kit 67.5';
+  });
+  for (const [, color, v, f] of D.boxes) mesh(geo(v, f), color);
+  const curve = new THREE.CatmullRomCurve3(M.ribbon.map(p => new THREE.Vector3(...p)));
+  const ribbon = mesh(new THREE.TubeGeometry(curve, 80, 1.2, 6, false), 0xe08a3c);
+  ribbon.visible = false;                                     // shown with the body see-through or cut, not through the empty eye
+  let seeOn = false, cutOn = false, liftOn = false;
+  const showRibbon = () => { ribbon.visible = (seeOn || cutOn) && !liftOn; };
+
+  const VIEWS = [
+    ['Three quarter', [620, -430, 300], [130, 0, 50], 'From the front left: the black head and the shield behind it at the Pi end, the seam down the wing covers, the wheels free outside.'],
+    ['Head', [760, -40, 100], [270, 0, 70], 'The head: the camera in the middle, two eye-spots where the yellow shows through, four screws.'],
+    ['Side', [130, -700, 60], [130, 0, 50], 'Slab sides; the back slopes down to the tail. The back curves under along the wheel path; the front curves round the 100 mm wheel, 6 inside its tyre.'],
+    ['Back', [-430, -320, 280], [130, 0, 60], 'The tail plate, and the narrowed back: the wing covers’ tips.'],
+    ['Under', [430, -640, -470], [125, 0, 10], 'From below: the thick floor, its nuts in pockets, ramped edges. 5.15 off the ground.'],
+    ['Top', [130, -1, 800], [130, 0, 40], 'From above: the tag on the back (AprilTag 36h11 #0), the vented shield over the Pi box, the seam either side of the tag.'],
+  ];
+  const viewsEl = document.getElementById('views'), cap = document.getElementById('cap');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fly = null;
+  function go(i) {
+    const [, pos, tgt, text] = VIEWS[i];
+    viewsEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    cap.textContent = text;
+    if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+    fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...pos), q1: new THREE.Vector3(...tgt) };
+  }
+  VIEWS.forEach(([label], i) => {
+    const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', () => go(i)); viewsEl.appendChild(b);
+  });
+  camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]); go(0);
+
+  function toggle(id, on) {
+    const b = document.getElementById(id);
+    b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); on(v); });
+  }
+  toggle('t-see', v => { seeOn = v; showRibbon(); for (const x of [shell, ...plates]) { x.material.transparent = v; x.material.opacity = v ? 0.28 : 1; x.material.depthWrite = !v; x.material.needsUpdate = true; } });
+  toggle('t-cut', v => { cutOn = v; showRibbon(); mats.forEach(m => { m.clippingPlanes = v ? [cut] : []; m.needsUpdate = true; }); });
+  let liftTo = 0, liftAt = 0;
+  toggle('t-lift', v => { liftOn = v; showRibbon(); liftTo = v ? 150 : 0; cap.textContent = v ? 'Four side screws out, then straight up. The floor stays. The camera comes with the shell, so its cable needs slack, or a plug to undo first.' : VIEWS[0][3]; });
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(canvas); size();
+  function frame(now) {
+    if (fly) {
+      const k = Math.min(1, (now - fly.t0) / 800), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e);
+      if (k >= 1) fly = null;
+    }
+    liftAt += reduce ? (liftTo - liftAt) : (liftTo - liftAt) * 0.08;
+    lift.position.z = liftAt;
+    scene.background = new THREE.Color(css('--scene'));
+    controls.update(); renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>

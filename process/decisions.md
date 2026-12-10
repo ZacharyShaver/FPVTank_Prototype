@@ -3,6 +3,182 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-10: First weights of the mule's parts
+
+His scale, 2026-12-10 (`process/measure-sheets/2026-12-10-mule-weights.csv`): Pi 98 (model 145, a guess), Pi shelf with the Pi 89
+(less than the Pi alone; what was on the scale is open), motor with head on 162 (table 140), wheel 34 (the sim's 76.5), PCA9685 11
+(guess 20), battery 259 (listings 250), steel motor bracket 31 (33 at first; the model's 85 came from the listing drawing's volume, a 3.2 plate; his are about 1.5), ESC 48 each (guess 55; soldered into the wire bundle, so some lead rides along), ESP32 10 (guess 10). The whole mule was already weighed on 12-06 (`2026-12-06-test-day-readings.md`): 2,100 g with the drive pack, 1,993 without it (so that pack about 107 g by difference, against the 259 battery here, which would be the drive pack; the Pi bank is 129). **His word: "those two readings were off they both are around 255ish ones 256 ones 252"**: the two 2S packs weigh 256 and 252, and the 12-06 pair (1,993 / 2,100) is off, so the whole mule wants a fresh weigh, with the cover on.
+
+**In the model the same day** (his ask: "update the model with the new weights"): `brain_planner.units` (Pi 98, ESC 48, PCA 11, ESP32 10,
+each pack box 191.5, the mean of the drive pack 254 and the Pi bank 129, since which box holds which is open) and `mule_fit` (motor 162,
+bracket 31, the thick floor 122 from Orca, the wheel 34 with its inertia scaled from the Trainer wheel's); the old numbers are kept as
+superseded comments. `mule_fit.py` re-run: B is **1,978 g** without the cover (was 2,639), its balance point 4.6 mm toward the Pi end
+(was 2.2), 41.8 up (was 45.2). The test day's 54.5 % on the Pi end (about 9 mm) reads closer than before, but that day's scale is in
+doubt. The cover adds 470 g as solid PLA (about 400 printed): about 2.4 kg in all, more with wires, screws and couplings, none of
+them in the model. **Prediction for the first weigh with the cover on: 2.4-2.6 kg.** Still on the thin floor's geometry (2.6 thick;
+the thick floor is 8.6), so the height is a few mm low. The re-run also moved the IMU cradle on paper (onto the rear ESC box, from
+the old saved file's corner spot); the old masses give the same layout, so the code had changed since the file was last written, not
+the weights. The IMU is 3 g.; it was asked again on 12-10 by mistake. The model still reads 2,639 g and is not updated yet.
+
+## 2026-12-09: A Yahboom 4-channel encoder board for the next iteration, not the first mule
+
+His call: "ill get the yahboom one" ([RobotShop RM-YAHB-0C7](https://www.robotshop.com/products/yahboom-4-channel-encoder-motor-drive-module-modulecopper-pillardata-linepower-line), $20.50).
+The 12-01 hope, "a better thing to replace ESC's in the future", is now this board. Four channels, one a motor. Each motor's 6-pin cable
+plugs in whole. An onboard STM32F103 reads the encoders. It talks to the Pi over serial or I2C. Weighed the same day: the XiaoR TB6612
+quad (1 A continuous a channel, under the about 1.3 A stall on 2S), two Cytron MDD3As (3 A, but split cables and two boards), and two
+Pololu Motoron M2T256s (1.8 A, I2C, split cables). Picked for the fewest wires: it retires both ESCs, the PCA's drive channels and the
+ESP32's encoder counting.
+- **Open until it arrives:** the current per channel (not listed), whether the plug's pin order matches his motors' cable, its size and
+  holes (caliper before a box), and the supply (Yahboom suggests 12.6 V for 520 motors; the mule runs 2S).
+- **Not for the first mule** (Zach, same day: "this will not be used in the initial mule this and a future battery will be for the next
+  iteration"). The first mule keeps its two ESCs, the PCA channels 1 and 2, and the ESP32 counting the encoders. The board and a new
+  battery (not yet chosen) are for the next robot.
+
+## 2026-12-09: The camera posts move to his board's corner holes
+
+His camera on the caliper (photo `process/measure-sheets/2026-12-09-camera-board-caliper.jpg`) has three holes a side, not the listing's two: four corners 21.2 across, 8.55 and 22.45 from the cable edge, and a middle pair by the lens. The drawn posts (the Pi camera v2's 21 x 12.5, the lens in line with the far pair) sat about 6 off both corner pairs: the screws would have missed, on a 12-hour shell. `mule_body.py` now carries his numbers (board 25.2 x 23.75, lens 15 from the cable edge, 6.4 square, tip 4.0 off the board); the listing's pattern stays as `cam_holes_listing`, the control for a new check that each M2 passes its board hole into its post. The lens centred across is still a pick. The second time a camera's posts came off a listing (the head's cost a reprint).
+
+## 2026-12-09: The beetle stays the cover
+
+His pick of the four looks: "The beetle". The floor droid, dome turret and rover (12-08, `builds/twin/mule_looks.py`) are set aside, not built. The beetle shell (`builds/twin/mule_cover.py`) goes to the print gate next; it still waits on the floor's length, photos of the wires, and the camera calipered (sheet `process/measure-sheets/2026-12-09-beetle-shell.html`).
+
+## 2026-12-09: The rim test passes; the shell keeps its sides
+
+All seven predictions pass (`process/checks/predictions/2026-12-08-mule-cover-rim.md`): both Us go over his 151 floor by hand with about
+1 mm of play or less, the strips sit on the lips with no gap, the nuts drop in ("nice design") and the screws snug up with no cracks.
+So the shell keeps 0.5 a side. One finding: the front U alone is floppy and doesn't stay seated by itself; the shell's deck and side
+screws are what hold it, so it doesn't block the shell. Stringing came from wet filament (rainy days), not the part.
+
+## 2026-12-08: Three new looks for the cover, to pick from
+
+His ask: "make a cool designs for the mule. search photos online of robot designs and star wars robots ... keep it relatively simple".
+Three concepts on the beetle's bottom, so the rim test and the step and wheel clearances carry over (`builds/twin/mule_looks.py`, page
+"Mule Looks"): a **floor droid** (black, a cab over the Pi, the back deck down to 104, grey panels, a red light bar; camera unmoved), a
+**dome turret** (white, deck 106, a round-topped turret over the Pi, the camera up to 120 in one red-ringed eye), a **rover** (grey, flat
+deck, a black solar-cell grid, a red side stripe, the camera on a mast at about 177). Each borrows a style, not a character. All clear
+every box by 5, the Pi box by 5 or more, his tallest thing, and the wheels' faces; the turret's corners first came 3.6 off the Pi box
+(radius 20 to 12). No bosses, vents or camera posts drawn yet. Nothing changes until he picks; the beetle stays the cover meanwhile.
+
+## 2026-12-08: Nut pockets: shallow wells and longer screws
+
+The thick floor's rebuild: its nut pockets (5.9 across the flats, 6 deep) let a screw from above push the nut back out of reach, so it
+didn't catch, and the nuts fell out upside down. **His rule: "a better solution would have been to call for longer screws and a more
+shallow well"**, so a finger holds the nut while the screw starts; the width tighter than 5.9, tried on a test piece first. The floor
+holds and isn't reprinted. The cover's lips already hold their nuts: the slot opens up and the screw comes in sideways, 0.2 of play.
+Lesson: `process/lessons/2026-12-08-a-deep-nut-pocket-pushes-the-nut-away.md`. Also: no brims on the new plate, "the plate us sticking
+very well" (the 11-22 rule, which his words had called skirts).
+
+## 2026-12-08: The cover's rim test
+
+His call: "i guess we can do the rim test". The shell's bottom 16 mm (`builds/twin/mule_cover_rim.py`), cut from the shell and printed
+rim up as the shell prints, comes off as four pieces (the coupling slots run open down through it): the U's test the walls' 0.5 a side
+over his 151 and the back's chin, the strips the side screws into the lips' nuts. Draft, no brim, no supports: 34 min, 30 g. Gate passes;
+predictions `process/checks/predictions/2026-12-08-mule-cover-rim.md`. The 100 mm wheel's nine predictions scored "not printed" (no
+wheel in the K2's history); it waits on where the coupling ends.
+
+## 2026-12-08: The cover on the print gate; the deck stays at 127
+
+The cover had no manifest (only the belly's, superseded 12-06), so the gate wasn't checking it: now
+`process/checks/measures/mule_cover.csv`. He gave the tallest thing on the mule as "about 5-10mm above the top of the duponts going off
+the top of the pi"; the deck's underside is 10.7 over them in the middle, the shield's four screw bosses 6.7. Offered: raise the deck
+about 8, or measure. **His call: the deck stays**: "visually looking through the see through thing on the model i can see there is
+enough space" (his waiver on that row). The shell's first fit on the mule checks it. Still holding the cover: the floor's printed width,
+photos of the mule, the camera's caliper and its cable (the shell can't lift off with it plugged in), the sideways taps and the 0.3 a
+side slip (the rim test first), the 100 mm wheel's unscored predictions, and the cover's own predictions.
+
+## 2026-12-06: The 100 mm wheel drawn on the hex arm's drive
+
+He asked for "pla attachment for the wheels ... you should have the numbers for the hex insert off the arms", to queue parts for next week.
+`builds/twin/mule_wheel_100.py`: a PLA hub carrying arm B's tested joint (pocket 0.15 a side, 2.0 cap, the kit screw), a disc and rim 27
+wide at the kit wheel's inner face, and a TPU tyre (100 across, bore 91 on a 92 seat, two 1.5 lips, eight ribs). 80 g a wheel against the
+kit's 76.5; 56 min of PLA and 4 h 36 m of TPU each. The first draft's inner lip was a solid cone and closed the cup; the overhang reader
+caught it, and a check with that draft as its control now reads the cup open. One wheel first: the tyre's hold is untested. The gate
+blocks on where the coupling's end sits (sheet A): up to 3 nearer the bracket still clears the cover. Page: Mule 100 mm Wheel.
+
+## 2026-12-06: No charge ports on the mule's cover
+
+Asked which plugs and whether he charges in place. **His call: the cover comes off to charge for now**: "its just the mule so it shouldnt
+be to intricate yet its purpose is to solve the numbers we need for the sim really", "and look cool". Nothing drawn; revisit on the real robot.
+
+## 2026-12-06: The cover's nose curved round the 100 mm wheels
+
+He circled the front's lower corner (the straight wall's step at the rim): "make that a curve", then "curve should be behind the wheels so
+they can properly touch a lip". On the kit wheels the middle can't be both closed and behind the wheel (the Pi box stands past the floor and
+the shell lifts straight off). **His call: shape it for "The 100 mm wheels".** The nose's lower front is now an arc round the front axle,
+6 inside the 100 mm tyre (`_nose`, `NOSE_GAP`), from the chamfer down to the rim; the straight wall (`FRONT_Z`) **superseded**. A lip up
+to 50 meets the 100 mm wheels first both ways; on the kit wheels a lip over 7 meets the front first, as before. The page shows the 100 mm
+wheels, with a button for the kit ones. The shell slices 11 h 47 m, 356 g.
+
+## 2026-12-06: The cover's ends closed by shape
+
+He still saw in under the head and tail (the ends were cut open below z 12, `END_OPEN`, now **superseded**). **His call: "you should be
+able to achieve that with a better shape not a cut".** The back curves under along a kit wheel's path, 1.5 inside it, to the floor's end
+(`_chin`, `back_trim`): backing up, the wheel meets a 34 mm step first. The front can't tuck in: the Pi box (259.6) and shelf (260.6) stand
+past the floor's end and the shell lifts straight off, so the front wall comes straight down to the floor's top. On the 100 mm wheels a
+30 mm step meets the wheels first both ways. On the kit wheels, forward, a step over 7 mm meets the shell's low side corners first, as it
+did before. The step check now follows the edge round the wheel as it climbs: the old one read only the first touch and called the open
+shell good for 21 mm, while riding round the wheel the open shell's corners were hit near 7 mm too (an escape of the check, not a print).
+The shell slices 11 h 41 m, 353 g.
+
+## 2026-12-06: The cover's wheel arches closed
+
+He saw into the mule through the arches beside the wheels. They were the beetle's wells (6 round each tyre, 80 across), carried over after
+the sides moved inside the wheels, where only the brass couplings (16 across) pass the wall. **His call: "close those up".** Each is now a
+slot 18 across round its coupling, open down so the shell still lowers on (`SLOT_R`; `WELL_R` as a cut **superseded**). The shell slices
+11 h 34 m, 343 g (was 11 h 11 m, 311). He also raised charge ports on the back: open, waiting on which plugs.
+
+## 2026-12-06: The cover sliced, on the thick floor
+
+He asked for the cover's print time before the next run. Three jobs, Orca draft, no brim: the shell (red) 11 h 11 m, 311 g, deck down;
+the black plates (head, tail, shield, two seam pieces) on one plate 1 h 0 m, 35 g; the tag 34 m, 21 g, with a pause at 3.0 mm to swap to
+white. 12 h 45 m and 367 g in all. The page's "no supports predicted" was wrong: deck down, the back's slope is 6 degrees off flat
+(a 146 x 134 overhang by `overhangs.py`), so the shell slices with tree supports from the bed only, on its outside face. The cover page
+now stands on the thick floor (the belly **superseded**). Not printed; `mule_cover.py cover` writes the print-oriented STLs.
+
+## 2026-12-06: The quarter box comes out
+
+He asked what the middle box was: the quarter box (`coin_box.py`), ballast placed 11-29 on the fit's word that B was tail-heavy. The
+test day's scale read 54.5 % on the Pi end, the balance about 9 mm that way, so the quarters were pulling the wrong way. **His call:
+"Yes, drop it".** `mule_fit.BALLAST` is now empty (the 11-29 setting marked **superseded**) and the box is out of the saved layout, every
+other box where it was. The sim's mule spec still carries the 11-29 mass (2,639 g with the quarters); the test day's route replaces it
+with his 2,100 g.
+
+## 2026-12-06: A thick floor replaces the floor and the belly
+
+Zach: "the plate sags, it bends inwards a bit and kinda folds slightly we need a better bottom for this thing". A beam estimate agrees: the
+2.6 plate spans the 210 between the axles with about 10 N on it and reads 3.4-3.6 mm in the middle at E 2500, and each row of 5.1 holes
+is a hinge. Offered a thick floor or ribs under the old one, **his call: "Thick floor"**.
+
+- `builds/twin/mule_floor_thick.py`: the old floor's top kept exactly (every hole, z 2.6; the check compares the skins), grown down to
+  the belly's bottom (z -6), 8.6 thick; sag 0.09 mm at the weakest row by the same estimate (40x the stiffness). The belly's outline,
+  ledge and lips are built in, so the cover's shell seats and screws on as it did. Ground clearance stays 5.15.
+- **No heat-set inserts** (I first said inserts; his insert plate failed them 11-22, "nut was better"): a 5.9 hex pocket, 6 deep, under
+  every hole, the 2.6 over it, so every screw on the mule keeps its length: the brackets' M3 x 8 into nuts in the pockets (up to an M3 x
+  10 ends inside), the shelf's M3 x 12 up from heads in them. The roofs bridge in two 0.2 steps (a slot, then a square).
+- Checks pass with controls; mesh clean (299 cm3); draft slice 4 h 29 m, 127 g, but the slicer put tree supports in the pockets for the
+  0.4-1.0 ledges of the bridging steps (overhangs.py flags 620 patches, the largest 5.8 mm2). **His call: "Supports off"**: 3 h 58 m,
+  123 g in draft. The gate still holds it on one nut's caliper and the hex arm's four unscored predictions.
+- **Superseded:** the 2.6 floor (`mule_floor.py`, 11-29) and the belly (`mule_cover.belly`, 12-05). Predictions:
+  `process/checks/predictions/2026-12-06-mule-floor-thick.md`.
+
+## 2026-12-06: Bigger wheels, not lower axles, buy back the belly's clearance
+
+The cover's belly took the ground clearance from 11.15 to 5.15. Zach asked whether to leave the cover and print bigger wheels after the
+tests, or keep the wheels and lower them. Compared on the "Mule Wheels" page (`builds/twin/mule_wheels.py`), with the test day's numbers
+(2,100 g, 0.63 N m a motor at stall, 218 rpm free):
+
+- **Lowering tops out near 7 mm** (clearance about 12): the shaft already sits in the steel bracket's lower hole, so it takes printed
+  brackets carrying the full stall torque and every drop, and the gearbox is 8.5 over the floor; past that, a new floor with slots.
+- **Bigger wheels change nothing else.** The cover stays inside the wheels' inner faces (82.25) at any size. 100 mm: 21.4 clearance, a step
+  of about 31 (the sim's ratio, untested), 1.14 m/s free, 50 N push at stall, still above grip (μ 0.6-0.9 a guess, grip unmeasured).
+  Near 120 mm the motor, not grip, starts to set the hill.
+- **Wheels after the sim match:** this week's readings are all on the 67.5 kit wheel; a new wheel afterwards changes one sim input, the radius.
+- **His call: "100 mm".** The cover is unchanged. The wheel's manifest is started (`process/checks/measures/mule_wheel_100.csv`): its hub
+  is the hex arm's (0.15 a side, held at full stall 12-06); the gate holds it on three estimates (where the coupler ends, where the kit
+  tyre's inner face sits, the wheel screw), asked on "Wheel 100: Measure Sheet" (`process/measure-sheets/2026-12-06-wheel-100.html`). **His
+  call on the tread: "TPU tyres on PLA"**, printed apart (TPU 95A, his stock). Loads named: stall through the hex, the robot's weight and drops on the spokes, and each
+  spin in place dragging the tread sideways along the axle.
+
 ## 2026-12-05: All four motors on the mule, first drive on the bench
 
 The mule assembled (motors bolted to the brackets, no wheels), the Pi on wall power, both ESCs on the drive pack's Y-harness. Run
@@ -53,6 +229,54 @@ Then, on his "do both": the crawl numbers and the stop.
   about 10 counts/s per us past 1550 and still straight at 2000. At 2000: **218 rpm, 0.77 m/s** on 67.5 wheels: the listing's
   330 rpm at 12 V scaled to about 8 V. The sim's 330 rpm is 1.5 times fast for this pack. The drive code's cap (1850) gives 141 rpm;
   WASD's 0.60 (about 1750) gives about 100 rpm, 0.35 m/s. Stall torque still unmeasured (the sim's 1.0 N m against the table's 0.22).
+- His calls at the end: "raise both" (the drive's cap to 1000/2000, WASD to 1.0; `bench.py wasd`); a spin in place on the floor, one
+  turn in about 3.7 s (his video). Then an assessment of the whole project and a plan for Sunday: the page "Mule Test Day"
+  (`process/plans/2026-12-06-mule-test-day.html`): eight input tests with predictions written first, the route from bench readings to
+  the sim (inputs, one at a time, replay, predict with a spread, score with one gauge held out), and the cover put back to its
+  requirements with three questions before any sketch (his: "the previous ones were pretty ugly"). Two more lessons:
+  `2026-12-05-direction-by-eye-on-a-spinning-wheel.md`, `2026-12-05-the-first-run-reads-the-plugs.md`.
+- **The cover's references** (his answer to the first question): three working ground robots, a yellow industrial UGV with a red
+  stop button, an olive one with roof rails, a black rover with a camera bar on a short mast
+  (`process/measure-sheets/2026-12-05-cover-references/`). What they share: a slab-sided box, its top edge chamfered at the ends, a
+  flat top deck to mount things on, big exposed wheels outside the body, one strong colour with black trim, a few real-looking
+  details (stop button, rails or handles, lights). The opposite of the 12-02 cute shell and the beetle, which are **superseded** as
+  directions.
+- **Then his colour call: "a mix of yellow and black make it beetle like".** So the beetle comes back as the character and the
+  colours, not the round shell: `builds/twin/mule_cover.py`, a concept for the look (not for the printer), on the "Mule Cover" page.
+  Three prisms intersected (cross-section, side profile, plan), so every face is flat and the wall 2.0 throughout: slab sides, a belt
+  over the wheels as fenders, 45 degree chamfers, a back sloping from the deck's flat (127, over the Pi box) to 110 at the tail, the
+  back corners narrowed as wing-cover tips. Yellow shell as the wing covers; black plates as the head (camera eye, two eye-spots),
+  the pronotum (the shield over the Pi box, vented), the seam down the back and the tail, M3 tapped into PLA bosses. A first try with
+  one wide black plate down a flat deck read as a yellow toaster. Both ends stop at z 12 so a 21 mm step meets the wheels first
+  (forward and backing up; the Pi shelf at 260.6 leaves no room for a skirt at the front). 38 checks pass with controls; the check
+  found the lens module's base standing 1.2 into the front wall (pocketed). Open before any print: what stands on the real mule
+  (wires, plugs, the power bank), the camera's caliper and cable, how the colours print, the sideways screw bosses (untested).
+- **The fenders came off** (his call: "remove the parts that hang over the sides and wheels as they block our ability to put on
+  larger wheels for more future tests"). The cover now stays inside the wheels' inner faces (82.25): slab sides at 78 down to the
+  rim, an arch round each hub, the back corner starting behind the brackets' screw heads. The fender section above is **superseded**
+  and kept in the generator as the control for a new check: nothing within 1 of the inner faces, so a band 130 tall the whole length
+  (a bigger wheel or a track) touches nothing (the fenders reached 960 cm3 into it). 41 checks pass. 156 wide, 386 g with the plates.
+- **Rounded plates and a tag on top** (his: "more rounded shapes over hard corners for the black plates. give it a qr code like
+  pattern that can be printed in another color to fit the top"). Plates now rounded in outline (r 8; the shield's back corners 18)
+  and along their top edges (1.2). The pattern is a real one: AprilTag 36h11 #0 (the robot world's QR code), so the ceiling camera
+  can track the mule for the sim-vs-reality runs. 80 square on the back slope, a black plate with the white standing 0.6 proud: a
+  filament swap at that layer, no multi-colour unit. Bits made by OpenCV 4.6 on the Pi; the tag rendered from the built white layer
+  reads as #0 on the Pi's detector, its mirror image doesn't. A black frame round a thin white ring didn't read at all (the detector
+  took the frame for a second square), so the white runs out to the plate's edge. The seam is now two pieces either side of it.
+  43 checks pass.
+- **He finds the clips at the bottom brittle and wants two pieces, one under, one above**, which also stops the nuts under the floor
+  dragging when it goes over things. His answer on the nuts: "none of the screws should pass nuts very far maybe a mm at most", one or
+  two too long that he'll take out (an estimate). The six clips are **superseded**. Drawn: a belly under the floor (2 plate, rounded,
+  ramped edges) with 4.0 of room for the nuts (2.4 nut + his 1, 0.6 spare), pads up to the floor at its eight screws, and lips outside
+  the floor's edges between the wheels. Belly to floor: M3 x 10 up through the floor's only free lattice holes (7.5 and 22.5, +-22.5;
+  nothing in or over them in the fit's layout) with nuts on top, and the Pi shelf's four feet (their M3 x 12 become x 14); heads
+  flush in counterbores. Shell to belly: four M3 x 6 from outside between the wheels into nuts dropped in slots in the lips. The cost:
+  ground clearance 11.15 -> 5.15. Screws from his kit (memory, not asked again). 56 checks pass.
+- **Colours: he has black, white, grey and red, no yellow, no CFS.** The page shows the shell red, with a switch (grey, white,
+  yellow); his pick is open. **His pick: red** ("red for tonight print the grey floor if you can. if you need more measurements
+  it can wait"). The belly is exported and sliced in grey (1 h 57 m, 76 g, draft, no brim, no supports). The print gate holds it on
+  the desk clamp's unanswered predictions and seven estimates (screw ends, floor width, the back holes, screws on hand, the nut), asked
+  on the "Mule Belly: Measure Sheet" page; it prints once those are in.
 
 ## 2026-12-02: The mule's body becomes a beetle (a concept)
 

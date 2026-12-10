@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Test Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a test plan for the bench and a status read, scanned on a phone at the floor
+   IDEA a lab notebook's test card: each test a numbered entry with its prediction written before the run
+   PICTURE the loop from bench to sim: six stations, tomorrow's station lit
+   COLOUR white, ink, ultramarine for what's planned, a warm red for the gaps, cool grey fields
+   TYPE Spectral 600 for titles, Inter for everything read at the bench
+   LAYOUT title and conclusion over the loop at full width; then one reading column of test cards; phone stacks the loop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5b5f6b,#a3a7b6);--blue:light-dark(#1d2bd8,#8d97ff);--red:light-dark(#c8321e,#ff8a74);--field:light-dark(#eef0f6,#171a2a);--rule:light-dark(#d9dce5,#2a2e44);--ok:light-dark(#1f7a4a,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:18px}
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:st}
+.st{background:var(--field);border-radius:10px;padding:14px 12px 16px;position:relative}
+.st b{display:block;font-size:15px;line-height:1.25;margin-bottom:6px}
+.st span{font-size:13px;color:var(--mute);display:block;line-height:1.4}
+.st i{font-style:normal;font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bottom:8px}
+.st.now{background:var(--blue);color:#fff}
+.st.now span,.st.now i{color:#dfe3ff}
+.st.done{outline:2px solid var(--ok);outline-offset:-2px}
+.st.done i{color:var(--ok)}
+.st:not(:last-child)::after{content:"";position:absolute;right:-9px;top:22px;border:6px solid transparent;border-left-color:var(--mute)}
+.field{background:var(--field)}
+.card{border-top:1px solid var(--rule);padding:22px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px}
+.num{font-family:Spectral,serif;font-size:34px;line-height:1;color:var(--blue)}
+.card h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:400;color:var(--mute);margin-left:8px;white-space:nowrap}
+.rows{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin-top:10px;font-size:15px}
+.rows dt{color:var(--mute);font-weight:600}
+.rows dd{margin:0}
+.pred{background:var(--field);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.pred b{color:var(--blue)}
+.warn{color:var(--red);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.road{display:flex;gap:0;margin:8px 0 22px;border-radius:10px;overflow:hidden}
+.road div{flex:1;padding:12px 10px;font-size:14px;line-height:1.3;background:var(--field);border-right:2px solid var(--bg)}
+.road div:last-child{border-right:0}
+.road .d{background:color-mix(in srgb,var(--ok) 22%,var(--bg))}
+.road .n{background:var(--blue);color:#fff;font-weight:600}
+.road small{display:block;font-size:13px;opacity:.85;margin-top:3px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--field);color:var(--mute);white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--red)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:860px){.loop{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3)::after{display:none}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.road{flex-wrap:wrap}.road div{flex:1 1 30%}}
+@media(max-width:600px){.loop{grid-template-columns:minmax(0,1fr)}.st::after{display:none}.card{grid-template-columns:minmax(0,1fr)}.num{font-size:26px}.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:6px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Mule test day: measure what the sim guessed</h1>
+<p class="lede">The mule drives. Every number the sim used for it (mass, balance, motor strength, grip) is still a guess from a listing or the
+slicer. Sunday's eight tests measure them, in about two hours, run from the Pi while you work at the floor. Next session, the sim gets
+the measured numbers, predicts the gauges, and the bench checks them.</p>
+<p class="meta">Sunday 6 December 2026 · the mule on the floor, the Pi on the phone bank · predictions are written below before any run</p>
+<nav class="nav"><a href="#tests">Tomorrow's tests</a><a href="#sim">How it meets the sim</a><a href="#project">The whole project</a><a href="#week">The week scored</a><a href="#cover">A cover, again</a><a href="#lessons">Today's lessons</a></nav>
+
+<div class="loop" aria-label="From bench to sim in six stations">
+<div class="st done"><i>Done today</i><b>The mule drives</b><span>Four motors, encoders, stop, WASD, speed curve</span></div>
+<div class="st now"><i>Sunday</i><b>Measure the inputs</b><span>Mass, balance, stall, speed, grip, spin, stop</span></div>
+<div class="st"><i>Next session</i><b>Into the sim</b><span>Replace the listing's motor, mass and wheel</span></div>
+<div class="st"><i>Then</i><b>Replay check</b><span>Same commands in the sim; wheel speeds and distance against the logs</span></div>
+<div class="st"><i>Then</i><b>Predict the gauges</b><span>Step, slope, tow, turn space, drift, with a spread, committed first</span></div>
+<div class="st"><i>Then</i><b>Measure and score</b><span>Inside the spread or not; a miss names an input</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="tests">
+<div class="wrap">
+<h2>Tomorrow's tests, in order</h2>
+<p>Each one says what you do, what I run, and what it fixes in the sim. A prediction sits under each, written tonight so the run can
+miss it. Repeat each reading three times: one reading has no spread.</p>
+
+<div class="card"><div class="num">0</div><div>
+<h3>Before anything <span>5 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>Meter on the drive pack: under 7.6 V, charge it first. Tell me which scale came on Wednesday (hanging or kitchen) and its
+top reading. A tape measure and some painter's tape on the floor.</dd>
+<dt>Why</dt><dd>A sagging pack weakens every reading after it. The scale decides how test 3 is rigged.</dd></dl>
+</div></div>
+
+<div class="card"><div class="num">1</div><div>
+<h3>Which wheel is which <span>5 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>Wheels up. Stand at the far end looking at the Pi end. Turn one wheel slowly by hand, the way it rolls toward the Pi:
+front-left, front-right, rear-left, rear-right, one at a time, saying which.</dd>
+<dt>I run</dt><dd>The encoder counter: which column moves and its sign.</dd>
+<dt>Fixes</dt><dd>The encoder names, still the wiring page's from before the Pi end became the front. The drive code and every per-wheel log
+need them right.</dd></dl>
+</div></div>
+
+<div class="card"><div class="num">2</div><div>
+<h3>Weigh it, and find its balance <span>10 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>The whole mule on the scale, as it drives (bank and pack in). Then the Pi end's wheels on the scale and the far end's on a
+book the same height: that reading over the total says where the weight sits along it. Tell me both, and the axle-to-axle length.</dd>
+<dt>Fixes</dt><dd>The sim's mass (2,452 g, from slicer grams and listings) and its balance point. Hills, tow and tipping all ride on these.</dd></dl>
+<div class="pred">Prediction: <b>2.5 to 2.8 kg</b>, and a little over half of it on the Pi end (the Pi box sits over the rear motors).</div>
+</div></div>
+
+<div class="card"><div class="num">3</div><div>
+<h3>Stall pull: how strong a motor really is <span>20 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>One wheel off. The torque arm on that shaft. Hanging scale: its hook in the arm's 50 mm hole, the scale tied down so the
+arm pulls it straight. Kitchen scale: the arm's tooth (75 mm) resting on the pan. Fingers clear: the arm swings if it slips. Then the same
+on one motor of the other side.</dd>
+<dt>I run</dt><dd>That side only: 1700, 1850 and 2000 µs, 2 seconds each, 10 seconds rest between. Then 2000 three times. Never more than
+3 seconds stalled (the motor heats). You read the scale's highest number each time.</dd>
+<dt>Fixes</dt><dd>The single biggest guess: the sim's motor gives 1.0 N·m at the wheel; the seller's table says 0.22 at 12 V, about 0.15 on
+your pack. Push, tow, step and hills all scale with it, and it decides bigger wheels or tracks.</dd></dl>
+<div class="pred">Prediction at 2000 µs, from the seller's table scaled to 8 V: <b>about 0.31 kg</b> on a hanging scale at 50 mm, <b>about
+0.20 kg</b> on a kitchen scale at 75 mm. If the sim were right: 2.0 kg and 1.4 kg.</div>
+</div></div>
+
+<div class="card"><div class="num">4</div><div>
+<h3>Straight runs on the floor <span>20 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>A tape line on the floor, 2.5 m clear ahead. Set the Pi end's front edge on the start line. After each run, mark where
+it stopped: distance along, and how far it ended off the line.</dd>
+<dt>I run</dt><dd>Throttle 0.3, 0.6 and 1.0, two seconds each, three times each. Encoders and the bank's voltage logged.</dd>
+<dt>Fixes</dt><dd>Speed under load (the sim assumed 330 rpm; free-running it's 218), wheel slip (the tape's distance against the encoders'), and
+drift: you saw a small pull to the left, now in millimetres.</dd></dl>
+<div class="pred">Prediction at full: <b>1.1 to 1.4 m</b> in the two seconds (the floor took about a fifth off the bench speed at 1600),
+drift under <b>5 cm</b> over the run.</div>
+</div></div>
+
+<div class="card"><div class="num">5</div><div>
+<h3>Spin in place <span>10 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>A tape cross under its middle. Film from above if you can. After each spin, the widest circle its corners swept (tape
+on the floor at the furthest point a corner reached).</dd>
+<dt>I run</dt><dd>Full steer, no throttle, 3 seconds, three times each way.</dd>
+<dt>Fixes</dt><dd>The turn gauge, the first real gauge to score: the sim read <b>463 mm</b> of turn-around space for this layout (606 on its worst
+wrong build). And how far the centre wanders in a spin.</dd></dl>
+<div class="pred">Prediction: about <b>one turn every 3 to 4 seconds</b> (your video: one in 3.7), a swept circle of <b>350 to 400 mm</b>: the
+mule's own diagonal (about 350) plus its wander. The sim read 463.</div>
+</div></div>
+
+<div class="card"><div class="num">6</div><div>
+<h3>Stopping from full speed <span>10 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>The same tape line. Mark where it is when I cut, and where it stops.</dd>
+<dt>I run</dt><dd>Full throttle for 1.5 s, then the gate locks mid-run (the hard stop), three times. Encoders logged.</dd>
+<dt>Fixes</dt><dd>How it stops for real at 0.7 m/s: the drag brake against a coast. The bench stop (0.26 to 0.51 s) had no floor and no weight.</dd></dl>
+<div class="pred">Prediction: <b>5 to 20 cm</b> after the cut. Over 25 cm and the stop needs a closer look before faster driving.</div>
+</div></div>
+
+<div class="card"><div class="num">7</div><div>
+<h3>Grip: how hard the tyres hold <span>10 min</span></h3>
+<dl class="rows"><dt>You</dt><dd>Gate locked, nothing running. Tie a loop round the floor plate's middle, hook the hanging scale to it, and pull the mule
+<em>sideways</em> (the wheels can't roll that way) slowly until it slides. Read the highest number, three times. Kitchen scale only: tilt a
+board under it sideways until it slides and read the angle on your phone's level.</dd>
+<dt>Fixes</dt><dd>The floor's grip on these tyres. The sim used one friction for every floor; tow, push and the slope gauge hang on it.</dd></dl>
+<div class="pred">Prediction: rubber on varnished wood holds <b>0.6 to 0.9</b> of the weight: about <b>1.5 to 2.4 kg</b> on the scale, or a
+slide past <b>31 to 42°</b>.</div>
+</div></div>
+
+<div class="card"><div class="num">8</div><div>
+<h3>Optional: the Pi on its own pack <span>20 min, with me</span></h3>
+<dl class="rows"><dt>You</dt><dd>The Mini560 from the Pi's pack, as on the wiring page. <span class="warn">Meter its output (5.0 to 5.2 V) before it
+touches the Pi.</span> Then onto the Pi's 5 V pins 2/4 and ground 6/14.</dd>
+<dt>Why</dt><dd>The phone bank holds (4.88 V lowest) but it's taped on. Not needed for the tests above: do it last, or another day.</dd></dl>
+</div></div>
+</div>
+</section>
+
+<section class="band field" id="sim">
+<div class="wrap">
+<h2>How a bench reading reaches the sim</h2>
+<div class="two">
+<div>
+<h3>1 · Measure the inputs, not the results</h3>
+<p>The sim takes numbers in (mass, where it sits, wheel size, motor stall and top speed, the pulse-to-speed curve, grip) and gives gauges
+out. Sunday measures the inputs. Two are done: the wheel (67.5) and the speed curve (218 rpm at 2000 µs, flat from 1550).</p>
+<h3>2 · Put them in, one at a time</h3>
+<p>The mule's model (<code>sim/gauges/mule.py</code>, design B) swaps the listing's motor, mass and 65 mm wheel for the measured ones. Each change
+is rerun alone, so we can see what each one moved.</p>
+<h3>3 · Replay before predicting</h3>
+<p>Feed the sim the exact commands the Pi sent on Sunday and compare wheel speed, distance and spin rate with the encoder logs and your
+tape. This checks the motor and tyre model on easy motions. If the replay misses, a gauge prediction built on it means nothing.</p>
+</div>
+<div>
+<h3>4 · Predict, commit, then measure</h3>
+<p>Rerun the gauges with the measured robot: step height, steepest slope up and down, tow, turn space, drift. Each prediction comes as a range
+from the noisy copies (the same robot built slightly wrong) and is committed before the run. Then the bench: book stacks for the step, a
+board and a phone level for the slope, a sled of weights for the tow.</p>
+<h3>5 · Score it honestly</h3>
+<p>A reading inside the range is a hit. A miss names the input that would explain it; if that input can be measured, measure it, and don't
+tune it to pass. One gauge stays held out, never used to adjust anything, so the last check is a true prediction.</p>
+<p><b>That is the pitch:</b> "the sim said 18 to 24 mm before we tried; it climbed 21." The first gauge you can score is turn space, on
+Sunday.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="project">
+<div class="wrap">
+<h2>The whole project: the robot finally outran the sim's guesses</h2>
+<div class="road">
+<div class="d">Head v2<small>11 print sets, shelved 11-07</small></div>
+<div class="d">Sim and gauges<small>8 gauges, 23,000 designs, parked 11-08</small></div>
+<div class="d">Brain box<small>every part held, 11-29</small></div>
+<div class="n">Mule drives<small>today</small></div>
+<div>Sim meets bench<small>from Sunday</small></div>
+<div>Scorpion body<small>250 mm, tail, cameras</small></div>
+<div>Learned control<small>policies on the robot</small></div>
+</div>
+<div class="two">
+<div>
+<h3>Working</h3>
+<ul>
+<li>A drivable robot in one week from a box of parts: floor, brackets, four motors, encoders on every wheel, a hard stop that holds.</li>
+<li>The loop from the PC to the Pi: tests run and logged over ssh, data back in seconds, the encoders as a measuring tool (they found the
+screw fault).</li>
+<li>Prints land: the floor, shelf and boxes fitted first time, the print gate and caliper-first rule doing their job.</li>
+<li>The decision log and lessons: today's wrong turns are recorded with their reasons.</li>
+</ul>
+</div>
+<div>
+<h3>Not yet</h3>
+<ul>
+<li><span class="warn">No gauge has been checked against the real robot.</span> Every sim result since October rides on a motor about six
+times too strong and a mass from slicer grams.</li>
+<li>Bench time lost to things a minute's look would catch: the channels, a reversed plug, long screws, a direction read by eye.</li>
+<li>Many parked branches: head v2, the arm, tail upgrades, the unibody, inverse design, two body concepts. Parked is fine; they need not
+pull at the next step.</li>
+<li>Loose ends on the mule: the IMU, the power monitor (not on the bus), the stop button, the Pi's own pack, a camera.</li>
+</ul>
+</div>
+</div>
+<p><b>The one priority:</b> the sim-vs-bench match on the mule, gauge by gauge, before any new design or search. It's the pitch, and it tells
+us whether 23,000 simulated designs say anything about real robots.</p>
+</div>
+</section>
+
+<section class="band field" id="week">
+<div class="wrap">
+<h2>The week scored: it rolled, and drove, a day early</h2>
+<p>Week of 30 November, "by Sunday the mule should roll". From the log (no ticks were saved on the plan page):</p>
+<div class="scroll"><table>
+<thead><tr><th>Task</th><th>State</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Numbers (the bracket and motor sheets)</td><td><span class="tag ok">done</span></td><td>11-29, his caliper</td></tr>
+<tr><td>Spin check, encoder counted</td><td><span class="tag ok">done</span></td><td>12-01: 1,300 counts a turn, the 330s</td></tr>
+<tr><td>Floor and shelf printed</td><td><span class="tag ok">done</span></td><td>12-01, no lifted corners; torque arms on the plate</td></tr>
+<tr><td>Assemble</td><td><span class="tag ok">done</span></td><td>12-05, shorter screws after the binding</td></tr>
+<tr><td>Power checked</td><td><span class="tag">half</span></td><td>Motors on the pack; the Pi on a phone bank, not its own pack</td></tr>
+<tr><td>Drive (next week's goal)</td><td><span class="tag ok">done</span></td><td>12-05, WASD to full speed, the Pi end the front</td></tr>
+<tr><td>Weigh</td><td><span class="tag no">open</span></td><td>Sunday, test 2</td></tr>
+<tr><td>Stall pull</td><td><span class="tag no">open</span></td><td>Sunday, test 3</td></tr>
+<tr><td>Bracket coupon test</td><td><span class="tag">folded in</span></td><td>Into the floor print; the real brackets answered it (the screws)</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="cover">
+<div class="wrap">
+<h2>A cover, again: decide what it's for before drawing it</h2>
+<div class="two">
+<div>
+<p>Two bodies were drawn on 12-02: a round, cute shell with eyes and ears, then a smooth beetle with a visor. You turned down the first and
+now find both ugly. Both were drawn from a few words about a look, before saying what the cover has to do, and both put the face at the end
+away from the Pi, which is now the back.</p>
+<h3>What it has to do, from your words so far</h3>
+<ul>
+<li>Keep the wires out of the wheels and hide the wiring.</li>
+<li>Carry a camera at the Pi end (the new front).</li>
+<li>Lift off in one move, with nothing to unplug.</li>
+<li>One continuous piece, no jarring corners; simple, "Star Wars-ish", small-bug feel, the wheels under it.</li>
+<li>Look good enough for the pitch; nobody has asked it to survive a flip yet.</li>
+</ul>
+</div>
+<div>
+<h3>Three questions before any sketch</h3>
+<ol>
+<li><b>Two or three robots or vehicles you think look good</b>, any size, real or film. Pictures beat adjectives; both concepts missed on
+adjectives.</li>
+<li><b>Job first or look first?</b> A plain lid and side skirts now (cable cover, camera mount), styled later, or a styled shell straight
+away.</li>
+<li><b>Does it take a hit?</b> Bumping walls at 0.7 m/s and a fall off a step mean a different wall thickness and clip from a show cover.</li>
+</ol>
+<p>Then three quick directions, side by side in 3D on the real mule, before one is refined.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band field" id="lessons">
+<div class="wrap">
+<h2>Today's lessons</h2>
+<div class="scroll"><table>
+<thead><tr><th>Lesson</th><th>What happened</th><th>From now on</th></tr></thead>
+<tbody>
+<tr><td>A screw tip in the gearbox</td><td>"Loose or won't turn": the bracket screws' tips reached a gear; a quarter turn was the difference</td><td>Check screw length against each tapped hole's depth; use the encoders as a friction meter before redesigning</td></tr>
+<tr><td>Direction by eye on a spinning wheel</td><td>Twice a spinning wheel's direction was read wrong; the front was swapped on one, and it drove backward</td><td>Settle direction with a short floor roll, asked as "which end did it move toward?"</td></tr>
+<tr><td>The first run reads the plugs</td><td>Channel 0 was empty and one plug was reversed: four runs went to nothing</td><td>Before a first run, read each plug's channel and which colour is on the edge pin</td></tr>
+</tbody></table></div>
+<p class="meta">Files: <code>process/lessons/2026-12-05-a-screw-tip-in-the-gearbox.md</code>, <code>…-direction-by-eye-on-a-spinning-wheel.md</code>,
+<code>…-the-first-run-reads-the-plugs.md</code>. Source: <code>process/plans/2026-12-06-mule-test-day.html</code>.</p>
+</div>
+</section>
+
+</body>
+</html>

@@ -120,6 +120,9 @@ six times a part was drawn from something other than the real thing are in `proc
 - **Hardware is geometry.** Put the screw heads, pins, and the real servo and camera solids in the model. Heads on the
   ball's curve jammed it (rev 1). A screw should squeeze its own joint: set 6's screw pulled the gear up against the
   servo (10-10).
+- **A nut pocket is a shallow well a finger can reach** (Zach, 12-08). The thick floor's pockets, 6 deep so every screw kept its
+  length, let the screw push the nut up out of reach, so it didn't catch, and at 5.9 across the flats the nut fell out upside
+  down. Sink the nut about its own thickness, call for longer screws, and size the width on a test piece.
 - **Bearings.** Each race touches only its own kind. The 6809's inner race sat on a fixed ledge (09-27), and the drum's
   hub had sat flush on the deck ring since set 2, found when he called the pan "finicky" (10-04). A shoulder is a sharp step, not a blend.
 - **Gears.** Not at the exact pitch distance: 0.3 off the small gear gave 1.9° of play (09-27).

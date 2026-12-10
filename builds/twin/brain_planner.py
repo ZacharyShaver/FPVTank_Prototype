@@ -69,15 +69,15 @@ def units():
     out.append(unit('pack', 'Pack box (vented)', [part('Box', BOXC, 'box', A['box']), part('Pack', 0x4a78b5, 'part', A['pack']),
                     part('TPU clips', 0xd9604a, 'part', A['under']), part('Top', TOPC, 'top', A['top']),
                     part('Screws', SCREWC, 'part', A['fscrews'].union(A['tscrews']))],
-                    T.SCREWS + [(x, y) for x, y in T.SITES if (x, y) not in T.SCREWS], dict(print=63, part=250),
-                    'Box and top 63 g (slicer); the pack 250 g, from Zeee listings (211-256 g; not weighed)', count=2,
+                    T.SCREWS + [(x, y) for x, y in T.SITES if (x, y) not in T.SCREWS], dict(print=63, part=191.5),   # 12-10 his scale: drive pack 256 / 252, Pi bank 129; both pack boxes take the mean (which box holds which is open); was 250, listings
+                    'Box and top 63 g (slicer); 191.5 g in each: the mean of his drive pack (254, his scale 12-10) and the Pi bank (129); the listings 250 superseded', count=2,
                     holes=PVB.PT.STACK_AT, top_z=T.TOP_Z0 + BX.LID_T))
     print('ESC box...')
     import esc_through as E
     A = E.build()
     out.append(unit('esc', 'ESC box', [part('Box', BOXC, 'box', A['box']), part('ESC', 0x3d6fb0, 'part', A['esc']), part('TPU clip', 0xd9604a, 'part', A['clip']),
                     part('Top', TOPC, 'top', A['top']), part('Screws', SCREWC, 'part', A['fscrews'].union(A['tscrews']))],
-                    E.SITES, dict(print=24, part=55), 'Box and top 24 g (slicer); the ESC 55 g, a guess', count=2,
+                    E.SITES, dict(print=24, part=48), 'Box and top 24 g (slicer); the ESC 48 g, his scale 12-10, with some of its soldered leads (the guess 55 superseded)', count=2,
                     holes=[(x, y) for x, y in BX.ESC_PEGS if x != 0.0], top_z=E.TOP_Z0 + BX.LID_T))      # the middle two hold the clip
     print('PCA box...')
     import pca_through as PC_
@@ -85,7 +85,7 @@ def units():
     case = [part('Your case', 0xd9c39e, 'part', VF=(t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))) for t in (Bo, Lo)]
     out.append(unit('pca', 'PCA9685 box', [part('Box', BOXC, 'box', A['box'])] + case + [part('Plugs (guessed)', 0x3a3d43, 'part', A['plugs']),
                     part('Top', TOPC, 'top', A['top']), part('Screws', SCREWC, 'part', A['fscrews'].union(A['tscrews']))],
-                    PC_.SITES, dict(print=31, part=20), 'Box and top 31 g (slicer); the board and case 20 g, a guess',
+                    PC_.SITES, dict(print=31, part=11), 'Box and top 31 g (slicer); the board 11 g, his scale 12-10 (the guess of 20 with the case superseded)',
                     holes=BX.grid((-30.0, -15.0, 0.0, 15.0, 30.0)), top_z=PC_.TOP_Z0 + BX.LID_T))
     print('Pi box...')
     import pi_through as PI
@@ -97,14 +97,14 @@ def units():
     out.append(unit('pi', 'Pi 5 box', [part('Box (your tested base)', BOXC, 'box', VF=(np.asarray(bx.vertices), np.asarray(bx.faces))),
                     part('Pi 5', 0x2f8a58, 'part', VF=(V, np.asarray(pim.faces))), part('HAT (your 25)', 0x6a9fd8, 'part', hat),
                     part('Dupont plugs (your 55)', 0x3a3d43, 'part', plugs), part('Top', TOPC, 'top', PI.top())],
-                    PI.SCREWS, dict(print=60, part=145), 'Box and top about 60 g (not sliced yet); the stack 145 g, a guess; its plugs stand up through its top, so nothing stacks on it',
+                    PI.SCREWS, dict(print=60, part=98), 'Box and top about 60 g (not sliced yet); the Pi 98 g, his scale 12-10 (the stack guess of 145 superseded); its plugs stand up through its top, so nothing stacks on it',
                     holes=(), top_z=PI.RIM_Z + PI.TOP_T))
     print('ESP32 box...')
     import esp_through as ES
     A = ES.build()
     out.append(unit('esp', 'ESP32 box', [part('Box', BOXC, 'box', A['box']), part('ESP32', 0x2a4a9a, 'part', A['board'].union(A['module']).union(A['usb'])),
                     part('Header and plugs', 0x3a3d43, 'part', A['strips'].union(A['plugs'])), part('TPU clip', 0xd9604a, 'part', A['clip']),
-                    part('Top', TOPC, 'top', A['top'])], ES.SITES, dict(print=15, part=10), 'Box and top 15 g (slicer); the board 10 g, a guess; its plugs stand up through its top',
+                    part('Top', TOPC, 'top', A['top'])], ES.SITES, dict(print=15, part=10), 'Box and top 15 g (slicer); the board 10 g, his scale 12-10 (the guess held); its plugs stand up through its top',
                     holes=(), top_z=ES.TOP_Z0 + BX.LID_T))
     print('IMU cradle...')
     import imu_through as IM

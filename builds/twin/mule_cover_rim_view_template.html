@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Cover Rim Test</title>
+<meta name="claude:search" content="A 3D shop sheet for a 3D-printed test piece: the bottom band of a robot cover, in four red pieces, shown on the robot's grey floor and as it lies on the printer's bed. Turn and zoom the model, lift the pieces off, and read the guessed numbers and how each piece is tested.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  work: a shop sheet, like the Mule Cover and Mule Thick Floor pages
+   IDEA   a test fixture on the bench: the shell's bottom band, cut off and tried on the real floor before the long print
+   PICTURE the four red pieces on the grey floor, the couplings through their slots; a second spot shows them on the bed, rim up
+   COLOUR the shop pages' grey-green, the pieces in the red he's printing, the floor grey, steel for screws and motors
+   LAYOUT model on top; figures under it; guessed numbers and his questions side by side; what each piece tests */
+:root {
+  --bg: #f0f2ef; --panel: #ffffff; --ink: #1d2622; --muted: #5a6761; --line: #d4dbd6;
+  --accent: #2d6f9a; --red: #c8312b; --ok: #2f7d4f; --ask: #b4471b; --test: #7a55b8; --scene: #e4ebe7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --red: #ec6a5e;
+  --ok: #6cc28f; --ask: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131917; --panel: #1b2320; --ink: #e3ebe7; --muted: #98a8a0; --line: #2b3632; --accent: #6fb3dd; --red: #ec6a5e;
+  --ok: #6cc28f; --ask: #ec8a5e; --test: #a688db; --scene: #18201d; color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); overflow-x: clip; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header h1 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 600; margin: 0; line-height: 1.1; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); max-width: 74ch; }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; height: clamp(340px, 60vh, 600px); }
+#c { width: 100%; height: 100%; display: block; touch-action: none; }
+.views { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 60%; }
+.views button, .tog button { font: 500 14px var(--sans); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 8px 12px; min-height: 40px; border-radius: 4px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tog button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.caption { position: absolute; top: 10px; left: 12px; max-width: min(38%, 360px); font-size: 14px; background: color-mix(in srgb, var(--panel) 88%, transparent); padding: 6px 9px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: -8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 10px; }
+.figs div { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; }
+.figs b { display: block; font: 600 clamp(1.2rem, 2.6vw, 1.45rem) var(--mono); white-space: nowrap; }
+.figs span { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+section h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 8px; }
+section p { margin: 0 0 8px; max-width: 74ch; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 13px; }
+td.n { font-family: var(--mono); white-space: nowrap; }
+.tag { font: 500 12px var(--sans); padding: 2px 6px; border-radius: 3px; white-space: nowrap; border: 1px solid currentColor; }
+.tag.ask { color: var(--ask); } .tag.test { color: var(--test); } .tag.m { color: var(--ok); }
+dl { margin: 0; display: grid; gap: 10px; } dt { font-weight: 600; } dd { margin: 2px 0 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } .caption { max-width: 70%; } .tog { max-width: 100%; top: auto; bottom: 60px; } }
+@media (max-width: 600px) { table { font-size: 13px; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mule Cover Rim Test: the shell's bottom 16 mm, tried on the floor first</h1>
+    <p>The cover's shell is a 12-hour print that has to drop over the thick floor with 0.5 mm a side. This is that shell's bottom band,
+    cut from the same model and printed rim up the way the shell prints, so it shrinks the same way. The slots round the wheel couplings
+    run open at the bottom, so it comes off the bed as four pieces. Drag to turn, scroll or pinch to zoom.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="3D model of the four rim test pieces on the mule's thick floor, and on the printer's bed"></canvas>
+    <div class="caption" id="cap">Loading the model…</div>
+    <div class="tog">
+      <button id="t-lift" aria-pressed="false">Lift the pieces off</button>
+      <button id="t-mot" aria-pressed="true">Motors and couplings</button>
+    </div>
+    <div class="views" id="views"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>the rim test, four pieces</span>
+    <span><i style="background:#8d9399"></i>the thick floor (printed 12-06)</span>
+    <span><i style="background:#c9cdd2"></i>side screws and nuts</span>
+    <span><i style="background:#b8bec6"></i>brackets, motors, couplings</span>
+  </div>
+
+  <div class="figs">
+    <div><b>34 min</b><span>30 g, red PLA, draft, no brim, no supports</span></div>
+    <div><b>0.5 a side</b><span>152 inside over your 151 across the floor, less the band's own shrink</span></div>
+    <div><b>16 mm</b><span>tall: the rim, the 6.6 that overlaps the floor's sides, the lips to their tops</span></div>
+    <div><b>4 pieces</b><span>a front U, a back U, two side strips</span></div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2>Every guessed number, to OK or measure</h2>
+      <div class="scroll"><table>
+        <tr><th>What</th><th>Drawn</th><th>From</th><th></th></tr>
+        <tr><td>Floor across its sides</td><td class="n">151</td><td>your caliper, 12-08 (the model's 151.4)</td><td><span class="tag m">yours</span></td></tr>
+        <tr><td>How much the band shrinks</td><td class="n">unknown</td><td>what this print finds out: the floor came out 0.26 % small</td><td><span class="tag test">this test</span></td></tr>
+        <tr><td>Side holes, printed sideways</td><td class="n">3.5</td><td>3.5 passes an M3 when printed vertical (11-11); sideways is new</td><td><span class="tag test">this test</span></td></tr>
+        <tr><td>Floor's bottom lip</td><td class="n">about 153.4</td><td>your eye past the caliper's 6 in (156 drawn); the rim stands on it either way</td><td><span class="tag ask">estimate</span></td></tr>
+        <tr><td>Floor's length</td><td class="n">10.8 in?</td><td>your reading against 250 drawn: open for the shell; each U here sits on its own end, so this test doesn't need it</td><td><span class="tag ask">open</span></td></tr>
+        <tr><td>Nut slots in the lips</td><td class="n">5.9</td><td>loose (12-08), but the slot opens up and the screw comes in from the side: 0.2 of play</td><td><span class="tag m">tested</span></td></tr>
+        <tr><td>Side screws</td><td class="n">M3 x 6 to 10</td><td>any length in that range reaches the nut</td><td><span class="tag m">yours</span></td></tr>
+      </table></div>
+    </section>
+    <section>
+      <h2>Your four questions</h2>
+      <dl>
+        <dt>How does it get on?</dt>
+        <dd>Each U straight down over its end of the floor. Each strip against its side with its rim on the bottom lip, a nut dropped into each lip's slot from above, an M3 driven in from outside.</dd>
+        <dt>What holds it?</dt>
+        <dd>The U's: only their walls round the floor (they're test pieces). The strips: two screws each into the lips' nuts.</dd>
+        <dt>Why does it go this way?</dt>
+        <dd>Cut from the shell itself and printed the shell's way up, so a fit or a miss here is the shell's. Tall enough to reach past the lips' tops at 10.</dd>
+        <dt>Upside down?</dt>
+        <dd>The U's fall off; the strips hang on their screws, and a nut with a screw through it can't leave its slot.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <section>
+    <h2>What each piece tells the shell</h2>
+    <p><b>Front U</b> (the 4 mm wall): does it go down by hand, and how much side-to-side play once on? Tight means the shell's inside widens before it prints.
+    <b>Back U</b>: does its chin pass the floor's back end without catching? <b>Side strips</b>: does each screw catch its nut without you holding the nut,
+    and does the rim sit on the lip along its length? It supersedes nothing; the shell still waits on the camera and on photos of the wires.</p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const canvas = document.getElementById('c'), cap = document.getElementById('cap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 6000); camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5550, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-300, -350, 500); scene.add(sun);
+const low = new THREE.DirectionalLight(0xffffff, 0.35); low.position.set(200, 300, -400); scene.add(low);
+const mat = (color, o) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide }, o || {}));
+const metal = { metalness: 0.6, roughness: 0.35 };
+const BED_Y = 380;
+const groups = { floor: new THREE.Group(), pieces: new THREE.Group(), motors: new THREE.Group(), bed: new THREE.Group() };
+Object.values(groups).forEach(g => scene.add(g));
+groups.bed.position.set(125, BED_Y, -30);
+
+const VIEWS = [
+  ['On the floor', [470, -430, 300], [125, 0, 0], 'The four pieces where the shell will sit: the U\'s over each end, the strips along the sides, screwed into the floor\'s lips.'],
+  ['Front U', [420, -170, 90], [255, 0, 0], 'The front U over the floor\'s Pi end: its sides drop over the floor\'s sides with 0.5 a side; its rim stands on the bottom lip.'],
+  ['Back U', [-200, -160, 80], [0, 0, 0], 'The back U: its chin curves under toward the floor\'s back end and passes it 0.5 off.'],
+  ['Side screws', [95, -260, 40], [95, -76, 4], 'A side strip at a lip: the screw comes in from outside through the strip into a nut dropped in the lip\'s slot.'],
+  ['On the bed', [125, BED_Y - 330, 260], [125, BED_Y, -25], 'As it prints: rim up, the cut face down, the four pieces where they were cut. 283 x 156 on the 300 bed.'],
+];
+const viewsEl = document.getElementById('views');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fly = null;
+function go(i) {
+  const [, pos, tgt, text] = VIEWS[i];
+  viewsEl.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  cap.textContent = text;
+  if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+  fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...pos), q1: new THREE.Vector3(...tgt) };
+}
+VIEWS.forEach(([lab], i) => { const b = document.createElement('button'); b.textContent = lab; b.addEventListener('click', () => go(i)); viewsEl.appendChild(b); });
+camera.position.set(...VIEWS[0][1]); controls.target.set(...VIEWS[0][2]);
+function toggle(id, on) { const b = document.getElementById(id); b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); on(v); }); }
+toggle('t-lift', v => { groups.pieces.position.z = v ? 30 : 0; cap.textContent = v ? 'Lifted 30: the slots round the couplings run open at the bottom, so each piece lowers straight on.' : 'Seated: rims on the floor\'s bottom lip.'; });
+toggle('t-mot', v => { groups.motors.visible = v; });
+
+function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(size); ro.observe(canvas); size();
+function frame(now) {
+  if (fly) { const t = Math.min(1, (now - fly.t0) / 800), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (t >= 1) fly = null; }
+  scene.background = new THREE.Color(css('--scene'));
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+(async () => {
+  const res = await fetch('mule_cover_rim_mesh.json');
+  const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; cap.textContent = 'Loading the model… ' + (got / 1e6).toFixed(1) + ' MB'; }
+  const D = JSON.parse(await new Blob(parts).text());
+  const dec = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0)).buffer;
+  const geo = (p, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(dec(p)), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(dec(i)), 1)); g.computeVertexNormals(); return g; };
+  const add = (k, m, g) => g.add(new THREE.Mesh(geo(...D.mesh[k]), m));
+  const red = mat(0xc8312b);
+  add('floor', mat(0x8d9399), groups.floor); add('screws', mat(0xc9cdd2, metal), groups.pieces);
+  for (let i = 0; i < 4; i++) add('piece' + i, red, groups.pieces);
+  for (const k of ['brackets', 'motors', 'shafts', 'couplings']) add(k, mat(k === 'couplings' ? 0xb08d57 : 0xb8bec6, metal), groups.motors);
+  add('bed', red, groups.bed);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(300, 300, 1), mat(0x3a3f44, { roughness: 0.9 })); plate.position.z = -0.5; groups.bed.add(plate);
+  go(0);
+})().catch(e => { cap.textContent = 'The model didn’t load (' + e.message + '); the numbers below still hold.'; });
+}
+</script>
+</body>
+</html>

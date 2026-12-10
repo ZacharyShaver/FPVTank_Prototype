@@ -18,3 +18,17 @@ the pocket; the reaction is the scale's push on the tooth 75 out, bending the ar
 | 6 | That steady number | 0.4 to 0.8 kg (0.3 to 0.6 N m) | 50 % | the 1400 run's 0.116 N m at a fifth of the throttle range; a stalled brushed motor's push rises with the throttle, short of linear at the top (the pack sags) |
 | 7 | The same stall three times | within 15 % of each other | 70 % | the pack steady; the motor cooled between |
 | 8 | After the three stalls | no new play on the hex; the flats not rounded | 70 % | the hex spreads the load over six faces 6 long |
+
+## Scored 2026-12-06 (test day, the arm on the front-left coupling)
+
+| # | Result |
+|---|---|
+| 5 | **Pass**: the arm held at full power, six runs: its shaft moved 18, -8, -9, then 0, 1, 0 counts while the free rear-left turned 13,000+ |
+| 6 | **Just over**: "first topped out at 838, second 870" (Zach), 0.62-0.64 N m, against 0.4-0.8 kg predicted. The first set "around 800" |
+| 7 | **Pass** on the two read: 838 and 870 are within 4 %; the third run not read (the phone app won't send videos that long) |
+| 2 | not tested: he used arm B, "didnt realize they were different" (Zach 12-06); arm A untried |
+
+| 1 | **Pass**: "hex arm printed clean" (Zach 12-06) |
+| 3 | **Pass**: "arm slid on clean" (arm B, 0.15 a side) |
+| 4 | **Pass, with a note**: "screw is slightly curved going up so it wasnt exactly flat but it did push it in flat". The wheel's screw is slightly bent; the cap still pulled down flat |
+| 8 | **Pass**: "no rounding as far as i can tell", after the six full-power stalls |

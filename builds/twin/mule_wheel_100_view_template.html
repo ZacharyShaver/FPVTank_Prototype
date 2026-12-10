@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule 100 mm Wheel</title>
+<style>
+:root { --bg:#f4f5f2; --panel:#fff; --ink:#1d2622; --muted:#5a6761; --line:#d4dbd6; --ok:#2f7d4f; --est:#b4471b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#131917; --panel:#1b2320; --ink:#e3ebe7; --muted:#98a8a0; --line:#2b3632; --ok:#6cc28f; --est:#ec8a5e; color-scheme: dark; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 40px; display:grid; gap:16px; }
+h1 { font-size:1.45rem; margin:0; } h2 { font-size:1.05rem; margin:0 0 6px; } p { margin:0 0 6px; max-width:72ch; }
+.muted { color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; }
+#view { width:100%; height:min(62vh, 520px); display:block; border-radius:4px; background:#e9ecee; touch-action:none; }
+@media (prefers-color-scheme: dark) { #view { background:#20282a; } }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+button { font:inherit; font-size:14px; padding:6px 12px; border-radius:5px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+button.on { border-color:var(--ink); font-weight:600; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+.ok { color:var(--ok); font-weight:600; } .est { color:var(--est); font-weight:600; }
+ul { margin:0; padding-left:20px; display:grid; gap:5px; }
+.tbl { overflow-x:auto; }
+.ask { border-left:3px solid var(--est); padding-left:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The mule's 100 mm wheel</h1>
+    <p class="muted">A PLA hub that drives on the brass coupling's hex, the same pocket, cap and screw as the hex torque arm that held six
+    full-power stalls. A TPU tyre is stretched onto it. The wheel is 100 across and 27 wide, like the kit wheel, and sits at the kit wheel's inner face,
+    so the cover's nose curve fits it. 80 g a wheel against the kit's 76.5.</p>
+  </header>
+
+  <section class="card">
+    <canvas id="view"></canvas>
+    <div class="bar">
+      <button id="bOn" class="on">On the mule</button>
+      <button id="bCut">Cut through the axle</button>
+      <button id="bKit">Kit wheel instead</button>
+      <button id="bSee">See through the cover</button>
+      <button id="bReset">Reset view</button>
+    </div>
+    <p class="muted" style="margin-top:6px">Drag to turn, pinch or scroll to zoom. The front-left corner (the Pi end). Grey: the hub. Black: the tyre.
+    Brass: the coupling. Dark: the kit screw. Blue: the motor. Light grey: the bracket. Red: the cover. Grey slab: the thick floor.</p>
+  </section>
+
+  <section class="card">
+    <h2>Before you print</h2>
+    <div class="ask">
+      <p><b>Print one wheel first, hub and tyre, and try it on one corner?</b> How the tyre holds is new. It is a TPU ring with a bore 1 under the seat,
+      lipped on both edges and keyed by eight ribs. Nothing like it has been on the bench. The hub's drive is the tested arm's.</p>
+      <p><b>Where does the coupling's end sit?</b> I took it 18 out from the bracket's face (sheet letter A, an estimate). If it sits further out, the wheel
+      just moves out with it. If it is more than 3 nearer the bracket, the hub's boss reaches the cover's side (the check reads 3.25 of room). One caliper
+      reading tonight during the teardown settles it.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Printing it</h2>
+    <div class="tbl"><table>
+      <tr><th>Piece</th><th>One</th><th>Four</th><th>How</th></tr>
+      <tr><td>Hub</td><td>56 min, 33 g</td><td>about 3 h 45 m</td><td>draft PLA, outer face down, no brim. One tree support inside the screw-head bore, which is open to the face: push it out with a screwdriver</td></tr>
+      <tr><td>Tyre</td><td>4 h 36 m, 37 g</td><td>about 18 h 25 m</td><td>TPU from the side spool, on its edge, 6 walls (solid), no supports, no brim</td></tr>
+    </table></div>
+    <p class="muted" style="margin-top:6px">The tyre is the slow part: TPU runs at 2 mm3/s. Four tyres are a day of printing, so one tyre first.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your four questions</h2>
+    <ul>
+      <li><b>How does it get in?</b> The tyre goes on first, at the bench. Push it over the inner lip, which has a 45 degree lead-in, with its grooves over the ribs,
+      until it sits on the outer lip. Warm water softens TPU if it fights. Then the old wheel's screw comes out and the kit wheel comes off, leaving the coupling.
+      The hub slides on over the round collar and onto the hex until its cap meets the coupling's end. The kit screw goes in through the bore in the outer face.</li>
+      <li><b>Why this way?</b> The hex and its 0.15 pocket held 0.63 N m six times on the arm. The width and the inner face are the kit wheel's, so the cover,
+      brackets and nose curve all stay as they are.</li>
+      <li><b>What holds it?</b> Turning: the hex. Sliding off: the kit screw through the 2.0 cap, as on the arm. Pushing in: the cap on the coupling's end.
+      The tyre: stretched 1 mm on its diameter, both lips stop it sliding sideways, and the ribs stop it slipping round.</li>
+      <li><b>Upside down?</b> Nothing changes. Upside down, the mule sits on its cover.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Every number it rests on</h2>
+    <div class="tbl"><table>
+      <tr><th>Number</th><th>Value</th><th>From</th><th></th></tr>
+      <tr><td>Hex across its flats, its length, collar</td><td>12, 6, 12 across</td><td>your caliper, 12-06</td><td class="ok">measured</td></tr>
+      <tr><td>Pocket over the hex</td><td>0.15 a side</td><td>arm B: six full-power stalls, "slid on clean", "no rounding" (12-06)</td><td class="ok">tested</td></tr>
+      <tr><td>Cap, screw hole</td><td>2.0, 4.5</td><td>the arm: the kit screw "did push it in flat"</td><td class="ok">tested</td></tr>
+      <tr><td>Wheel 100 across, TPU on PLA</td><td>100, 27 wide</td><td>your pick, 12-06; the width is the kit wheel's caliper</td><td class="ok">your word</td></tr>
+      <tr><td>Where the coupling's end sits</td><td>18 out from the bracket face</td><td>the coupling's 18 length, if it starts at the face (sheet A)</td><td class="est">estimate: up to 3 nearer still fits</td></tr>
+      <tr><td>Kit screw's head</td><td>under 12 across</td><td>an M4 pan head is 7 to 8; the bore is 12 (sheet C3)</td><td class="est">estimate, with room</td></tr>
+      <tr><td>Tyre's hold: 1 mm stretch, 1.5 lips, 8 ribs 2 x 0.8</td><td></td><td>my picks; nothing like it has been tested</td><td class="est">under test</td></tr>
+      <tr><td>The cap's two bridging layers over the bore</td><td>0.2 each</td><td>the thick floor's pockets, printing now; Orca supports it anyway</td><td class="est">under test</td></tr>
+      <tr><td>Disc 2.4, rim 2.4, boss 22 round, six windows</td><td></td><td>my picks; the boss keeps 3.9 of wall past the hex corners</td><td>picked</td></tr>
+    </table></div>
+    <p class="muted" style="margin-top:8px">24 checks pass, each zero with a control. The coupling sits in the pocket (a hex 0.01 bigger reads tight; 0.2 further in hits the cap).
+    The screw passes (a 4.6 reads tight). Every hole keeps its wall. The cup is open (the first draft's lip was a solid disc that closed it, and the control reads that).
+    The tyre seats between the lips (0.5 wider hits). The cover clears by 3.25 (a wheel 8 further in hits it), and the brackets, heads, motors, floor and shelf clear by 9.8 or more.</p>
+  </section>
+
+  <section class="card">
+    <h2>The loads</h2>
+    <ul>
+      <li><b>Drive torque</b>, up to about 0.63 N m at a stall: the hex, on six brass flats. Tested on the arm.</li>
+      <li><b>A spin on the spot</b> pushes the tyre sideways: the lips take it. Untested.</li>
+      <li><b>Hard starts</b> try to turn the tyre on the hub: the ribs take it. Untested.</li>
+      <li><b>A drop or a kerb</b> hits the rim through 4 of TPU: the disc and rim, both 2.4 of PLA. A prediction, not a check.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>What it supersedes</h2>
+    <p>The kit wheels, once all four are on. Keep their screws: the hub uses them. The mule then sits 16 higher off the ground (the ground 27.4 under the floor against 11.15).</p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>/*DATA*/</script>
+<script>
+(function () {
+  const canvas = document.getElementById('view');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 1, 3000);
+  camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(150, -200, 250); scene.add(sun);
+  const root = new THREE.Group(); scene.add(root);
+  function dec(b64, T) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); }
+  const meshes = {};
+  for (const [name, [[v, f], colour]] of Object.entries(window.PARTS)) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(dec(v, Float32Array), 3));
+    g.setIndex(new THREE.BufferAttribute(dec(f, Uint32Array), 1));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.6, metalness: name === 'coupling' ? 0.4 : 0.05, side: THREE.DoubleSide }));
+    root.add(m); meshes[name] = m;
+  }
+  const c = window.META.centre;
+  const controls = new THREE.OrbitControls(camera, canvas);
+  const home = () => { camera.position.set(c[0] + 110, c[1] - 190, c[2] + 110); controls.target.set(c[0] - 10, c[1] + 20, c[2]); controls.update(); };
+  home();
+  const sets = {
+    on: ['hub', 'tyre', 'coupling', 'motor', 'brackets', 'shell', 'floor'],
+    cut: ['hub_cut', 'tyre_cut', 'coupling', 'screw', 'motor', 'brackets', 'shell', 'floor'],
+    kit: ['kit', 'coupling', 'motor', 'brackets', 'shell', 'floor']
+  };
+  function mode(k) {
+    for (const [n, m] of Object.entries(meshes)) m.visible = sets[k].includes(n);
+    for (const [b, kk] of [['bOn', 'on'], ['bCut', 'cut'], ['bKit', 'kit']]) document.getElementById(b).classList.toggle('on', k === kk);
+  }
+  mode('on');
+  document.getElementById('bOn').onclick = () => mode('on');
+  document.getElementById('bCut').onclick = () => mode('cut');
+  document.getElementById('bKit').onclick = () => mode('kit');
+  document.getElementById('bSee').onclick = (e) => {
+    const on = !e.target.classList.contains('on'); e.target.classList.toggle('on', on);
+    meshes.shell.material.transparent = on; meshes.shell.material.opacity = on ? 0.3 : 1;
+  };
+  document.getElementById('bReset').onclick = home;
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', size); size();
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+})();
+</script>
+</body>
+</html>

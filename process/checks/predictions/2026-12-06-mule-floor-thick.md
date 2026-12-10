@@ -20,3 +20,31 @@ crush and the hex walls take in torque as the screws are tightened; the shelf's 
 | 7 | The sag: a straight edge along the floor between the axles, every box on | no gap a sheet of paper (0.1) can't fill; the old plate visibly more | 70 % | the beam estimate, 0.09 against 3.4 mm, E 2500 a guess for both |
 | 8 | The 15 and 30 cm gauge drops | no crack from a bracket hole or a pocket | 70 % | 8.6 of slab against 2.6; untested |
 | 9 | Ground clearance under the middle | 5 to 6 mm | 85 % | the floor's bottom at the belly's; the wheels unchanged |
+
+## First attempt, stopped by Zach (2026-12-06)
+
+Stopped after the first layer: "the hex marks had a few that didnt come out cleanly with some parts of them leaving residue or dragged
+and deformed". The nut pockets' outlines on the first layer smeared, not the slab: no lifting ("it was a massive pain to get off of
+there"). He reran the printer's full calibration from its own screen, which "usually fixes things like that", and restarted it.
+Row 1 is scored on the second attempt.
+
+## Scored 2026-12-06 (the second attempt, off the bed)
+
+| # | Result |
+|---|---|
+| 1 | **Pass**: "floor came out super clean, no lifting anywhere perfect print imo" (Zach) |
+| 2 | **Pass**: "super clean"; the nuts seat, so no droop in the pockets stops them. The two-step bridge works on the K2 |
+| 3 | **Pass on the fit**: "The hex nuts fit in well also". Whether a nut turns with a screw driven in: not tested yet, the brackets go on in tonight's rebuild |
+| 4 | not tested yet: the brackets go on in tonight's rebuild |
+| 5 | not tested yet: the shelf goes on in tonight's rebuild |
+| 6 | not tested yet: the boxes go on in tonight's rebuild |
+| 7 | not tested yet: the straight edge needs every box on, after the rebuild |
+| 8 | not tested yet: the gauge drops come after the rebuild |
+| 9 | not tested yet: needs the mule on its wheels, after the rebuild |
+
+## Scored 2026-12-08 (the rebuild, his report)
+
+| # | Result |
+|---|---|
+| 3 | **Fail on the hold**: "it was sligltly too large as well, causing the nut to fall out when upside down". The turn wasn't seen, but "the nuts could also strip the hex shape although it doesnt matter much for stabulity as it does for ever getting that nut out" (Zach) |
+| 4 | **Held, but a fail on assembly**: the pocket was too deep. "when the screw goes on on top it pushes the nut back. that causes it not to catch and headaches with pushing it in with the back of another piece. if it were more shallow my finger could hold it in place" (Zach). His fix: "longer screws and a more shallow well" |

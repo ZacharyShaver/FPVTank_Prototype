@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule Belly: Measure Sheet</title>
+<style>
+:root { --bg:#f4f5f2; --panel:#fff; --ink:#1d2622; --muted:#5a6761; --line:#d4dbd6; --ask:#b4471b; --have:#2f7d4f; --part:#9aa3ad; --belly:#5d646b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#131917; --panel:#1b2320; --ink:#e3ebe7; --muted:#98a8a0; --line:#2b3632; --ask:#ec8a5e; --have:#6cc28f; --part:#6f7780; --belly:#a3abb3; color-scheme: dark; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 18px max(14px, env(safe-area-inset-left)) 40px; display:grid; gap:18px; }
+h1 { font-size:1.5rem; margin:0; } h2 { font-size:1.05rem; margin:0 0 6px; }
+p { margin:0 0 6px; max-width:70ch; } .muted { color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px; }
+svg { width:100%; height:auto; display:block; }
+svg text { font: 12px "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+svg .lbl { font-weight:700; fill: var(--ask); font-size:15px; }
+svg .have { fill: var(--have); }
+.figs { display:grid; grid-template-columns: 1fr 1fr; gap:12px; } @media (max-width:640px) { .figs { grid-template-columns:1fr; } }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+td.l { font-weight:700; color:var(--ask); width:2em; }
+.tbl { overflow-x:auto; }
+ul { margin:0; padding-left:20px; display:grid; gap:6px; }
+code { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mule Belly: what to measure</h1>
+    <p class="muted">The cover's lower piece, a grey plate under the floor (1 h 57 m, 76 g, sliced and ready). Answer by letter: "A 3.2, B photo, C yes ...".
+    Nothing here is urgent: it prints when these are in.</p>
+  </header>
+
+  <section class="card">
+    <h2>The floor from underneath (the Pi end to the right)</h2>
+    <svg viewBox="0 0 640 380" role="img" aria-label="The floor seen from below, with the bracket nuts, the shelf feet, the four back holes and the width to measure">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ask)"/></marker></defs>
+      <!-- floor 250 x 139.5 at 2.2 px/mm, origin (45, 35) -->
+      <rect x="45" y="35" width="550" height="307" rx="7" fill="none" stroke="var(--part)" stroke-width="2"/>
+      <text x="320" y="368" text-anchor="middle" class="muted">back end (x 0) ... the Pi end, the front (x 250)</text>
+      <!-- the belly's outline, dashed: 250 x 156 -->
+      <rect x="45" y="17" width="550" height="343" rx="17" fill="none" stroke="var(--belly)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="600" y="14" text-anchor="end" fill="var(--belly)">belly (dashed), 156 wide</text>
+      <!-- bracket nuts: x 4.9, 35, 214.9, 245.1 ; y +-37.8, +-62 -->
+      <g fill="var(--part)">
+        <circle cx="56" cy="51" r="6"/><circle cx="122" cy="51" r="6"/><circle cx="56" cy="105" r="6"/><circle cx="122" cy="105" r="6"/>
+        <circle cx="56" cy="272" r="6"/><circle cx="122" cy="272" r="6"/><circle cx="56" cy="325" r="6"/><circle cx="122" cy="325" r="6"/>
+        <circle cx="518" cy="51" r="6"/><circle cx="584" cy="51" r="6"/><circle cx="518" cy="105" r="6"/><circle cx="584" cy="105" r="6"/>
+        <circle cx="518" cy="272" r="6"/><circle cx="584" cy="272" r="6"/><circle cx="518" cy="325" r="6"/><circle cx="584" cy="325" r="6"/>
+      </g>
+      <text x="89" y="135" text-anchor="middle" class="muted">bracket nuts</text>
+      <!-- shelf feet: x 187.5, 202.5, y +-37.5 -->
+      <g fill="none" stroke="var(--have)" stroke-width="2">
+        <circle cx="457" cy="106" r="6"/><circle cx="490" cy="106" r="6"/><circle cx="457" cy="271" r="6"/><circle cx="490" cy="271" r="6"/>
+      </g>
+      <text x="473" y="160" text-anchor="middle" class="have">shelf feet: M3 x 12 now, x 14 later (E)</text>
+      <!-- rear free holes: x 7.5, 22.5 ; y +-22.5 -->
+      <g fill="none" stroke="var(--ask)" stroke-width="2.5">
+        <circle cx="62" cy="139" r="7"/><circle cx="95" cy="139" r="7"/><circle cx="62" cy="238" r="7"/><circle cx="95" cy="238" r="7"/>
+      </g>
+      <text x="108" y="193" class="lbl">C</text><text x="124" y="193">these four holes: empty?</text>
+      <!-- D width -->
+      <line x1="300" y1="38" x2="300" y2="339" stroke="var(--ask)" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <text x="308" y="200" class="lbl">D</text><text x="324" y="200">floor width, edge to edge, mid-length</text>
+      <text x="240" y="300" class="lbl">B</text><text x="256" y="300">a photo of this side; anything else hanging here?</text>
+    </svg>
+  </section>
+
+  <div class="figs">
+    <section class="card">
+      <h2>A: how far down, at the worst screw</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Side view: floor, nut and screw end, measured from the floor's underside down">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ask)"/></marker></defs>
+        <rect x="20" y="40" width="260" height="18" fill="var(--part)"/><text x="26" y="34">floor (2.6)</text>
+        <rect x="120" y="58" width="44" height="28" fill="var(--muted)"/><text x="170" y="78">nut 2.4</text>
+        <rect x="136" y="86" width="12" height="14" fill="var(--muted)"/><text x="154" y="98">screw end</text>
+        <line x1="20" y1="134" x2="280" y2="134" stroke="var(--belly)" stroke-width="3" stroke-dasharray="6 4"/><text x="26" y="152" fill="var(--belly)">belly's top: 4.0 under the floor</text>
+        <line x1="100" y1="58" x2="100" y2="100" stroke="var(--ask)" stroke-width="1.5" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+        <text x="80" y="84" class="lbl">A</text>
+      </svg>
+      <p class="muted">After the too-long ones are out. Your "maybe a mm past the nut" makes this about 3.4.</p>
+    </section>
+    <section class="card">
+      <h2>F: one M3 nut</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="An M3 nut, measured across two flat sides">
+        <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ask)"/></marker></defs>
+        <polygon points="150,30 202,60 202,120 150,150 98,120 98,60" fill="var(--muted)"/>
+        <circle cx="150" cy="90" r="20" fill="var(--panel)"/>
+        <line x1="98" y1="160" x2="202" y2="160" stroke="var(--ask)" stroke-width="1.5" marker-start="url(#ar3)" marker-end="url(#ar3)"/>
+        <text x="215" y="164" class="lbl">F</text><text x="230" y="164">flat to flat</text>
+      </svg>
+      <p class="muted">It drops into a 5.9 slot in each side tab (ISO says 5.5).</p>
+    </section>
+  </div>
+
+  <section class="card tbl">
+    <h2>The list</h2>
+    <table>
+      <tr><th></th><th>What</th><th>From where to where</th><th>Drawn now</th><th>Why it matters</th></tr>
+      <tr><td class="l">A</td><td>Lowest point under the floor</td><td>the floor's underside down to the end of the longest screw (or its nut), the worst one</td><td>about 3.4 (your "maybe a mm")</td><td>the belly leaves 4.0; more and it rocks on a screw</td></tr>
+      <tr><td class="l">B</td><td>A photo of the floor's underside</td><td>straight on, the whole plate</td><td>only the bracket nuts and the shelf's feet</td><td>any other screw, peg or wire under there hits the belly</td></tr>
+      <tr><td class="l">C</td><td>The four back holes (red circles)</td><td>empty all the way through, and nothing sitting over them on top?</td><td>empty (from the drawn layout)</td><td>the back four screws go up through them, nuts on top</td></tr>
+      <tr><td class="l">D</td><td>Floor width</td><td>edge to edge across, at the middle of its length</td><td>139.5 (as drawn)</td><td>the side tabs pass its edges with 0.5 each side</td></tr>
+      <tr><td class="l">E</td><td>Screws on hand</td><td>4 × M3 × 14 and 4 × M3 × 10 (button heads), 8 M3 nuts</td><td>your 4-20 kit, from memory</td><td>the belly's eight screws; the side screws (4 × M3 × 6) can wait for the shell</td></tr>
+      <tr><td class="l">F</td><td>An M3 nut, flat to flat</td><td>across two opposite flats</td><td>5.5 (ISO)</td><td>the side tabs' nut slots</td></tr>
+    </table>
+    <p style="margin-top:10px"><b>Also, the desk clamp (12-01):</b> the printer gate wants its open questions closed before the next print. Did the clamp get used on the bench, or did the mule go to the floor first? If unused, I'll mark them "not tested: the mule went to the floor first".</p>
+  </section>
+</div>
+</body>
+</html>
