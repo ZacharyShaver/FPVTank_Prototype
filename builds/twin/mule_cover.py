@@ -120,7 +120,8 @@ R_PLATE, R_EDGE = 8.0, 1.2               # * the plates' corners in outline, and
 TAG_BITS = ['00000000', '00010000', '00110100', '00001010', '00001100', '01011100', '01010110', '00000000']
 TAG_CELL = 8.0                           # * 80 across with its white ring; the black square 64
 TAG_XC, TAG_HALF = 112.0, 50.0           # * the plate's centre (x) and half-size (along the slope and across)
-TAG_RAISE = 0.6                          # * the white cells' height: three 0.2 layers after the swap
+TAG_RAISE = 1.0                          # the white cells' height: five 0.2 layers after the swap. 0.6 (three, 12-11) was "slightly see
+                                         # through causing a dimmed effect"; his call: "another layer or two". Not regenerated yet (no reprint)
 HEAD = (56.0, 44.0, 110.0)               # * the head: half-width, bottom, top (on the front face's flat, z 42..112, at x 274)
 TAIL = (50.0, 42.0, 78.0)                # * the tail: half-width, bottom, top (on the back face's flat, z 40..80, at x -20)
 EYES = (38.0, 7.0)                       # * the head's eye-spots: either side at the lens's height, radius (holes: the yellow shows)
@@ -779,7 +780,7 @@ def weight():
 PRINTS = [   # the slices of 12-06 (tools/orca.py --draft, no brim; the shell with tree supports from the bed only): piece, colour, time, grams, note
     ('The shell', 'red', '11h 47m', 356, 'deck down; tree supports from the bed under the back\'s slope (6 degrees off flat, upside down), on its outside face'),
     ('The black plates: head, tail, shield, seam (two)', 'black', '1h 0m', 35, 'one plate, outer face up, no supports'),
-    ('The tag', 'black, then white', '34m', 21, 'a pause at 3.0 mm to swap to white for the last three layers'),
+    ('The tag', 'black, then white', '34m', 21, 'a pause at 3.0 mm to swap to white for the last five layers (three, 12-11, showed the black through)'),
 ]
 
 CHECKS = ("<b>12-09, the camera posts on your board:</b> moved to its calipered corner holes; an M2 through each board hole runs into its post touching no board (the listing's pattern puts all four through the board: the control), the posts touch the camera at its face only, and each post's tap keeps its wall. "

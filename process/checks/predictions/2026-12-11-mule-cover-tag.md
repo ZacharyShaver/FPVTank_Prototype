@@ -24,3 +24,17 @@ The load: none new. The tag's four M3 into the deck's vertical bosses are the de
 | 7 | The lens in the eye, in the camera's own picture | no edge of the hole in the frame | 60 % | carried from 2026-12-10-mule-cover-head-plate.md #10; down from 65 %: by his eye (12-11) "the camera is sitting a tad low" |
 | 8 | The tag's four M3 into the deck's vertical bosses | tap and hold snug | 80 % | carried from 2026-12-10-mule-cover-head-plate.md #11; down from 85 %: the sideways 3.1 taps barely held (12-11), these are vertical like the screw plate's |
 | 9 | With the side screws out and the camera unplugged | the shell lifts straight off in one move | 80 % | carried from 2026-12-10-mule-cover-head-plate.md #12 |
+
+## Scored 2026-12-11
+
+| # | Result |
+|---|---|
+| 1 | **pass**: finished; sits flat on the deck, all four screws in (his photo) |
+| 2 | **pass**: the first stop left no mark on the face (his photo) |
+| 3 | **fail**: "you can maybe hear it. its hard to tell"; his 2.5 min recording has no steady tones in the tune's range, and the tune matches it no better than a wrong one. The song is parked (decisions, 12-11) |
+| 4 | **pass**: the white lands square on the black, no shift at the swap (his photos) |
+| 5 | **partly**: edges crisp, no grey first layer; but the three white layers (0.6) are "slightly see through causing a dimmed effect". His call: "another layer or two"; TAG_RAISE 0.6 -> 1.0 in mule_cover.py, not regenerated |
+| 6 | **pass**: OpenCV 5.1's AprilTag 36h11 detector (on this PC; the Pi was off) reads id 0 in his full photo, all 16 white cells as drawn. Control: still 0 with 1 or 3 white cells painted dark (the code corrects them), nothing with 6. His close-up, with the tag cut by the frame, reads nothing |
+| 7 | not tested: the camera's cable isn't in the Pi yet (12-11); his eye says the lens sits "a tad low". Ask again when it is |
+| 8 | **pass**: "they hold snug, no spinning, fit perfect this time": 3.1 taps in bosses printed upright, the screw plate's own case, against the head plate's sideways ones that barely held (L42) |
+| 9 | **pass**: "shell will lift off with the screws out yes" |
