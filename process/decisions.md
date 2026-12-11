@@ -3,6 +3,14 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-11: The printed song is parked
+
+`tools/print_song.py` re-timed the hidden infill so the X/Y motors would hum Ode to Joy: on the head plate (12-10) and the tag
+(12-11, with a `PAUSE` before the first play so he could stand at the printer). He couldn't name it: "you can maybe hear it. its
+hard to tell". His 2.5 min phone recording of the tag shows no steady tones in the tune's range, and the predicted tune matches it
+no better than a wrong version of it (the control). A guess, unconfirmed: the K2's X/Y motors are closed-loop and run too smooth
+to sing. His call: "cool little experiment but yeah we can mess with it later". The tool stays, its stop on by default.
+
 ## 2026-12-10: First weights of the mule's parts
 
 His scale, 2026-12-10 (`process/measure-sheets/2026-12-10-mule-weights.csv`): Pi 98 (model 145, a guess), Pi shelf with the Pi 89

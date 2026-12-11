@@ -189,3 +189,11 @@ when,part,verdict,gcode,why
 2026-12-09 19:47,mule_cover,PASS,,
 2026-12-10 16:58,mule_cover,PASS,,
 2026-12-10 17:10,mule_cover,PASS,cover_shell_orca_PLA_11h45m.gcode,
+2026-12-10 20:10,--help,BLOCKED,,A --help is not in process/checks/measures/index.csv
+2026-12-10 20:10,mule_cover,PASS,,
+2026-12-11 13:37,mule_cover,BLOCKED,,"I 2026-12-09-mule-cover.md #1 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #2 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #3 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #4 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #5 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #6 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #7 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #8 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #9 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #10 is unanswered: never scored: if; F end taps: ""under test"" needs a prediction (#n) in this print; F camera taps: ""under test"" needs a prediction (#n) in this pr"
+2026-12-11 13:38,mule_cover,BLOCKED,,I 2026-12-09-mule-cover.md #1 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #2 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #3 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #4 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #5 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #6 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #7 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #8 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #9 is unanswered: never scored: if ; I 2026-12-09-mule-cover.md #10 is unanswered: never scored: if
+2026-12-11 13:38,mule_cover,BLOCKED,,I 2026-12-09-mule-cover.md #1 is unanswered: no result
+2026-12-11 13:41,mule_cover,PASS,cover_head_orca_PLA_22m_song.gcode,
+2026-12-11 14:20,mule_cover,PASS,,
+2026-12-11 14:21,mule_cover,PASS,cover_tag_orca_PLA_33m_song.gcode,

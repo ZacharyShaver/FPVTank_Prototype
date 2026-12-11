@@ -64,6 +64,7 @@ TWIN_OUT = os.path.join(TWIN, 'out')
 # The check library and the print gate (process/checks/README.md), and the records the timeline page is built from.
 CHECKS = os.path.join(REPO, 'process', 'checks')
 DECISIONS = os.path.join(REPO, 'process', 'decisions.md')
+AUDIT = os.path.join(REPO, 'process', 'audit')
 TIMELINE = os.path.join(REPO, 'process', 'timeline')
 
 

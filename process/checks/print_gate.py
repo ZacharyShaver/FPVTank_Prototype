@@ -39,6 +39,9 @@ Blocked when (the letter is the reason's code):
      result, "not reported", "open", or a bare "not tested" with no why. Every row needs a result or the reason it wasn't
      checked: "not printed: ...", "not assembled: ...", "not tested: ...", "carried into ...", or "waived by Zach: ...".
      Zach, 2026-11-15: "before we move on we answer questions about the print, or why it was not assembled/printed".
+  J  an "under test" fit row on a print of LONG_PRINT hours or more (read off the G-code's name, `_11h45m`): test it on a small
+     piece first, or Zach waives it. A rule carries what it was tested on (CLAUDE.md); the gate let two untested fits ride on long
+     prints and both failed: the thick floor's nut pockets (3 h 57 m, 12-08) and the cover's sideways M3 taps (11 h 45 m, 12-11).
 
     python process/checks/print_gate.py --open            # every unanswered question, all prints (ask Zach these first)
 
@@ -56,6 +59,7 @@ UNTRUSTED = {'photo', 'listing', 'estimate', 'guess'}
 SOURCES = TRUSTED | UNTRUSTED | {'under test', 'drawn'}
 ASKED = ('outline', 'exits', 'proud', 'orientation')          # of every real part
 ASPECTS = set(ASKED) | {'photo', 'joint', 'fastener', 'other'}
+LONG_PRINT = 2.0                                               # hours: rule J
 BAD_STATUS = {'broken', 'superseded', 'retired', 'proposed'}
 WHY = dict(outline='its outside sizes', exits='where its leads and plugs leave ("none" is an answer)', proud='what stands proud of it: caps, fins, labels, buttons ("none" is an answer)',
            orientation='which way round it goes in')
@@ -119,7 +123,13 @@ def loose_ends(root=ROOT, skip=None):
     return out
 
 
-def gate(part, root=ROOT):
+def hours(gcode):
+    """the print's length from the G-code's name (tools/orca.py writes `_3h57m` or `_33m`); None when the name doesn't say"""
+    m = re.search(r'_(?:(\d+)h)?(\d+)m(?:_|\.|$)', os.path.basename(gcode or ''))
+    return int(m.group(1) or 0) + int(m.group(2)) / 60 if m else None
+
+
+def gate(part, root=ROOT, gcode=''):
     """(reasons that block, notes for Zach, rows). No reasons is a pass"""
     bad, notes = [], []
     index = os.path.join(root, CHECKS, 'measures', 'index.csv')
@@ -156,6 +166,8 @@ def gate(part, root=ROOT):
                 bad.append('F  %s: a number about the real %s can be measured, not tested by a print' % (k, real))
             elif not (cited and cited <= pnums) and not waived:
                 bad.append('F  %s: "under test" needs a prediction (#n) in this print\'s predictions file' % k)
+            elif fit and not waived and (hours(gcode) or 0) >= LONG_PRINT:
+                bad.append('J  %s: untested on a %.1f h print: test it on a small piece first, or Zach waives it' % (k, hours(gcode)))
         elif fit and src in TRUSTED and HEDGED.search(r['value'] + ' ' + r['evidence']):
             if waived:
                 notes.append('waived by Zach: %s (%s, hedged): %s' % (k, r['value'], r['waiver']))
@@ -180,7 +192,7 @@ def gate(part, root=ROOT):
 
 
 def report(part, root=ROOT, gcode='', quiet=False):
-    bad, notes, R = gate(part, root)
+    bad, notes, R = gate(part, root, gcode)
     if not quiet:
         print('print gate: %s  %s' % (part, 'BLOCKED' if bad else 'PASS'))
         for b in bad:
@@ -229,7 +241,7 @@ def control():
     old_ok = ('| # | Observable |\n|---|---|\n| 1 | fits |\n| 2 | holds |\n| 3 | rattles |\n\n## Scored 2026-01-01\n\n'
               '| # | Result |\n|---|---|\n| 1 | **pass** |\n| 2-3 | not printed: superseded by the widget |\n')
 
-    def build(manifest=clean, pred='| # | Observable |\n|---|---|\n| 1 | holds |\n', status='legacy', index=True, gen=True, old=old_ok):
+    def build(manifest=clean, pred='| # | Observable |\n|---|---|\n| 1 | holds |\n', status='legacy', index=True, gen=True, old=old_ok, gcode='widget_orca_PLA_45m.gcode'):
         shutil.rmtree(tmp, ignore_errors=True)
         os.makedirs(os.path.join(tmp, CHECKS, 'measures')); os.makedirs(os.path.join(tmp, CHECKS, 'predictions')); os.makedirs(os.path.join(tmp, 'twin'))
         if index:
@@ -243,11 +255,14 @@ def control():
         if gen:
             open(os.path.join(tmp, 'twin', 'widget.py'), 'w').write('')
         open(os.path.join(tmp, CHECKS, 'registry.csv'), 'w').write('id,status\nK99,%s\n' % status)
-        return gate('widget', tmp)[0]
+        return gate('widget', tmp, gcode)[0]
 
     ok = True
     b = build(); good = not b; ok &= good
     print('  %-66s %s' % ('the clean part passes', 'ok' if good else 'WRONG: %s' % b))
+    b = build(clean.replace('squeeze,,joint,0.75,under test,yes,prediction #1,', 'squeeze,,joint,0.75,under test,yes,prediction #1,Zach 2026-01-02: "go"'), gcode='widget_orca_PLA_11h45m.gcode')
+    good = not b; ok &= good
+    print('  %-66s %s' % ('a waiver lets an untested fit onto a long print', 'ok' if good else 'WRONG: %s' % b))
     b = build(clean.replace('label up,his word,yes,Zach 2026-01-01,', 'label up,photo,yes,read off a photo,Zach 2026-01-02: "print it anyway"'))
     good = not b; ok &= good
     print('  %-66s %s' % ('a waiver in his words lets a photo row through', 'ok' if good else 'WRONG: %s' % b))
@@ -263,6 +278,8 @@ def control():
               ('E', 'no photo of the real part', dict(manifest=clean.replace('seen,widget,photo,top face,photo,no,2026-01-01: the top,\n', ''))),
               ('F', '"under test" on the real part\'s size', dict(manifest=clean.replace('40 x 20 x 10,caliper', '40 x 20 x 10,under test'))),
               ('F', '"under test" with no prediction behind it', dict(manifest=clean.replace('prediction #1', 'prediction #7'))),
+              ('J', 'an untested fit on an 11 h 45 m print (the cover\'s taps, 12-11)', dict(gcode='widget_orca_PLA_11h45m.gcode')),
+              ('J', 'an untested fit on a 2 h 0 m print (the line itself)', dict(gcode='widget_orca_PLA_2h0m_song.gcode')),
               ('G', 'no predictions file', dict(pred=None)), ('G', 'predictions already scored', dict(pred='| 1 | holds |\n\n## Scored 2026-01-02\n')),
               ('I', 'an earlier print: a row "not reported"', dict(old=old_ok.replace('**pass**', 'not reported'))),
               ('I', 'an earlier print: a row left out of its score', dict(old=old_ok.replace('| 2-3 |', '| 2 |'))),
