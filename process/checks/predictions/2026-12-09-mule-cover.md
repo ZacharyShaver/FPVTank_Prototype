@@ -22,3 +22,20 @@ posts; the plates' and the head's M3 screws tapping the bosses; a rollover onto 
 | 8 | The deck plates' M3 x 8 into the vertical bosses | tap and hold snug | 85 % | the screw plate's 3.1 tap, vertical (11-11) |
 | 9 | With the side screws out and the camera unplugged | the shell lifts straight off in one move | 80 % | the check (nothing in the way straight up); the camera cable has to come out of the Pi first |
 | 10 | Any crack after one assembly | none in the walls, posts or bosses | 80 % | PLA, one tightening of each screw |
+
+## Scored 2026-12-11
+
+The shell finished printing 2026-12-11. It hasn't been assembled yet; the cover goes together with the head plate.
+
+| # | Result |
+|---|---|
+| 1 | **pass, with a cost**: nothing lifted; the face under the supports came out "slightly rough, but fully in tact". Zach: the supports were "sorta a pain in the ass to get off", and some of their bottom parts (at the bed) were very hard to remove |
+| 2 | carried into 2026-12-10-mule-cover-head-plate.md #7 |
+| 3 | carried into 2026-12-10-mule-cover-head-plate.md #8 |
+| 4 | carried into 2026-12-10-mule-cover-head-plate.md #9 |
+| 5 | carried into 2026-12-10-mule-cover-head-plate.md #6 |
+| 6 | carried into 2026-12-10-mule-cover-head-plate.md #10 |
+| 7 | carried into 2026-12-10-mule-cover-head-plate.md #5 |
+| 8 | carried into 2026-12-10-mule-cover-head-plate.md #11 |
+| 9 | carried into 2026-12-10-mule-cover-head-plate.md #12 |
+| 10 | carried into 2026-12-10-mule-cover-head-plate.md #13 |
