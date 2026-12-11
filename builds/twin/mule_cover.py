@@ -751,6 +751,12 @@ def check():
     eh += [(-z, y, MB.TAP, xb + 0.05, xb + MB.TAP_DEEP) for y, z in cam_holes_here()]
     bad_e = HW.walls(rot, eh, 'the head and tail bosses and the camera posts (along x)', mouth=0)
     ok('every boss hole keeps its wall', not bad_d and not bad_e)
+    # the plates' own holes (12-11, L45: never checked; the shield's back pair had 0.6). Cosmetic plates: HW.WALL (1.0); load: HW.WALL_LOAD
+    bad_p = HW.walls(pronotum(), [(x, y, PASS, Z_TOP, Z_TOP + PLATE_T) for x, y in PRO_SCREWS], "the shield's own holes (cosmetic, 1 mm)", mouth=0)
+    rotp = lambda W_: W_.rotate((0, 0, 0), (0, 1, 0), -90)
+    bad_p += HW.walls(rotp(tail()), [(-z, y, PASS, X_BACK - PLATE_T, X_BACK) for y, z in TAIL_SCREWS], "the tail plate's own holes (cosmetic, 1 mm)", mouth=0)
+    bad_p += HW.walls(rotp(head()), [(-z, y, PASS, X_FRONT, X_FRONT + PLATE_T) for y, z in HEAD_SCREWS], "the head plate's own holes (cosmetic, 1 mm)", mouth=0)
+    ok("every plate hole keeps its wall (L45: the shield's back pair don't; printed 12-11, fine unloaded, fix before a reprint)", not bad_p)
     slot = rect(PRO_SCREWS[0][0] - 1, PRO_SCREWS[0][0] + 1, PRO_SCREWS[0][1], PRO_SCREWS[0][1] + 10, Z_TOP - 10, Z_TOP + 1)
     ok('control: a slot cut into a boss breaks it', bool(HW.walls(S.cut(slot), dh[:1], 'control', mouth=0, quiet=True)))
     lo, hi = BE.extent(S)

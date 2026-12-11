@@ -17,3 +17,13 @@ like the head's, which barely held (L42).
 | 3 | The seam pieces, one M3 each | each holds snug and straight along the deck's middle; turned hard by hand, it can swing on its one screw | 60 % | one screw a piece and no key: the design, not a test |
 | 4 | The tail plate's four M3 into the back bosses | barely hold, as the head's did; longer screws driven through the bosses' roofs hold it | 75 % | the head plate, 12-11 (L42): the same sideways 3.1 taps |
 | 5 | The shield's vents line up with the shell's | each diamond over its diamond, open through both | 80 % | both cut from the same vents() in the generator; the plate's place is set by its four screws |
+
+## Scored 2026-12-11 (partly)
+
+| # | Result |
+|---|---|
+| 2 | **fail**: the shield's upright taps were "having trouble locking in". Cause (L44): about 5 mm of thread against the tested 10; the same driver held in the brain box's 10 mm plastic taps |
+| 4 | **pass**: the tail plate "did not go in well, and spun in place after screwed in most of the time", as predicted; the cause is the short thread (L44), not the sideways print |
+| 1 | **pass**: all flat (Zach) |
+| 3 | **pass**: the seam pieces sit straight (Zach) |
+| 5 | **pass**: "vents lined up literally perfect". He also found the shield's back screw holes too near its rounded corners: 0.6 mm of plastic at the thinnest (L45) |

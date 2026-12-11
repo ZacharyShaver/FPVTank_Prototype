@@ -65,7 +65,8 @@ output (`**/out/`, `reference/downloads/`) stays untracked. Layout and commands:
   not a check. Most faults past a passing check since 10-24 were forces: the stack slid when kicked, a post
   snapped in a drop, PLA threads loosened with reuse, the clips squeezed hard enough to warp the tops (first
   audit, 2026-11-15).
-- Every hole keeps its wall: run `builds/twin/hole_walls.walls()` on every hole a part has, its own mouth chamfer
+- Every hole keeps its wall: run `builds/twin/hole_walls.walls()` on every hole a part has, the plates' own included, with
+  2 mm of wall (`WALL_LOAD`) on any part that takes load and 1 mm only on cosmetic ones (12-11: 0.6 at a shield's corner); its own mouth chamfer
   excepted. A chamfer, fillet, slot or edge that bites into the ring round a hole is a break (11-14: the rig
   lid's corner holes broke out).
 - Zero overlap isn't a fit. Where parts join, also probe the bolt axes, bores and cable paths for open

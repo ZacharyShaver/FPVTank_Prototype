@@ -161,7 +161,8 @@ CLAUDE.md's checking rules, with what each one caught.
   clip's squeeze) and the part that takes it. Write it into the predictions as an observable; no geometry check
   passes it. Most faults past a passing check since 10-24 were forces: L20 slide, L27 snapped post, L29 threads
   that loosen with reuse, L30 clips that warp the tops.
-- **Every hole keeps its wall:** call `hole_walls.walls()` in the part's own check, on every hole it has. Only 3 of
+- **Every hole keeps its wall:** call `hole_walls.walls()` in the part's own check, on every hole it has, plates and lids included,
+  with `wall=WALL_LOAD` (2 mm) wherever the part takes load (12-11: the cover's plates went unchecked; a shield hole had 0.6). Only 3 of
   10 brain-box scripts with holes did (11-15).
 - The fuller gate, when he asks for it: the `adversary` and `gatekeeper` agents.
 

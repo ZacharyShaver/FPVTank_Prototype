@@ -16,7 +16,9 @@ import cadquery as cq
 from peg_test import cyl, rect, vol, FLOOR
 import part_boxes as BX
 
-WALL = 1.0      # * the ring checked round each hole, mm: about two printed lines
+WALL = 1.0      # * the ring checked round each hole, mm: about two printed lines. Cosmetic parts only since 12-11
+WALL_LOAD = 2.0 # a part that takes load: about four printed lines (Zach, 12-11: the cover shield's back holes had 0.6, "larger parts that
+                # rely heavy on that will have a very thin piece of plastic that could break"). Pass wall=WALL_LOAD
 
 
 def ring(x, y, d, z0, z1, mouth=BX.MOUTH, wall=WALL):

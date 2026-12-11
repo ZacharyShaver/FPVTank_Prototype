@@ -197,3 +197,6 @@ when,part,verdict,gcode,why
 2026-12-11 13:41,mule_cover,PASS,cover_head_orca_PLA_22m_song.gcode,
 2026-12-11 14:20,mule_cover,PASS,,
 2026-12-11 14:21,mule_cover,PASS,cover_tag_orca_PLA_33m_song.gcode,
+2026-12-11 15:44,mule_cover,BLOCKED,cover_plates_black_orca_PLA_39m.gcode,"F end taps: ""under test"" needs a prediction (#n) in this print; F camera taps: ""under test"" needs a prediction (#n) in this pr"
+2026-12-11 15:44,mule_cover,PASS,cover_plates_black_orca_PLA_39m.gcode,
+2026-12-11 15:44,mule_cover,PASS,cover_plates_black_orca_PLA_39m.gcode,
