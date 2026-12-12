@@ -16,3 +16,18 @@ side, over the inner lip, and slides to the outer lip. Rows 4-9 wait for the ful
 | 6 | The tyre in a spin on the spot on the floor, ten turns each way | stays between the lips, doesn't walk off | 70 % | the 1.5 lips and the stretch; untested |
 | 7 | The tyre at a full-power stall (the wheel held) | doesn't slip round the hub; a pen mark across tyre and hub stays lined up | 75 % | eight ribs 2 x 0.8 in grooves 0.2 over; untested |
 | 8 | The hub at the full-power stall | no rounding of the pocket, as on the arm | 90 % | arm B: six full-stall runs at 0.62-0.64 N m (12-06); the hub "no rocking" on the hex (12-11) |
+
+## Scored 2026-12-11: not printed yet
+
+Zach asked for the other three hubs first. Every row is carried into `2026-12-11-mule-wheel-100-hubs.md`.
+
+| # | Result |
+|---|---|
+| 1 | carried into 2026-12-11-mule-wheel-100-hubs.md #5 |
+| 2 | carried into 2026-12-11-mule-wheel-100-hubs.md #6 |
+| 3 | carried into 2026-12-11-mule-wheel-100-hubs.md #7 |
+| 4 | carried into 2026-12-11-mule-wheel-100-hubs.md #8 |
+| 5 | carried into 2026-12-11-mule-wheel-100-hubs.md #9 |
+| 6 | carried into 2026-12-11-mule-wheel-100-hubs.md #10 |
+| 7 | carried into 2026-12-11-mule-wheel-100-hubs.md #11 |
+| 8 | carried into 2026-12-11-mule-wheel-100-hubs.md #12 |
