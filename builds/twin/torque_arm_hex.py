@@ -34,7 +34,7 @@ HEX_AF, HEX_L = 12.0, 6.0      # his caliper 12-06: the coupling's hex across it
 COLLAR_D = 12.0                # his "the larger circle it comes out of is 12": the round collar
 SCREW_D = 4.0                  # his "about 4mm wide": the wheel's screw (an M4 by its size; the listing needs a sign-in)
 SCREW_HOLE = 4.5               # * pass for it: the M3's tested 3.5 is 0.5 over; a 4.5 also passes an M3 if it's that
-CAP = 2.0                      # * the cap under the screw's head: about 6 - 2 = 4 of thread left in the coupling
+CAP = 2.0                      # * the cap under the screw's head: 5 - 2 = 3 of thread left in the coupling (the screw calipered 12-11: 5 under the head, not about 6)
 POCKET = HEX_L + 0.5           # * the hex's 6 and 0.5 over the collar, so the cap lands on the end face
 T = CAP + POCKET               # 8.5 thick
 HUB_R = 11.0                   # * 3.8 of wall at the pocket's corners (the old arm's hub was 9 round a 6 bore)

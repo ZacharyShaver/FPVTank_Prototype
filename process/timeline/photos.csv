@@ -1,0 +1,4 @@
+order,title,file,what
+1,The first: an Arduino kit tank,1-arduino-tank.jpg,"A kit tank chassis with an Arduino and an Adafruit motor shield v3, a phone power bank taped on underneath. Before this repo."
+2,The tracked tank,2-tank-and-mule.jpg,"The tracked tank: printed tracks and body, a Pi case on top and a small pan-tilt at its front, beside the mule on the test floor (photo 2026-12-11)."
+3,The mule,3-mule.jpg,"Four wheels on gearmotors, the brain box inside, the red shell with black plates and its AprilTag (36h11 #0), 2026-12-11."

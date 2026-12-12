@@ -125,6 +125,20 @@ def prints():
             for r in rows(p)]
 
 
+def robots():
+    """the robots so far, oldest first, as photos at the top of the page (Zach, 2026-12-11): photos.csv, pictures in photos/"""
+    import base64, html
+    f = os.path.join(T, 'photos.csv')
+    if not os.path.exists(f):
+        return ''
+    out = []
+    for r in sorted(rows(f), key=lambda r: int(r['order'])):
+        b = base64.b64encode(open(os.path.join(T, 'photos', r['file']), 'rb').read()).decode()
+        out.append('<figure><img alt="%s" src="data:image/jpeg;base64,%s"><figcaption><b>%s</b>%s</figcaption></figure>' % (
+            html.escape(r['title']), b, html.escape(r['title']), html.escape(r['what'])))
+    return '<h2>The robots so far</h2><section class="robots">' + ''.join(out) + '</section>'
+
+
 def build():
     G = [dict(kind='graphic', date=r['date'], title=r['title'], url=r['url'], area=r['area'], tag=r['kind'], what=r['what']) for r in rows(os.path.join(T, 'graphics.csv'))]
     W = [dict(kind='workflow', date=r['date'], title=r['change'], area='Process', what=r['why'], where=r['where']) for r in rows(os.path.join(T, 'workflow.csv'))]
@@ -132,6 +146,7 @@ def build():
     order = dict(workflow=0, decision=1, finding=2, graphic=3, print=4)
     E.sort(key=lambda e: (e['date'], -order[e['kind']], e.get('time', '')), reverse=True)
     page = open(os.path.join(T, 'template.html'), encoding='utf-8').read().replace('/*DATA*/', 'window.ENTRIES=' + json.dumps(E).replace('</', '<\\/') + ';')
+    page = page.replace('<!--ROBOTS-->', robots())
     os.makedirs(os.path.join(T, 'out'), exist_ok=True)
     p = os.path.join(T, 'out', 'timeline.html')
     open(p, 'w', encoding='utf-8').write(page)

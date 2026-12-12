@@ -200,3 +200,15 @@ when,part,verdict,gcode,why
 2026-12-11 15:44,mule_cover,BLOCKED,cover_plates_black_orca_PLA_39m.gcode,"F end taps: ""under test"" needs a prediction (#n) in this print; F camera taps: ""under test"" needs a prediction (#n) in this pr"
 2026-12-11 15:44,mule_cover,PASS,cover_plates_black_orca_PLA_39m.gcode,
 2026-12-11 15:44,mule_cover,PASS,cover_plates_black_orca_PLA_39m.gcode,
+2026-12-11 16:52,mule_wheel_100,BLOCKED,,G the newest predictions (2026-12-06-mule-wheel-100.md) are al; C coupling end = the coupling's end face about 18 out from the
+2026-12-11 18:44,mule_wheel_100,BLOCKED,,G the newest predictions (2026-12-06-mule-wheel-100.md) are al
+2026-12-11 18:44,mule_wheel_100,PASS,wheel100_hub_orca_PLA_52m.gcode,
+2026-12-11 18:46,mule_wheel_100,PASS,wheel100_hub_orca_PLA_52m.gcode,
+2026-12-11 18:49,mule_wheel_100,BLOCKED,wheel100_tyre_f35_orca_TPU_2h51m.gcode,J tyre hold: untested on a 2.9 h print: test it on a small pie
+2026-12-11 18:51,mule_wheel_100,PASS,wheel100_tyre_ring6_f35_orca_TPU_44m.gcode,
+2026-12-11 19:50,mule_wheel_100,BLOCKED,wheel100_tyre_ring6_f35_orca_TPU_44m.gcode,G the newest predictions (2026-12-11-mule-wheel-100.md) are al; I 2026-12-11-mule-wheel-100.md #5 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #6 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #7 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #8 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #10 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #11 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #12 is unanswered: no result; I 2026-12-11-mule-wheel-100.md #13 is unanswered: no result
+2026-12-11 19:50,mule_wheel_100,BLOCKED,wheel100_tyre_ring6_f35_orca_TPU_44m.gcode,G the newest predictions (2026-12-11-mule-wheel-100.md) are al; I 2026-12-11-mule-wheel-ring.md #1 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #2 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #3 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #4 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #5 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #6 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #7 is unanswered: never scored; I 2026-12-11-mule-wheel-ring.md #8 is unanswered: never scored
+2026-12-11 19:51,mule_wheel_100,PASS,wheel100_tyre_ring6_f35_orca_TPU_44m.gcode,
+2026-12-11 20:19,mule_wheel_100,BLOCKED,wheel100_hub_x3_orca_PLA_2h33m.gcode,J tyre hold: untested on a 2.5 h print: test it on a small pie
+2026-12-11 20:20,mule_wheel_100,PASS,wheel100_hub_x2_orca_PLA_1h42m.gcode,
+2026-12-11 20:25,mule_wheel_100,PASS,wheel100_hub_x2_orca_PLA_1h42m.gcode,

@@ -12,6 +12,7 @@ Then republish that file with the Artifact tool, passing the URL above as `url`,
 | Source | What it gives | When to touch it |
 |---|---|---|
 | `graphics.csv` | every published page: date, title, url, area, kind, one line on what it shows | add a row when a page is published; change the date when it's republished |
+| `photos.csv`, `photos/` | the robots so far, oldest first, as a photo strip at the top (2026-12-11); pictures about 900 px | add a row for each new robot |
 | `workflow.csv` | each change to how the work is done: date, change, why, where it's written | add a row when a skill, CLAUDE.md or the check library changes |
 | `process/decisions.md` | every `## date: title` entry, readable in place | nothing: it's read as it is |
 | `research/data/iterations*.csv` | the findings (P and L rows) | nothing |

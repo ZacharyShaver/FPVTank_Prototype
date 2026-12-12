@@ -116,6 +116,7 @@ it's a guess, so print a small test piece first. ASA shrinks more, and none of t
 | Horn's whole outline, carried through | 0.10 a side | 3.4 mm deep in the input gear (10-10, 10-11) | zero threw the horn into his eye; 0.15 "too loose"; 0.10 "a bit tight, which is good" |
 | Small square seat | 0.10 a side | 6.0 square, small gear (10-10) | 0.05 was so tight that pulling the gear off tore the seat off |
 | D-bore on the gearmotor's shaft | 0.10 and 0.15 a side both "fit but are a pita to get on" | torque arms, 8 thick, printed flat so the bore is vertical, draft PLA, his 6 mm shaft with a 5.5 flat (11-30) | for a part that goes on and off by hand, try 0.20 |
+| Hex socket on the brass hex coupling (12 across the flats) | **0.15 a side**, 6.5 deep, a 2.0 cap the kit screw pulls flat | arm B (12-06: six full-power stalls, "slid on clean", "no rounding"); the 100 mm wheel's hub, printed outer face down, draft PLA (12-11) | hub: "no rocking fits to the end, a little bit tight but thats not a bad thing"; the screw "fits flat ... hand turning works". The hub's stall not run yet |
 | Sleeve pressed into a bearing | 20.0 and 20.1 in a 6704's 20 bore | the +Y sleeve, both printed to try (10-03) | "the press held"; which of the two isn't recorded |
 | Bearing in a printed seat | the 688's seat in `pan_coil_b.py` | pan base, set 9 (10-11) | "fits beautifully, feeling very smooth" |
 | Screw head in a bore | 0.25 a side | Pi box rings, 4.75 for a 4.25 head (11-08) | "perfect fit" |

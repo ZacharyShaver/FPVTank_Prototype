@@ -3,6 +3,15 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-11: For today's tests the pack rides on the ESCs; the power question is tomorrow's
+
+With the 12-10 weights, the two packs differ by 125 g (drive 254, Pi bank 129). Offered: keep two packs and balance them with the ESCs and
+the PCA, or run the Pi from the drive pack through the Mini560 Pro (he has the right-voltage one now; it needs the 11-10 tests: 5.0-5.25 V
+with no load, then the Pi's undervoltage flag over ssh while the motors drive hard from a part-drained pack). He picked "A", then made it
+narrower: "not for the whole time but for these tests". The weight shouldn't affect today's tests, so **the pack sits on top of the ESCs as
+it did last time**, no boxes rearranged. **Tomorrow:** test the regulator's voltage and decide one pack or two ("its either figure that out
+or have the other pack in there"). The 11-08 entry (one pack for the motors, one for the Pi) stands until then.
+
 ## 2026-12-11: The printed song is parked
 
 `tools/print_song.py` re-timed the hidden infill so the X/Y motors would hum Ode to Joy: on the head plate (12-10) and the tag

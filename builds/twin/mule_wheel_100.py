@@ -45,8 +45,9 @@ D = 100.0                      # his pick, 12-06
 WIDTH = 27.0                   # the kit wheel's width (his caliper)
 BRACKET_FACE = 69.75           # the bracket's outer face (mule_fit: HW)
 INNER_Y = 82.25                # the wheel's inner face: the kit's (his "~14" from the gearbox face): the cover's band rests on it
-COUPLING_END_Y = BRACKET_FACE + 18.0   # the coupling's end, if it starts at the face: its 18 length (caliper 11-29). Estimate: sheet A
-Z_END = WIDTH - (COUPLING_END_Y - INNER_Y)                   # 21.5: the coupling's end face in the wheel's frame
+COUPLING_END_Y = BRACKET_FACE + 27.0   # the coupling's end: his caliper 12-11, sheet A, the bracket's outer face to the brass's end face, wheel off
+                                       # (drawn 18 on 12-06, from the coupling's length, before it was measured)
+Z_END = WIDTH - (COUPLING_END_Y - INNER_Y)                   # 12.5: the coupling's end face in the wheel's frame (21.5 at the 12-06 guess)
 HEAD_BORE = 12.0               # * the bore down to the cap from the outer face: room for the kit screw's head (an M4 pan, 7-8; 12 takes a flanged one) and a driver.
                                #   His sheet's C3 is open
 DISC = 2.4                     # * the disc at the outer face (six walls of 0.4)
@@ -75,10 +76,11 @@ def coupling(z_end=Z_END, grow=0.0):
     return hexagon(HEX_AF + 2 * grow, z_end, z_end + HEX_L).union(cyl(COLLAR_D + 2 * grow, z_end + HEX_L, z_end + HEX_L + 12.0))
 
 
-def screw(d=SCREW_D, head=8.0):
-    """the kit's screw: its head on the cap's outer side, about 6 of thread into the coupling"""
+def screw(d=SCREW_D, head=7.0, head_h=2.0, length=5.0):
+    """the kit's screw (his caliper 12-11, sheet C: 4 across, 5 under the head, a head 7 across and 2 tall): its head on the cap's
+    outer side, 5 - 2 = 3 of thread into the coupling, as on the arm, which held six full-power stalls with this screw"""
     zc = Z_END - CAP
-    return cyl(head, zc - 3.0, zc).union(cyl(d, zc - 0.01, Z_END + 4.0))
+    return cyl(head, zc - head_h, zc).union(cyl(d, zc - 0.01, zc + length))
 
 
 def lip_top():
@@ -152,13 +154,13 @@ def check():
     ok('control: the coupling 0.2 further in hits the cap', vol(H, coupling(z_end=Z_END - 0.2)) > 0.001)
     ok('the screw passes the cap', vol(H, screw()) < 0.01)
     ok('control: a 4.6 screw reads tight', vol(H, screw(SCREW_HOLE + 0.1)) > 0.001)
-    ok('the cap is the arm\'s: 2.0 (about 4 of the screw\'s 6 left in the thread, as on the arm)', abs(CAP - 2.0) < 1e-9)
+    ok('the cap is the arm\'s: 2.0 (3 of the screw\'s 5 left in the thread, as on the arm)', abs(CAP - 2.0) < 1e-9)
     corner = (HEX_AF + 2 * CLEAR) / math.sqrt(3)
     ok('the boss keeps 3 of wall past the pocket\'s corners', BOSS_R - corner >= 3.0, '%.2f' % (BOSS_R - corner))
     hw = HW.walls(H, [(0, 0, SCREW_HOLE, Z_END - CAP + 2 * STEP, Z_END)] +
                   [(WIN_R * math.cos(math.radians(60 * k + 30)), WIN_R * math.sin(math.radians(60 * k + 30)), WIN_D, 0, DISC) for k in range(WINDOWS)],
-                  'wheel hub', mouth=0.0, quiet=True)
-    ok('every hole keeps its wall (the screw\'s, the six windows)', not hw, str(hw))
+                  'wheel hub', mouth=0.0, quiet=True, wall=HW.WALL_LOAD)   # 2 mm: the hub takes the motor's stall torque (12-11)
+    ok('every hole keeps 2 mm of wall, a loaded part (the screw\'s, the six windows)', not hw, str(hw))
     hw0 = HW.walls(hub(), [(WIN_R, 0, WIN_D + 22.0, 0, DISC)], 'control', mouth=0.0, quiet=True)
     ok('control: a window 38 across breaks its wall', bool(hw0))
     T = tyre()
@@ -168,8 +170,8 @@ def check():
     ok('control: a tyre 0.5 wider hits the inner lip', vol(H, tyre(extra_w=0.5)) > 0.01)
     ok('control: the tyre as printed (its bore 1 under) grips the seat', vol(H, tyre(stretched=False)) > 1.0)
     bb = T.val().BoundingBox()
-    ok('the wheel is 100 across and 27 wide', abs(bb.xlen - D) < 0.05 and abs(H.val().BoundingBox().zlen - (Z_END + POCKET)) < 0.05,
-       '%.2f across; the hub %.1f long (the boss %.1f past the inner face, inside r %g)' % (bb.xlen, H.val().BoundingBox().zlen, Z_END + POCKET - WIDTH, BOSS_R))
+    ok('the wheel is 100 across and 27 wide', abs(bb.xlen - D) < 0.05 and abs(H.val().BoundingBox().zlen - max(WIDTH, Z_END + POCKET)) < 0.05,  # the boss may end inside the rim (12-11: it does, at A 27)
+       '%.2f across; the hub %.1f long (the boss ends %.1f %s the inner face, inside r %g)' % (bb.xlen, H.val().BoundingBox().zlen, abs(Z_END + POCKET - WIDTH), 'past' if Z_END + POCKET > WIDTH else 'inside', BOSS_R))
     # on the mule: four wheels, against the cover, the brackets' heads and the floor
     import mule_cover as C, mule_body as MB, mule_fit as MU
     o, corners = MU.drive('B')

@@ -15,6 +15,7 @@ button:disabled{opacity:.4;cursor:default}
 button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .tabs button{font-size:15px;padding:8px 16px}
 .list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.robots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:4px 0 6px}.robots figure{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}.robots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.robots figcaption{padding:8px 10px;font-size:13px}.robots b{display:block;font-size:14px}
 a.g{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-width:0}
 a.g:last-child{border-bottom:0}a.g:hover{background:var(--chip)}
 .g .t{font-weight:600;color:var(--graphic)}.g .m{font-size:13px;color:var(--mute)}
@@ -38,6 +39,7 @@ details summary .more{font-size:13px;color:var(--accent);white-space:nowrap}
 </style>
 <div class="wrap">
 <header style="display:flex;flex-direction:column;gap:4px"><h1>Scorpion timeline</h1><p class="mute" id="sub"></p></header>
+<!--ROBOTS-->
 <div class="bar tabs"><button id="back" aria-label="Back" disabled>&larr; Back</button><button id="tab_graphics">Graphics</button><button id="tab_prints">Prints</button><button id="tab_timeline">Timeline</button></div>
 <div class="bar"><input type="search" id="q" placeholder="Search titles and text" aria-label="Search"></div>
 <div class="bar" id="areas"></div>
