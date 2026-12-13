@@ -23,6 +23,17 @@ It found the button both times: round 1 by the white cabinet's leg, round 2 on t
   pass, and none new.
 - **Turning is uneven:** at steer 0.5 for 1 s, a turn swept anywhere from about 15° to 90°. That needs measuring before the sim match.
 - Still open from the morning: reverse runs about 40 % faster than forward at the same throttle.
+- **Round 3 went to him.** The button was on the floor behind the right-hand dumbbell, between the tray's back corner and the block wall.
+  The robot searched the utility room for about 80 photos. It named "behind the dumbbells" once, then wrote the tray off as flush to the
+  wall. In the end he carried the robot to the tray's right end, and the photo showed the button. His hints were the weights photo
+  ("the warmest") and his arm's shadow on the wall, pointing down at that dumbbell. What it showed about the robot:
+  - **Turns can't be aimed.** The same steer command swept anywhere from about 20° to 90°, so each aim took several corrections (his
+    "37 point turn"). A turn should stop on an encoder or IMU reading, not on time.
+  - **Turns stall near obstacles.** By the door and the furnace one diagonal wheel pair barely moved (e.g. -119, 1308, -1210, 246). The
+    counts can flag a stall. Behind the furnace it wedged, and he pulled it out.
+  - **Floor-height camera.** A 10 cm tray hid everything behind it from the front and from the left end. Low views can't see "behind"
+    spots, which is one more reason for the parked pan-tilt (ceiling or mast) camera.
+  - In the dark room the photos needed a fixed exposure (250 ms shutter, gain 8). Auto exposure gave black frames.
 
 ## 2026-12-13: The assembled mule drives on all four wheels; the new camera is an IMX219
 
