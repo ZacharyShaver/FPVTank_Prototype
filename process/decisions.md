@@ -3,6 +3,29 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-13: The assembled mule drives on all four wheels; the new camera is an IMX219
+
+Zach assembled the mule and swapped in a different camera. The Pi was run over ssh.
+
+- **Power.** The Pi powers only through its USB-C port: the bank on a USB-A port powered nothing (those ports only give power out). The
+  bank's USB-C plug stopped the cover going on; **his fix: flip the cover**, and the plug now clears it. On the bank the Pi reads
+  4.92 V, and its low-voltage flag (`0x50000`) is set at boot on most starts. So today's drive runs can't show whether the motors pull
+  the Pi's voltage down: that needs a boot with the flag clear (the 12-11 power question).
+- **Camera.** It's a small generic board with a 15-pin connector and a pinhole lens, with an **IMX219** sensor (the Camera Module 2's),
+  answering on the Pi 5's **CAM/DISP 0** socket. Auto-detect doesn't find it at boot, so on his yes `/boot/firmware/config.txt` got
+  `dtoverlay=imx219,cam0` (after the last `[all]`) and `camera_auto_detect=0`. Backups: `config.txt.bak-2026-12-13-ov5647` and
+  `-autodetect`. The old OV5647 overlay is commented out (**superseded**). Each sensor driver was loaded on each socket: none answered on
+  the long ribbon in all four orientations, and the IMX219 answered on his shorter ribbon. The long ribbon is dead. Loose, before the cover, its photo came
+  out a quarter-turn off. Mounted in the assembled cover, it sees upright and level, at floor height, with no cover edge in the frame.
+- **ESC plugs.** The first runs moved nothing. The right ESC's plug was in backward again (PWM on ground, as on 12-05). Then the left
+  plug was on channel 0, and after it moved the two were swapped: every wheel ran backward, because each side got the other's pulse.
+  Swapped back, **the 12-05 layout stands: left ESC on channel 1, right on 2, channel 0 empty, orange on PWM.** No code changed.
+- **The run** (`bench.py drive`, 2 s, encoders logged; `~/bench-scratch/enc_straight_1213d_*.txt` on the Pi): at throttle 0.1, all four
+  wheels roll toward the Pi end, 1257-1452 counts; at -0.1, all four away, 1872-2065. The sides are within 10 % forward and 3 % in
+  reverse. **Reverse runs about 40 % faster than forward** at the same throttle, on every wheel: the ESCs' asymmetry, to even out in the
+  drive settings before the sim-match runs.
+- The desk mic didn't pick up the ESCs' no-signal beeps, so his ear judged the neutral-hold test.
+
 ## 2026-12-11: For today's tests the pack rides on the ESCs; the power question is tomorrow's
 
 With the 12-10 weights, the two packs differ by 125 g (drive 254, Pi bank 129). Offered: keep two packs and balance them with the ESCs and

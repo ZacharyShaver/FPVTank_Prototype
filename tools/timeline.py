@@ -136,7 +136,7 @@ def robots():
         b = base64.b64encode(open(os.path.join(T, 'photos', r['file']), 'rb').read()).decode()
         out.append('<figure><img alt="%s" src="data:image/jpeg;base64,%s"><figcaption><b>%s</b>%s</figcaption></figure>' % (
             html.escape(r['title']), b, html.escape(r['title']), html.escape(r['what'])))
-    return '<h2>The robots so far</h2><section class="robots">' + ''.join(out) + '</section>'
+    return '<details class="rob"><summary>The robots so far (%d)</summary><section class="robots">%s</section></details>' % (len(out), ''.join(out))   # closed by default (Zach: it took a whole page)
 
 
 def build():
