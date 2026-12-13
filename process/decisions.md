@@ -3,6 +3,28 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-13: Turns stop on the encoders; skid slip leaves about ±8 %
+
+After the button game's "37 point turn", on his "give it a try": Control's `bench.py turn --deg N` (`tests/hw/turn.py`,
+Control `1219d15`) turns in place while it reads the four encoder counts, and stops at the target. It doesn't run on a
+timer. Progress is the mean of left wheels forward and right wheels back, so it rides over one wheel slipping. Tested on
+the main room's wood floor at steer 0.5, and measured against the camera.
+
+- **Calibration: 28.3 counts per degree.** A full turn took about 10,200 counts. The circle was closed by matching the
+  start photo, and the end view sat within about 0.4°. After neutral it coasts a steady 100–125 counts (about 4°), so it
+  stops 4° early.
+- **Small turns land.** Five 20° turns each stopped within about 30 counts. The camera read them as 18–21° (landmark
+  shifts at ~31 px a degree). The game's open-loop turns swept 20–90° for one command.
+- **Big turns drift.** Four 90° turns came to about 390°, though their counts summed to the same full circle that had
+  closed before. Counts per degree varies about ±8 % from run to run. The counts show why: turns alternate between the
+  RR+FL and RL+FR diagonal pairs doing most of the work, and which wheels grip sets how far the body turns per count.
+  The encoders measure the wheels, not the body.
+- **What next:** turn in steps of about 30° or less, and re-aim with the camera between them. For accurate large
+  turns, a gyro (MPU6050 or BNO085) measures the body's rotation, so slip stops mattering. The 28.3 is for this floor
+  only; concrete will differ.
+- Image phase correlation (the scratch `shift.py`) gave wrong signs on plain walls, so the angles were read from
+  landmarks by eye. That's not a check to reuse without a textured scene.
+
 ## 2026-12-13: The camera end is the front; steering had been mirrored since 12-05
 
 Found in his button game: the robot looked for a red e-stop button he'd hidden, driving itself in short bursts from camera photos.
