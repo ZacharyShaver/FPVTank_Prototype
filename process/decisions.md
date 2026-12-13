@@ -3,6 +3,27 @@
 Why each design went the way it did. Newest first. A reversed decision stays here, marked
 **superseded**.
 
+## 2026-12-13: The camera end is the front; steering had been mirrored since 12-05
+
+Found in his button game: the robot looked for a red e-stop button he'd hidden, driving itself in short bursts from camera photos.
+It found the button both times: round 1 by the white cabinet's leg, round 2 on the floor just inside the open door to the next room.
+
+- **The front.** Every "forward" drove away from where the camera looks: the drive code took the Pi end as the front (12-06), and the
+  camera looks out of the other end. He said it "was literally going backwards into a wall", and the wheels stalled there (12 counts
+  on a 2 s command). On his "make the camera end the front", the front is now the camera end.
+- **Steering.** After that change, steer + still turned the robot left. A turn's direction seen from above doesn't depend on which end
+  is the front, so steering had been mirrored since 12-05: the 12-05 ESC labels had the sides crossed, and only straight runs were
+  checked then. In Control's `movement/config.py`, seen from the camera end: **left ESC on channel 1, right on 2 (the plugs didn't
+  move), left forward above neutral (`ESC_LEFT_MOTOR_REVERSED = False`), right forward below (`ESC_RIGHT_MOTOR_REVERSED = True`)**, and
+  the crawl numbers stay with the ESC they were measured on. The 12-05 flags (left True, right False) are **superseded**.
+- **Encoders.** `firmware/esp32_encoders/main.py` is reflashed: each wheel is named from the camera end, the columns still read RL RR FL
+  FR, and every column counts up when its wheel rolls toward the camera. The 12-06 names and signs are **superseded**.
+- **Checked on the floor** (encoders): throttle 0.15 for 2 s, all four +1878 to +1906, and the room got closer; steer +0.4, left wheels
+  forward and right back, and the scene slid left (a right turn). Control's unit tests: the same 8 failures as before, less 4 that now
+  pass, and none new.
+- **Turning is uneven:** at steer 0.5 for 1 s, a turn swept anywhere from about 15° to 90°. That needs measuring before the sim match.
+- Still open from the morning: reverse runs about 40 % faster than forward at the same throttle.
+
 ## 2026-12-13: The assembled mule drives on all four wheels; the new camera is an IMX219
 
 Zach assembled the mule and swapped in a different camera. The Pi was run over ssh.
@@ -20,6 +41,7 @@ Zach assembled the mule and swapped in a different camera. The Pi was run over s
 - **ESC plugs.** The first runs moved nothing. The right ESC's plug was in backward again (PWM on ground, as on 12-05). Then the left
   plug was on channel 0, and after it moved the two were swapped: every wheel ran backward, because each side got the other's pulse.
   Swapped back, **the 12-05 layout stands: left ESC on channel 1, right on 2, channel 0 empty, orange on PWM.** No code changed.
+  (The plugs stand; which side is "left" changed that evening: see the entry above.)
 - **The run** (`bench.py drive`, 2 s, encoders logged; `~/bench-scratch/enc_straight_1213d_*.txt` on the Pi): at throttle 0.1, all four
   wheels roll toward the Pi end, 1257-1452 counts; at -0.1, all four away, 1872-2065. The sides are within 10 % forward and 3 % in
   reverse. **Reverse runs about 40 % faster than forward** at the same throttle, on every wheel: the ESCs' asymmetry, to even out in the
