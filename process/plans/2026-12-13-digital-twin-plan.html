@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mule digital twin plan</title>
+<meta name="claude:search" content="A test plan for turning a small four-wheel robot's simulation into a working digital twin. It lists the bench numbers already measured against what the sim assumed, the tests still missing with predictions written first, and a six-level ladder from fitted inputs to a sim-tuned controller that works on the real robot. Lab-notebook style cards on white with blue and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5b5f6b,#a3a7b6);--blue:light-dark(#1d2bd8,#8d97ff);--red:light-dark(#c8321e,#ff8a74);--field:light-dark(#eef0f6,#171a2a);--rule:light-dark(#d9dce5,#2a2e44);--ok:light-dark(#1f7a4a,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(25px,3.4vw,33px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.lede{font-size:18px;max-width:64ch;margin-top:14px}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.field{background:var(--field)}
+.scroll{overflow-x:auto}
+.nav{display:flex;gap:6px 18px;font-size:14px;margin-top:18px;white-space:nowrap}
+.nav a{color:var(--blue);flex:none}
+/* the ladder */
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:28px;align-items:end}
+.rung{border-radius:10px;padding:12px 12px 14px;background:var(--field);position:relative}
+.rung i{font-style:normal;font-weight:700;font-size:13px;color:var(--mute);display:block;margin-bottom:6px}
+.rung b{display:block;font-size:15px;line-height:1.25;margin-bottom:6px}
+.rung span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.rung.half{outline:2px dashed var(--blue);outline-offset:-2px}
+.rung.half i{color:var(--blue)}
+.rung.goal{background:var(--blue);color:#fff}
+.rung.goal span,.rung.goal i{color:#dfe3ff}
+.meter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 25%,transparent);margin-top:10px;overflow:hidden}
+.meter div{height:100%;background:var(--blue)}
+/* tables and bars */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ratio{display:flex;align-items:center;gap:8px;min-width:150px}
+.ratio .bar{flex:1;height:10px;background:color-mix(in srgb,var(--mute) 18%,transparent);border-radius:5px;position:relative}
+.ratio .bar div{position:absolute;top:0;bottom:0;border-radius:5px}
+.ratio .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)}
+.ratio em{font-style:normal;font-size:13px;font-weight:700;width:3.6em;text-align:right}
+.hot{color:var(--red);font-weight:700}
+.good{color:var(--ok);font-weight:700}
+/* test cards */
+.card{border-top:1px solid var(--rule);padding:20px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px}
+.num{font-family:Spectral,serif;font-size:32px;line-height:1;color:var(--blue)}
+.card h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+.rows{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px;margin-top:10px;font-size:15px}
+.rows dt{color:var(--mute);font-weight:600}
+.rows dd{margin:0}
+.pred{background:var(--field);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.pred b{color:var(--blue)}
+.ask{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.wk{background:var(--bg);border-radius:10px;padding:14px;border:1px solid var(--rule)}
+.wk b{display:block;font-family:Spectral,serif;font-size:19px;margin-bottom:6px}
+.wk ul{margin:0;padding-left:18px;font-size:15px}
+ul.tight{padding-left:20px;margin:0}ul.tight li{margin-bottom:6px}
+@media(max-width:860px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.weeks{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:36px minmax(0,1fr)}.num{font-size:26px}.rows{grid-template-columns:minmax(0,1fr)}.rows dt{margin-top:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>The mule is half-measured: seven bench tests make its sim a twin</h1>
+<p class="lede">The bench has now set the mule's mass, balance, motor torque, top speed and wheel travel, and the sim had the motor 1.6× too strong and 1.5× too fast. Seven more readings close the inputs, and a run recorder turns every drive into a replay. Then the sim predicts tests it never saw, on two floors. When a controller tuned only in the sim works on the real mule unchanged, it's a twin.</p>
+<p class="meta">Plan written 2026-12-13, after the button game. Every test below has its prediction written before the run. No large sim runs are needed until level 2; the fit and replay use one small model of one robot.</p>
+<div class="ladder" id="ladder"></div>
+<nav class="nav scroll"><a href="#have">What's measured</a><a href="#missing">Seven missing numbers</a><a href="#levels">The twin levels</a><a href="#weeks">Order of work</a><a href="#next">After the first mule</a></nav>
+</div>
+</section>
+
+<section class="band field" id="have">
+<div class="wrap">
+<h2>Six inputs measured; the sim was wrong on the two that matter most</h2>
+<p>The centre line is "sim equals bench". Bars to the right are where the sim was too big.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Input</th><th>Bench</th><th>Sim had</th><th>Sim ÷ bench</th><th>Source</th></tr></thead>
+<tbody id="have-rows"></tbody>
+</table>
+</div>
+<p class="meta">At 0.63 N·m a motor, four wheels push about 75 N against roughly 12–19 N of grip on a 2.1 kg robot: on the flat the mule is grip-limited, so grip (test 1) decides push, tow, turning and hills.</p>
+</div>
+</section>
+
+<section class="band" id="missing">
+<div class="wrap">
+<h2>Seven missing numbers, each a short bench test</h2>
+<p>All but the gyro use what's on hand: the hanging scale, the kitchen scale, the multimeter, the encoders and a tape line. The mule runs on the wheels that came with the motors (the 67.5 mm kit wheel, his answer 2026-12-13), so the 12-06 travel and speed readings stand as they are.</p>
+<div id="tests"></div>
+</div>
+</section>
+
+<section class="band field" id="levels">
+<div class="wrap">
+<h2>A twin is earned in six levels, each with a pass rule</h2>
+<p>The working definition: given the same commands, the sim predicts what the mule does closely enough to plan with, and we know how closely. A test passes when the real result lands inside the sim's predicted spread (two seed sets and <code>noisy.py</code>, as the working rules ask).</p>
+<div id="level-cards"></div>
+</div>
+</section>
+
+<section class="band" id="weeks">
+<div class="wrap">
+<h2>Order of work: bench first, then fit, then score</h2>
+<div class="weeks" id="week-cards"></div>
+<p class="meta" style="margin-top:14px">Week 2 waits on the gyro's delivery; the rest of weeks 1 and 2 needs nothing bought.</p>
+</div>
+</section>
+
+<section class="band field" id="next">
+<div class="wrap">
+<h2>After the first mule: change the hardware, and the twin must still hold</h2>
+<div class="two">
+<div>
+<h3 style="margin-bottom:10px">Iteration 2's changes</h3>
+<ul class="tight" id="iter2"></ul>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Why this is the real test</h3>
+<p>A sim fitted to one build can pass by memorising it. After each hardware change, re-measure only the inputs that change (the wheel's radius, the board's speed loop), keep every other number, and rerun the same held-out tests. If they still pass, the sim models physics, not one robot. That's the sim the Scorpion body can be designed in.</p>
+<p>What would kill it: a held-out test that fails on both floors after a re-fit. That means a missing physical effect (tyre squash, motor heating, ESC braking), found by the test that failed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const ladder=[
+ {i:'Level 0',b:'Inputs measured',s:'6 of 13 from the bench',m:46,c:'half'},
+ {i:'Level 1',b:'Replays a drive',s:'recorded commands, same path',m:0},
+ {i:'Level 2',b:'Predicts held-out tests',s:'square, figure-8, push, step, slope',m:0},
+ {i:'Level 3',b:'Holds on two floors',s:'wood and concrete',m:0},
+ {i:'Level 4',b:'Sim-tuned control works',s:'unchanged on the real mule',m:0,c:'goal'},
+ {i:'Level 5',b:'Survives a rebuild',s:'iteration 2 hardware',m:0},
+];
+document.getElementById('ladder').innerHTML=ladder.map(r=>`<div class="rung ${r.c||''}"><i>${r.i}</i><b>${r.b}</b><span>${r.s}</span><div class="meter"><div style="width:${r.m}%"></div></div></div>`).join('');
+
+const have=[
+ ['Mass','about 2.0–2.1 kg (needs a reweigh)','2.45 kg',2.45/2.05,'12-06 scale; the pair was off'],
+ ['Balance point','54.5 % on the Pi end','about 50 %',50/54.5,'12-06 scale under one axle'],
+ ['Wheelbase','209.5 mm','210 mm',210/209.5,'12-06 caliper'],
+ ['Stall torque, each motor','0.63 N·m at 2S','1.0 N·m',1.0/0.63,'12-06 hex torque arm'],
+ ['Free speed','218 rpm at 2S','330 rpm',330/218,'12-06 wheels up'],
+ ['Travel per count','0.158 mm (kit wheel)','not modelled',null,'12-06 tape, within 1 %'],
+ ['Straight drift','about 5° right a metre','not modelled',null,'12-06 tape line'],
+ ['Spin in place','10,200 counts a circle, ±8 %','skid slip 1.5–1.8, untested',null,'12-13 turn tool'],
+];
+const bar=r=>{if(r==null)return '<span class="hot">missing</span>';const pct=Math.max(-50,Math.min(50,(Math.log2(r))*50));const cls=Math.abs(r-1)>.15?'hot':'good';
+ const left=pct>=0?50:50+pct, w=Math.abs(pct);return `<div class="ratio"><div class="bar"><div style="left:${left}%;width:${Math.max(w,1.5)}%;background:var(${cls==='hot'?'--red':'--ok'})"></div></div><em class="${cls}">${r.toFixed(2)}×</em></div>`};
+document.getElementById('have-rows').innerHTML=have.map(h=>`<tr><td><b>${h[0]}</b></td><td class="n">${h[1]}</td><td class="n">${h[2]}</td><td>${bar(h[3])}</td><td>${h[4]}</td></tr>`).join('');
+
+const tests=[
+ {t:'Tyre grip',w:'feeds push, tow, turns, hills',how:'Hanging scale on a string to the mule\'s nose, motors off. Pull slowly along the floor and read the peak as it starts to slide; then the same sideways from the middle of one side. Three pulls each, on wood, then on concrete.',gear:'Hanging scale, string',p:'<b>Prediction:</b> 1.2–1.9 kgf forward on wood (grip 0.6–0.9 of the weight); sideways within 20 % of forward. Concrete higher than wood.'},
+ {t:'Weigh and balance, cover on',w:'feeds mass and the centre of mass',how:'Whole mule with both packs and the cover. Then the front wheels on the kitchen scale with the rear on a book of the same height, then the rear.',gear:'Kitchen scale, a book',p:'<b>Prediction:</b> 2.1–2.4 kg in all (the parts sum to 1,978 g without the cover; the cover\'s weight is a guess). Front and rear readings add to the total within 2 %.'},
+ {t:'Throttle curves, both directions',w:'feeds the motor model; settles the 40 % reverse gap',how:'Wheels up. Each side at 9 throttle steps forward and 9 in reverse, 2.5 s each, encoders logged (the 12-06 free-speed method, now in reverse too).',gear:'Encoders, a stand',p:'<b>Prediction:</b> reverse about 40 % faster at low throttle, the gap shrinking toward full throttle (the ESCs\' neutral band is off-centre). Fix in software: a per-direction table in the drive code, re-run to show the gap under 5 %.'},
+ {t:'Speed-up and stopping',w:'feeds motor lag, brake and coast',how:'On the floor: rest to throttle 0.5, 2 s, then neutral. Encoders at 20 Hz, three runs. Then the same with a hard stop if the ESCs brake.',gear:'Encoders, tape line',p:'<b>Prediction:</b> 90 % of top speed within 0.3 s; it coasts 15–40 mm after neutral (a turn coasts 100–125 counts today, about 4°).'},
+ {t:'Battery sag',w:'feeds the motor\'s voltage, run to run',how:'Multimeter on the drive pack\'s balance lead (or the ESC input) during a full-throttle spin, at a full pack and at a part-drained one.',gear:'Multimeter',p:'<b>Prediction:</b> 0.3–0.6 V drop under load from 8.2 V; top speed about 10 % lower at 7.4 V rest.'},
+ {t:'Heading truth: a gyro',w:'feeds every turn and drift comparison',how:'An MPU6050 or BNO085 on the Pi\'s I²C (a few dollars). Log its heading beside the encoders through the 12-13 turn set: 20°, 45°, 90°, 360°.',gear:'Gyro board, to buy',p:'<b>Prediction:</b> the encoders\' heading agrees with the gyro within ±8 % on big turns and ±1.5° on small ones (today\'s photo readings).'},
+ {t:'A run recorder',w:'makes every drive a replay',how:'Software only: webdrive and turn.py write each tick\'s command, the four encoder counts, the gyro and the pack voltage to one file per run. No new bench time; every later test uses it.',gear:'None',p:'<b>Check:</b> a 10 s webdrive run gives about 500 command rows and 200 encoder rows, with no gap over 0.1 s.'},
+];
+document.getElementById('tests').innerHTML=tests.map((x,i)=>`<article class="card"><div class="num">${i+1}</div><div><h3>${x.t}<span>${x.w}</span></h3><dl class="rows"><dt>How</dt><dd>${x.how}</dd><dt>Needs</dt><dd>${x.gear}</dd></dl><div class="pred">${x.p}</div></div></article>`).join('');
+
+const levels=[
+ {n:'0',t:'Inputs measured',how:'Every number in the mule\'s sim comes from a bench reading, with none tuned to make a gauge come out right.',pass:'All 13 inputs traced to a reading (6 today, 13 after the seven tests).'},
+ {n:'1',t:'Replays a recorded drive',how:'Feed a recorder file\'s commands into the sim and compare its wheel counts and heading with the real ones, tick by tick.',pass:'Distance within 5 %, heading within 10° after 30 s of mixed driving.'},
+ {n:'2',t:'Predicts tests it never saw',how:'Predictions with a spread, written first, for: a 1 m square (corner error), a figure-8, a push against the hanging scale, the 21 mm step, a side slope.',pass:'At least 4 of 5 land inside the predicted spread.'},
+ {n:'3',t:'Holds on a second floor',how:'Refit grip only (test 1 on concrete), keep everything else, rerun level 2 on the garage floor.',pass:'At least 4 of 5 again.'},
+ {n:'4',t:'A sim-tuned controller works unchanged',how:'Tune a "drive 1 m, turn 90°, repeat" routine only in the sim, then run it on the mule with no changes.',pass:'Back within 10 cm and 10° of the start after a 1 m square.'},
+ {n:'5',t:'Survives a rebuild',how:'Iteration 2\'s hardware; re-measure only what changed; rerun levels 2–4.',pass:'Same pass rules, no other inputs touched.'},
+];
+document.getElementById('level-cards').innerHTML=levels.map(l=>`<article class="card"><div class="num">${l.n}</div><div><h3>${l.t}</h3><dl class="rows"><dt>How</dt><dd>${l.how}</dd><dt>Pass</dt><dd>${l.pass}</dd></dl></div></article>`).join('');
+
+const weeks=[
+ {b:'Week 1: bench',l:['Grip, weigh, throttle curves','Speed-up, stopping, sag','Run recorder written','Order the gyro']},
+ {b:'Week 2: fit',l:['Gyro wired and logged','Sim inputs set, one at a time','Level 1: replay three drives','Power question settled']},
+ {b:'Week 3: score',l:['Predictions written first','Square, figure-8, push, step, slope','Level 2 scored','Concrete floor: level 3']},
+ {b:'Week 4: transfer',l:['Square routine tuned in the sim','Run unchanged: level 4','Log it; that\'s the pitch demo']},
+];
+document.getElementById('week-cards').innerHTML=weeks.map(w=>`<div class="wk"><b>${w.b}</b><ul>${w.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const iter2=[
+ '<b>Gyro</b> becomes permanent: heading truth on every run.',
+ '<b>Yahboom 4-channel encoder board</b> replaces the two RC ESCs: a speed loop on each wheel, so throttle means speed, and the forward/reverse gap goes away.',
+ '<b>100 mm wheels</b>: one input changes (the radius), and the step and belly clearance rise.',
+ '<b>Ceiling camera</b> (the parked pan-tilt head): tracks the mule\'s position from above, so the square and figure-8 are scored by a picture, not a tape.',
+ '<b>Stall detection</b> from the counts, and a front bumper switch.',
+ '<b>One pack or two</b>, settled by the Mini560 test.',
+];
+document.getElementById('iter2').innerHTML=iter2.map(x=>`<li>${x}</li>`).join('');
+}
+</script>
+</body>
+</html>
